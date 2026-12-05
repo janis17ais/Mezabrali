@@ -49,6 +49,7 @@ const PLASTER := Color("d9c58e")
 const TILES := Color("8e3b2c")
 const FRAME := Color("5d6b55")
 const WOOD := Color("6b573f")
+const MeshMerge := preload("res://scripts/mesh_merge.gd")
 const BED_TOP := 0.58             # dzelzs gultas matrača virsa virs grīdas (assets/models/props/iron_bed.res)
 var game: Node3D
 var holder: Node3D
@@ -83,7 +84,20 @@ func build(owner_game: Node3D, at: Vector3, turn: float) -> Node3D:
 	roof()
 	dormers()
 	furnish()
+	merge_pieces()
 	return holder
+
+# 0.99.36 (lietotājs: „kāpēc sāk bremzēt”): ēka ir uzbūvēta no ~340 atsevišķām kastēm (sienu gabali, rāmji, mēbeles), katra ar
+# savu materiālu — katra ir atsevišķs zīmēšanas izsaukums (un vēl viens ēnu kartē). Pēc uzbūvēšanas kastes ar vienādu izskatu
+# (krāsa, raupjums, faktūra) apvieno vienā tīklā: virsotnes, normāles un faktūras koordinātes paliek tās pašas, tātad izskats
+# nemainās. Sadursmes (StaticBody3D) paliek kā bija, tikai pārceltas tieši zem ēkas. Atsevišķi paliek: logu rāmji (izgāžot
+# pazūd — katram logam savs apvienots rāmis), jumts, durvis, stikli, modeļi (gultas, portreti, krūšutēls), neredzamās kastes.
+func merge_pieces() -> void:
+	var framed: Array = []
+	for window in windows:
+		framed.append_array(window.frame)
+		window.frame = MeshMerge.join(holder,window.frame,"Rāmis")
+	MeshMerge.join(holder,MeshMerge.boxes(holder,framed),"Ēka")
 
 func coat(node: MeshInstance3D, color: Color, rough: float = 0.95) -> MeshInstance3D:
 	var mat := StandardMaterial3D.new()

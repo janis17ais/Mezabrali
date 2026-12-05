@@ -343,6 +343,9 @@ func start(chosen: String) -> bool:
 			var spot: Vector3 = hall.holder.global_position-front*back+side*across
 			if absf(game.landscape.height_at(spot.x,spot.z)-level)<absf(game.landscape.height_at(stage.x,stage.z)-level): stage = spot
 	posts["stage"] = free_spot(stage)
+	var clock_start := Time.get_ticks_msec()
+	game.landscape.build_sneak(hall.holder.global_position) # 0.99.36: kuras vietas redz no pagastmājas — pa tām nezogas
+	print("Kabile: redzamības karte %d ms" % (Time.get_ticks_msec()-clock_start))
 	posts["yard"] = free_spot(local_global(FLAG_SPOT)+front*8.0)
 	posts["support"] = support_spot()
 	# Nogriezēji (vadu griezēji pēc vadu pārgriešanas): aiz ēkas abos sānos ~35 m, apšauda tos, kas bēg pa aizmugures logiem.
@@ -532,6 +535,7 @@ func build_flag() -> void:
 # --- Rīkojumi ---
 
 func order_isolation() -> void:
+	game.message("Uz pozīcijām zogas aiz aizsegiem — pa mežu, aiz ēkām un pakalniem; klajumā pagastmājas tuvumā — noliecies.")
 	for ally in living():
 		match ally.group:
 			"Vadu griezēji":
@@ -546,6 +550,8 @@ func order_isolation() -> void:
 					var spot: Vector3 = free_spot(posts[ally.group]+Vector3(rng.randf_range(-6,6),0,rng.randf_range(-6,6)))
 					ally.go(spot,2.8,true)
 					ally.watch = spot+(spot-hall.holder.global_position).normalized()*30.0 # pret ceļu prom no ciema
+	for ally in living():
+		if ally!=game.player and "sneak" in ally: ally.sneak = true # 0.99.36: ceļš pa neredzamām vietām (ally.gd, landscape.gd sneak_path())
 
 # Kuldīgas līnijas vadu griež grupas vecākais; ja tas ir spēlētājs — pirmais no grupas.
 func first_cutter() -> String:
@@ -1420,6 +1426,7 @@ func _process(_delta: float) -> void:
 	var done: int = tasks.values().filter(func(value): return value).size()
 	game.show_objective(task.text,task.at)
 	game.hud.text = "%s · „%s”, %s\n%s · %d m\nSavējie: %d no %d  ·  %s  ·  uzdevumi %d/4\nLaiks: %d min\n%s" % [TITLE,role,role_place(),task.text,distance,alive_count(),TEAM,"TRAUKSME" if alarm else "klusums",done,int(left/60.0),game.combat.status()]
+	if phase==0 and not alarm and game.landscape.seen_from_watch(game.player.position) and flat_gap(game.player.position,hall.holder.global_position)>16.0: game.hud.text += "\nTevi var redzēt no pagastmājas — zogies aiz aizsega!" # 0.99.36
 	if is_instance_valid(guide):
 		guide.visible = game.playing()
 		guide.position = task.at+Vector3.UP*2.4

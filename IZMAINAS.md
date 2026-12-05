@@ -1,5 +1,14 @@
 # Izmaiņu vēsture
 
+## 0.99.36 — zagšanās uz pozīcijām, ātrāka zīmēšana
+
+- **Zagšanās uz pozīcijām** (`scripts/landscape.gd` `build_sneak()`, `sneak_path()`; `scripts/ally.gd`; `scripts/scenario_kabile.gd`): lietotājs: „ejot uz pozīcijām visām grupām ir jāzogas aiz aizsegiem, lai no mājas neredz un nedzird vairāku simtu metru attālumā”. Misijas sākumā aprēķina, kuras vietas līdz 450 m redz no pagastmājas logiem (aizsedz reljefs, mežs, ēkas). Kad dota pavēle izolēt ciemu, visas grupas iet pa neredzamām vietām: pa mežu, aiz ēkām un pakalniem; klajumā tuvāk par 260 m — noliekušies. Plānotajos ceļos uz izejas pozīciju un vadu griezēju vietām no ēkas redzami 101 m (parastajā ceļā 315 m); ceļi kļūst par 2–28 % garāki. Karti rēķina atsevišķā pavedienā (~2,5 s), tāpēc misijas sākums neaizķeras. Spēlētājam, ja viņu var redzēt no pagastmājas, ekrānā rāda „Tevi var redzēt no pagastmājas — zogies aiz aizsega!”.
+- **Apvienotas ēku daļas** (`scripts/mesh_merge.gd`, jauns; `scripts/pagastmaja.gd`, `scripts/site.gd`): pagastmāja un ciema mājas bija uzbūvētas no simtiem atsevišķu kastu, katra — atsevišķs zīmēšanas izsaukums. Kastes ar vienādu materiālu tagad ir vienā tīklā (tās pašas virsotnes un materiāli — izskats nemainās; sadursmes paliek). Pagastmājā 340 → 93 objekti; nodegušas mājas jumts joprojām pazūd, izgāzta loga rāmis — arī.
+- **Apvienotas tēlu sīkās daļas** (`scripts/art.gd` `merge_parts()`): pogas, āķi, varavīksnenes, zīlītes ar vienu materiālu — viens tīkls (savējais 38 → 29 tīkli, sargs 25 → 17). Kadrs pirms un pēc — vienāds (`tests/capture36.gd`).
+- **Ātrāka redze** (`scripts/sight.gd`): savējo un sargu redzes pārbaude katrā fizikas solī rēķināja veģetācijas augstumu un mežu uz skata līnijas atkal un atkal. Tagad vienā solī vienai vietai — vienreiz, un meža/jaunaudzes šūnas (2 m) atceras. Kabiles scenārija solis 3,6 → 1,0 ms, sarga redze 0,37 → 0,15 ms.
+- **Mērījums** (`tests/perf_kabile.gd`, šajā klēpjdatorā, pie pagastmājas 45 m): zīmēšanas izsaukumi 2446 → ~1690, objekti 7495 → ~6700; ar izslēgtu AI 34–41 → 42–44 kadri/s. Ar AI kadri/s svārstās 12–27 abās versijās (dators sakarst), tāpēc salīdzināti izsaukumi un milisekundes.
+- `tests/route_probe.gd`, `tests/sneak_map.gd`, `tests/census.gd`, `tests/prof_scenario.gd` — ceļu redzamība, redzamības kartes attēls, objektu skaits, scenārija soļa laiki. Jauna pārbaude `tests/kabile_checks.gd` (zagšanās ceļi).
+
 ## 0.99.35 — telefona stabi, vadu griezēji, gultas, uzdevuma josla, pēdas, izpildkomitejas telpas
 
 Lietotāja desmit lūgumi (divās ziņās). Modeļi — lietotāja atsūtītie (Sketchfab; licences — ASSETU-LICENCES.md), ielādēti ar `tests/import_props.gd`.

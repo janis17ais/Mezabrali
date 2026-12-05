@@ -140,6 +140,23 @@ func mission_checks(test: Node, game: Node3D) -> void:
 	var moved: int = posmod(scenario.spot_turn-before,maxi(1,crew))
 	test.check(crew>2 and moved>=1 and moved<crew,"allies look for enemies a few per physics step, not all in one step (%d of %d this step)" % [moved,crew])
 	test.check(game.scenario.prisoners.size()==2 and game.scenario.family.size()==2 and game.scenario.prisoners.all(func(person): return hall.room_of(hall.holder.to_local(person.position)*Vector3(1,0,1),false)=="arestantu telpa"),"two prisoners sit in the cell and the scribe's family is in the flat")
+	# 0.99.36: uz pozīcijām zogas — ceļš pa vietām, ko no pagastmājas neredz (landscape.gd build_sneak(), sneak_path()).
+	var land_map = game.landscape
+	if land_map.sneak_thread!=null: land_map.sneak_ready(land_map.sneak_thread.wait_to_finish())
+	var seen_metres := func(route: Array) -> float:
+		var total := 0.0
+		for i in range(route.size()-1):
+			var piece: float = route[i].distance_to(route[i+1])
+			var parts := maxi(1,int(piece/2.0))
+			for k in range(parts):
+				if land_map.seen_from_watch(route[i].lerp(route[i+1],(k+0.5)/parts)): total += piece/parts
+		return total
+	var plain_seen := 0.0
+	var sneak_seen := 0.0
+	for key in ["stage","wire_kuldiga","wire_sabile"]:
+		plain_seen += seen_metres.call(land_map.path(scenario.posts.start,scenario.posts[key]))
+		sneak_seen += seen_metres.call(land_map.sneak_path(scenario.posts.start,scenario.posts[key]))
+	test.check(land_map.sneak_nav!=null and sneak_seen<plain_seen*0.6 and land_map.seen_from_watch(hall.holder.global_position+hall.holder.global_basis*Vector3(0,0,30)),"partisans sneak to their posts out of sight of the parish house: %.0f m of the routes in view instead of %.0f m" % [sneak_seen,plain_seen])
 	# Ceļš ēkā: no ārdurvīm uz kancelejas plauktu — pa kāpnēm; no aizmugures ap ēku, nevis cauri sienai.
 	var behind: Vector3 = scenario.posts.stage
 	var flat: Vector3 = scenario.NODES.dz

@@ -130,6 +130,62 @@ func person(parent: Node3D, color: Color) -> Node3D:
 # vēl viens. Tālāk par DETAIL_RANGE m tie ir pikseļa lielumā, tāpēc tos nezīmē; ēnu tie nemet nekad.
 const DETAIL_RANGE := 30.0
 const DETAIL_PARTS := ["CoatButton","CoatHook","Eyeball","Iris","Pupil","helper-","Cockade","Armband","Holster","MapCase","ShoulderStrap"]
+# 0.99.36 (lietotājs: „kāpēc sāk bremzēt”): sīkās daļas ar vienādu materiālu (6 pogas, 3 āķi, abas varavīksnenes, abas
+# zīlītes) — katra bija atsevišķs tīkls ar savu skeleta apstrādi un zīmēšanas izsaukumu. Tās apvieno vienā tīklā katrā grupā:
+# tās pašas virsotnes, tie paši kauli un svari, tas pats materiāls — izskats un kustība nemainās. Apvieno pēc tam, kad tēls
+# ir apģērbts (wardrobe.gd dress() slēpj daļas pēc nosaukuma) — pirmajā pozā spēlē (pose_due()); apslēptās daļas nepievieno.
+# Jaunais tīkls saglabā nosaukuma sākumu (Coat…, Iris…, Pupil…), lai meklēšana pēc nosaukuma strādā kā līdz šim.
+const MERGE_PARTS := ["CoatButton","CoatHook","Iris","Pupil"]
+func merge_parts(root: Node3D) -> void:
+	root.set_meta("parts_merged",true)
+	var groups := {}
+	for mesh in root.find_children("*","MeshInstance3D",true,false):
+		var title := str(mesh.name)
+		if not MERGE_PARTS.any(func(part): return title.begins_with(part)): continue
+		if mesh.skin==null or not mesh.visible or not (mesh.mesh is ArrayMesh) or mesh.mesh.get_surface_count()!=1 or mesh.mesh.get_blend_shape_count()>0: continue
+		var key := [mesh.get_parent(),mesh.skin,mesh.skeleton,mesh.get_active_material(0),mesh.mesh.surface_get_format(0),mesh.visibility_range_end,mesh.cast_shadow,mesh.transform,mesh.layers]
+		if not groups.has(key): groups[key] = []
+		groups[key].append(mesh)
+	for key in groups:
+		var parts: Array = groups[key]
+		if parts.size()<2: continue
+		var joined: Array = []
+		joined.resize(Mesh.ARRAY_MAX)
+		var used := 0
+		var ok := true
+		for part in parts:
+			var arrays: Array = part.mesh.surface_get_arrays(0)
+			for slot in range(Mesh.ARRAY_MAX):
+				var value: Variant = arrays[slot]
+				if value==null: continue
+				if slot==Mesh.ARRAY_INDEX:
+					var shifted := PackedInt32Array(value)
+					for i in range(shifted.size()): shifted[i] += used
+					value = shifted
+				if joined[slot]==null: joined[slot] = value.duplicate()
+				else: joined[slot].append_array(value)
+			if arrays[Mesh.ARRAY_INDEX]==null: ok = false
+			used += (arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()
+		if not ok: continue
+		var first: MeshInstance3D = parts[0]
+		var mesh := ArrayMesh.new()
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,joined,[],{},first.mesh.surface_get_format(0) & Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS)
+		mesh.surface_set_material(0,first.get_active_material(0))
+		var node := MeshInstance3D.new()
+		node.name = str(first.name)+"_kopa"
+		node.mesh = mesh
+		node.skin = first.skin
+		node.transform = first.transform
+		node.cast_shadow = first.cast_shadow
+		node.visibility_range_end = first.visibility_range_end
+		node.visibility_range_end_margin = first.visibility_range_end_margin
+		node.layers = first.layers
+		first.get_parent().add_child(node)
+		node.skeleton = node.get_path_to(first.get_node(first.skeleton))
+		for part in parts:
+			part.get_parent().remove_child(part)
+			part.queue_free()
+
 func far_details(body: Node3D) -> void:
 	for mesh in body.find_children("*","MeshInstance3D",true,false):
 		var name := str(mesh.name)
@@ -304,6 +360,7 @@ const SHADOW_FAR_HIGH := 70.0
 const SHADOW_HYSTERESIS := 4.0
 func pose_due(root: Node3D, delta: float) -> void:
 	if game==null or game.test_mode or not game.active() or root.get_meta("controlled",false): return
+	if not root.has_meta("parts_merged"): merge_parts(root)
 	var camera: Camera3D = game.get_viewport().get_camera_3d()
 	if camera==null: return
 	var gap := camera.global_position.distance_to(root.global_position)

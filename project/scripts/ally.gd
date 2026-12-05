@@ -128,8 +128,13 @@ var watch := Vector3.INF
 var watching := false
 var feeding := false # ložmetēja pārinieks (scenario_kabile.gd feed_gun()): padod lentu, pats nešauj
 var direct := false # ēkā (scenario_kabile.gd): iet pa dotajiem punktiem (route), nevis pa apvidus režģi, kas sienas nezina
+# 0.99.36: uz pozīciju zogas — ceļš pa vietām, ko no sargājamās ēkas neredz (landscape.gd sneak_path()), un tuvu ēkai redzamās
+# vietās iet noliecies. Ieslēdz scenārijs pēc go(); katrs jauns go() to izslēdz.
+var sneak := false
+var route_sneak := -1 # ar kuru redzamības kartes versiju ceļš plānots (gatava karte → pārplāno)
 func go(to: Vector3, speed: float = 2.2, crouch: bool = false) -> void:
 	direct = false
+	sneak = false
 	watch = Vector3.INF; watching = false
 	if posted: position = post.entry # nokāpj no šaušanas vietas
 	posted = false
@@ -266,6 +271,7 @@ func think(delta: float) -> void:
 		model.set_meta("prone",still)
 		down = down+delta if still else 0.0
 	crouched = crouch_goal and arrived(CROUCH_NEAR) # uz pozīciju iet stāvus, notupstas tikai pie tās
+	if sneak and not arrived(1.2) and game.landscape.sneak_crouch(position): crouched = true # zogas pa klaju tuvu ēkai
 	var speed := 0.0
 	var cover_at: Vector3 = scenario.suppress_point(self) if gunner and target==null and down>=MG_SETUP and scenario.has_method("suppress_point") else Vector3.INF
 	if cover_at!=Vector3.INF: # segugune uz vietu, kur ir pretinieks, lai arī tas nav redzams
@@ -279,9 +285,10 @@ func think(delta: float) -> void:
 		shoot(target,delta)
 		velocity.x = 0; velocity.z = 0
 	elif not arrived(1.2):
-		if not direct and (route_goal!=goal or route.is_empty()):
-			route = game.landscape.path(position,goal)
+		if not direct and (route_goal!=goal or route.is_empty() or (sneak and route_sneak!=game.landscape.sneak_version)):
+			route = game.landscape.sneak_path(position,goal) if sneak else game.landscape.path(position,goal)
 			route_goal = goal
+			route_sneak = game.landscape.sneak_version
 		while not route.is_empty() and Vector2(position.x-route[0].x,position.z-route[0].z).length()<1.6: route.remove_at(0)
 		# Kas gājis ierindā aiz priekšējā (nevis pa savu ceļu), tam ceļa sākums ir palicis aiz muguras: nomet visu līdz tuvākajam
 		# ceļa punktam, citādi viņš ietu atpakaļ uz ceļa sākumu (tā ložmetējnieks slēpnī nonāca vairākas minūtes par vēlu).

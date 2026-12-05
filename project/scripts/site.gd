@@ -1265,7 +1265,8 @@ func add_animal(kind: String, spot: Vector3, rng: RandomNumberGenerator) -> Node
 # Vidzemes viensētas ēkas (pēc Latvijas Etnogrāfiskā brīvdabas muzeja Vidzemes zemnieka sētas apraksta): guļbaļķu dzīvojamā
 # māja uz laukakmeņu pamata ar stāvu lubiņu jumtu, skursteni un maziem logiem baltos rāmjos; saimniecības ēkas (kūts, klēts,
 # šķūnis) — garākas, bez skursteņa, ar platām durvīm. Pie dzīvojamās mājas aka ar vindu, ābeles, malkas grēda un sēta.
-# Kura OSM ēka 1949. gadā bija dzīvojamā un kura saimniecības, nav zināms: mazākās (garā mala zem 13 m) ir dzīvojamās. Nav ieejamas.
+# Kura OSM ēka 1949. gadā bija dzīvojamā un kura saimniecības, nav zināms: mazākās (garā mala zem 13 m) ir dzīvojamās. Nav ieejamas.
+const MeshMerge := preload("res://scripts/mesh_merge.gd")
 func build_house(house: Dictionary) -> void:
 	var holder := Node3D.new()
 	holder.name = "House"
@@ -1375,6 +1376,13 @@ func build_house(house: Dictionary) -> void:
 		add_post("cellar",holder,Vector3(-length*0.3,0,depth*0.5+1.6),Vector3(-length*0.3,0.0,depth*0.5+0.45),Vector3(0,0,1))
 	for index in range(posts_from,posts.size()): posts[index]["house"] = holder
 	house_count += 1
+	# 0.99.36: mājas kastes ar vienādu izskatu — vienā tīklā (mesh_merge.gd; izskats tas pats, zīmēšanas izsaukumu daudzkārt
+	# mazāk). Atsevišķi paliek sienas (nodegot maina krāsu) un jumts (nodegot pazūd — apvienots atsevišķi).
+	var roof_parts: Array = house.roof
+	var roof_boxes: Array = MeshMerge.boxes(holder,[]).filter(func(part): return part in roof_parts)
+	var kept_roof: Array = roof_parts.filter(func(part): return not (part in roof_boxes))
+	house["roof"] = kept_roof+MeshMerge.join(holder,roof_boxes,"Jumts")
+	MeshMerge.join(holder,MeshMerge.boxes(holder,[walls]+house.roof),"Māja")
 
 # Māja, kurā trāpīts „iekšā”: punkts ir virs sienu kastes (bēniņos — pudele ielidojusi pa zelmiņa logu vai caur jumtu)
 # vai ne tālāk par WINDOW_REACH no dzīvojamās mājas loga vai durvju vidus. Tukša vārdnīca, ja tādas nav.

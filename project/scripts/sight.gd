@@ -39,7 +39,21 @@ func light() -> float:
 	return 0.05
 
 # Cik augsta veģetācija ir vietā p (zāle, labība, jaunaudze).
+# 0.99.36: viena fizikas soļa laikā vienai vietai rēķina tikai vienreiz (scenario.gd spot_enemies() katram sargam to prasa
+# tikpat reižu, cik savējo skatās; ~0,06 ms katrs — Kabilē ~3 ms solī). Rezultāts tas pats.
+var cover_memo := {}
+var cover_frame := -1
 func cover_height(p: Vector3) -> float:
+	var frame := Engine.get_physics_frames()
+	if frame!=cover_frame:
+		cover_frame = frame
+		cover_memo.clear()
+	if cover_memo.has(p): return cover_memo[p]
+	var value := measure_cover(p)
+	cover_memo[p] = value
+	return value
+
+func measure_cover(p: Vector3) -> float:
 	var land = game.landscape
 	if land.has_method("young_stand") and land.young_stand(p.x,p.z): return BRUSH_HEIGHT
 	if land.has_method("field_kind") and land.field_kind(p.x,p.z)==1: return CROP_HEIGHT
@@ -53,6 +67,13 @@ func range_for(at: Vector3, posture: int, still: bool, calm: bool) -> float:
 	return maxf(hidden,FULL_RANGE*pow(shown/float(HEIGHTS[STAND]),SIZE_POWER)*light()*(STILL if still else 1.0)*(CALM if calm else 1.0))
 
 # Cik daudz no skata paliek pāri pēc meža un jaunaudzes uz līnijas (1 — nekas neaizsedz).
+# 0.99.36: jaunaudzes un meža pārbaude (young_stand() — ceļi, upe, mājas, lauki) bija ~0,5 ms uz 150 m līniju, un to prasa
+# katram sargam un savējam vairākas reizes sekundē. Tagad katras SCREEN_CELL m šūnas veids tiek izrēķināts vienreiz (šūnas
+# vidū) un atcerēts; robežas precizitāte — šūnas lielums, kas redzamībai (STEP 6 m soļi) ir nebūtiski.
+const SCREEN_CELL := 2.0
+var screen_cells := PackedByteArray() # 0 — vēl nav rēķināts, 1 — klajš, 2 — jaunaudze, 3 — mežs
+var screen_area := Rect2()
+var screen_columns := 0
 func screen(from: Vector3, to: Vector3) -> float:
 	var land = game.landscape
 	if not land.has_method("depth_in_forest"): return 1.0
@@ -61,9 +82,26 @@ func screen(from: Vector3, to: Vector3) -> float:
 	var brush := 0.0
 	for index in range(1,steps+1):
 		var p: Vector3 = from.lerp(to,float(index)/float(steps+1))
-		if land.young_stand(p.x,p.z): brush += STEP
-		elif land.depth_in_forest(p)>0.0: forest += STEP
+		var kind := screen_kind(land,p)
+		if kind==2: brush += STEP
+		elif kind==3: forest += STEP
 	return exp(-forest/FOREST_FADE-brush/BRUSH_FADE)
+
+func screen_kind(land: Object, p: Vector3) -> int:
+	if screen_cells.is_empty() or screen_area!=land.floor_area():
+		screen_area = land.floor_area()
+		screen_columns = int(ceil(screen_area.size.x/SCREEN_CELL))
+		screen_cells.resize(screen_columns*int(ceil(screen_area.size.y/SCREEN_CELL)))
+		screen_cells.fill(0)
+	var cx := int(floor((p.x-screen_area.position.x)/SCREEN_CELL))
+	var cz := int(floor((p.z-screen_area.position.y)/SCREEN_CELL))
+	var index := cz*screen_columns+cx
+	var inside := cx>=0 and cz>=0 and cx<screen_columns and index<screen_cells.size()
+	if inside and screen_cells[index]!=0: return screen_cells[index]
+	var at := Vector3(screen_area.position.x+(cx+0.5)*SCREEN_CELL,0,screen_area.position.y+(cz+0.5)*SCREEN_CELL) if inside else p
+	var kind := 2 if land.young_stand(at.x,at.z) else 3 if land.depth_in_forest(at)>0.0 else 1
+	if inside: screen_cells[index] = kind
+	return kind
 
 func ahead(facing: Vector3, offset: Vector3) -> bool:
 	offset.y = 0

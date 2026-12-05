@@ -746,6 +746,145 @@ func clear_line(a: Vector2i, b: Vector2i) -> bool:
 func car_path(from: Vector3, to: Vector3) -> Array[Vector3]:
 	return path(from,to)
 
+# 0.99.36 (lietotājs: „ejot uz pozīcijām visām grupām ir jāzogas aiz aizsegiem, lai no mājas neredz un nedzird vairāku simtu
+# metru attālumā”): kuras režģa šūnas redz no sargājamās ēkas (build_sneak()), un ceļš, kas tās apiet (sneak_path()).
+# Redzamību rēķina staros no ēkas logu augstuma (SNEAK_EYE) ik SNEAK_STEP m līdz SNEAK_REACH m: šūnu aizsedz reljefs (pakalns,
+# grava — „horizonta” metode), mežs (vairāk par SNEAK_WOOD m meža starp ēku un šūnu) vai ēka/šķērslis režģī. Mērķis — noliecies
+# cilvēks (SNEAK_BODY m). Redzamās šūnas ceļa meklēšanā maksā dārgāk — jo tuvāk ēkai, jo dārgāk (SNEAK_COST), tāpēc ceļš iet
+# pa mežu, aiz ēkām un pakalniem, un pa klaju tikai tur, kur citādi nevar. Skaitļi — spēles iecere.
+const SNEAK_REACH := 450.0
+const SNEAK_STEP := 4.0
+const SNEAK_RAYS := 540
+const SNEAK_EYE := 4.5
+const SNEAK_BODY := 1.1
+const SNEAK_WOOD := 25.0
+const SNEAK_COST := 14.0
+const SNEAK_CROUCH := 260.0 # tuvāk par šo — redzamās vietās iet noliecies (lēnāk, klusāk)
+var sneak_nav: AStarGrid2D
+var sneak_from := Vector3.INF
+var sneak_seen := PackedByteArray() # SNEAK_RAYS × soļi: 1 — redzams
+
+# Karti rēķina atsevišķā pavedienā (~2–3 s), lai misijas sākums neaizķeras; kamēr tā nav gatava, ceļš ir parastais (path()),
+# un gatavu karti kaujinieki paņem, pārplānojot ceļu (sneak_version). wait — gaidīt līdz galam (pārbaudēm).
+var sneak_thread: Thread
+var sneak_version := 0
+func build_sneak(watch: Vector3, wait: bool = false) -> void:
+	if sneak_from.is_equal_approx(watch) and (sneak_nav!=null or sneak_thread!=null): return
+	sneak_from = watch
+	if sneak_thread!=null: sneak_thread.wait_to_finish()
+	sneak_thread = Thread.new()
+	sneak_thread.start(sneak_job.bind(watch))
+	if wait: sneak_ready(sneak_thread.wait_to_finish())
+
+func sneak_job(watch: Vector3) -> Array:
+	var steps := int(SNEAK_REACH/SNEAK_STEP)
+	var seen := PackedByteArray()
+	seen.resize(SNEAK_RAYS*steps)
+	seen.fill(0)
+	var eye: float = height_at(watch.x,watch.z)+SNEAK_EYE
+	var forest: bool = has_method("in_forest")
+	var relief: bool = has_method("relief_at") # reljefa modelis (bez grāvjiem un pagalmu nolīdzināšanas) — ātrāk
+	var building: bool = has_method("in_building")
+	for ray in range(SNEAK_RAYS):
+		var angle := TAU*ray/SNEAK_RAYS
+		var dir := Vector2(cos(angle),sin(angle))
+		var horizon := -INF
+		var wood := 0.0
+		var blocked := false
+		for step in range(steps):
+			var d := (step+1)*SNEAK_STEP
+			var p := Vector3(watch.x+dir.x*d,0,watch.z+dir.y*d)
+			var ground: float = call("relief_at",p.x,p.z) if relief else height_at(p.x,p.z)
+			if not blocked and d>14.0: # pašas ēkas šūnas neaizsedz
+				var c := cell(p)
+				if nav.is_in_boundsv(c) and nav.is_point_solid(c) and (not building or call("in_building",p,1.0)): blocked = true # ēka; atsevišķs koks vai akmens skatu neaizsedz
+			if forest and call("in_forest",p): wood += SNEAK_STEP
+			var slope := (ground+SNEAK_BODY-eye)/d
+			if not blocked and wood<SNEAK_WOOD and slope>=horizon: seen[ray*steps+step] = 1
+			horizon = maxf(horizon,(ground-eye)/d)
+	var grid := AStarGrid2D.new()
+	grid.region = nav.region
+	grid.cell_size = nav.cell_size
+	grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+	grid.update()
+	for cz in range(nav.region.size.y): # šķēršļi tie paši, kas parastajā režģī
+		for cx in range(nav.region.size.x):
+			if nav.is_point_solid(Vector2i(cx,cz)): grid.set_point_solid(Vector2i(cx,cz))
+	var middle := cell(watch)
+	var span := int(SNEAK_REACH/2.0)+1
+	for cz in range(maxi(0,middle.y-span),mini(nav.region.size.y,middle.y+span+1)):
+		for cx in range(maxi(0,middle.x-span),mini(nav.region.size.x,middle.x+span+1)):
+			var c := Vector2i(cx,cz)
+			if grid.is_point_solid(c): continue
+			var p := world_flat(c)
+			var d := Vector2(p.x-watch.x,p.z-watch.z).length()
+			if d>=SNEAK_REACH or not seen_in(seen,watch,p): continue
+			grid.set_point_weight_scale(c,1.0+SNEAK_COST*(1.0-d/SNEAK_REACH))
+	call_deferred("sneak_finish")
+	return [seen,grid]
+
+func sneak_finish() -> void:
+	if sneak_thread!=null and sneak_thread.is_started(): sneak_ready(sneak_thread.wait_to_finish())
+
+func sneak_ready(result: Array) -> void:
+	sneak_thread = null
+	sneak_seen = result[0]
+	sneak_nav = result[1]
+	sneak_version += 1
+
+# Šūnas vidus bez augstuma (world() rēķina augstumu, kas te nav vajadzīgs).
+func world_flat(c: Vector2i) -> Vector3:
+	var a := world(Vector2i.ZERO)
+	var b := world(Vector2i.ONE)
+	return Vector3(a.x+(b.x-a.x)*c.x,0,a.z+(b.z-a.z)*c.y)
+
+# Vai šo vietu redz no sargājamās ēkas (noliecies cilvēks).
+func seen_from_watch(p: Vector3) -> bool:
+	if sneak_nav==null: return false
+	return seen_in(sneak_seen,sneak_from,p)
+
+func seen_in(seen: PackedByteArray, watch: Vector3, p: Vector3) -> bool:
+	var gap := Vector2(p.x-watch.x,p.z-watch.z)
+	var d := gap.length()
+	if d>=SNEAK_REACH or d<SNEAK_STEP: return d<SNEAK_STEP
+	var ray := posmod(roundi(atan2(gap.y,gap.x)/TAU*SNEAK_RAYS),SNEAK_RAYS)
+	var step := clampi(roundi(d/SNEAK_STEP)-1,0,int(SNEAK_REACH/SNEAK_STEP)-1)
+	return seen[ray*int(SNEAK_REACH/SNEAK_STEP)+step]==1
+
+# Tuvu ēkai un redzamā vietā — jāzogas noliecies.
+func sneak_crouch(p: Vector3) -> bool:
+	return sneak_nav!=null and Vector2(p.x-sneak_from.x,p.z-sneak_from.z).length()<SNEAK_CROUCH and seen_from_watch(p)
+
+func sneak_path(from: Vector3, to: Vector3) -> Array[Vector3]:
+	if sneak_nav==null: return path(from,to)
+	var output: Array[Vector3] = []
+	var a := nearest_open(cell(from))
+	var b := nearest_open(cell(to))
+	if not sneak_nav.is_in_boundsv(a) or not sneak_nav.is_in_boundsv(b): return output
+	var cells: Array[Vector2i] = sneak_nav.get_id_path(a,b)
+	# Iztaisno tikai pa neredzamām šūnām (lai taisne nepārlec pāri klajumam, ko ceļš apgāja).
+	var kept: Array[Vector2i] = []
+	if not cells.is_empty(): kept.append(cells[0])
+	var at := 0
+	while at<cells.size()-1:
+		var next := at+1
+		var far := mini(at+STRAIGHT_LOOK,cells.size()-1)
+		while far>at+1:
+			if clear_line(cells[at],cells[far]) and hidden_line(cells[at],cells[far]): next = far; break
+			far -= maxi(1,(far-at)/4)
+		kept.append(cells[next])
+		at = next
+	for c in kept: output.append(world(c))
+	return output
+
+func hidden_line(a: Vector2i, b: Vector2i) -> bool:
+	var steps := maxi(absi(b.x-a.x),absi(b.y-a.y))
+	var limit := maxf(sneak_nav.get_point_weight_scale(a),sneak_nav.get_point_weight_scale(b))
+	for i in range(1,steps):
+		var c := Vector2i(Vector2(a).lerp(Vector2(b),float(i)/steps).round())
+		if sneak_nav.is_in_boundsv(c) and sneak_nav.get_point_weight_scale(c)>limit+0.01: return false
+	return true
+
 func build_understory(rng: RandomNumberGenerator) -> void:
 	var shrubs: Array[Transform3D] = []
 	var fallen: Array[Transform3D] = []
