@@ -1,0 +1,10 @@
+Pistoļu modeļi (p38.glb/.scn, tt33.glb/.scn) — licence Creative Commons Attribution 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+
+p38:  "Pistol Walther P38 (FREE)", autors artyrlevitsky
+      https://sketchfab.com/3d-models/pistol-walther-p38-free-00a702237d3c41eb88215f731c996a4a
+tt33: "TT-33 Tokarev (game ready)", autors filiphak
+      https://sketchfab.com/3d-models/tt-33-tokarev-game-ready-84a6ee9627844b79b02cb8fe212e7fc1
+
+Izmaiņas: tekstūras samazinātas no 4096 līdz 1024 punktiem; P38 materiāli pārvērsti no specular/glossiness uz
+metallic/roughness; modeļi pagriezti un pārbīdīti ieroča telpā; TT-33 komplektā bijusī čaula un lode izņemtas.
+Sagatavošana: project/tests/import_pistols.gd.

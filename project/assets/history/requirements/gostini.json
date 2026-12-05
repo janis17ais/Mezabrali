@@ -1,0 +1,248 @@
+{
+ "id": "gostini",
+ "nosaukums": "Gostiņu ieņemšana",
+ "datums": "07.01.1946.",
+ "statuss": "plānota; nav uzbūvēta",
+ "kas_sis_ir": "Prasības šīs misijas izveidei. Fakti ņemti no publicētajiem avotiem (saites: plans/gostini.json, lauks avoti); viss, kas apzīmēts ar „pieņēmums” vai „iecere”, pirms būves jāpārbauda vai jāizlemj.",
+ "kopigas_prasibas": "res://assets/history/requirements/LASI-MANI.md",
+ "saistitie_faili": {
+  "pavele_un_apraksts": "res://assets/history/missions.json (id=gostini, lauks order)",
+  "plans": "res://assets/history/plans/gostini.json",
+  "shemas": [
+   "res://assets/history/schemes/gostini.jpg",
+   "res://assets/history/schemes/gostini-lva.jpg"
+  ],
+  "solu_kadri": [
+   "res://assets/history/steps/gostini-0.jpg",
+   "res://assets/history/steps/gostini-1.jpg",
+   "res://assets/history/steps/gostini-2.jpg",
+   "res://assets/history/steps/gostini-3.jpg",
+   "res://assets/history/steps/gostini-4.jpg"
+  ],
+  "laikapstakli": "res://assets/data/gostini.json",
+  "debess": "res://assets/data/sky/gostini.json"
+ },
+ "speletaja_loma": "Ierindas kaujinieks pēc spēlētāja izvēles (missions.json → roster, izvelams=true); komandieri nav izvēlami.",
+ "uzdevums": "Grupa „Tēvoča” vadībā 6. janvārī 22.00 ieņem Gostiņu izpildkomiteju un pastu, pārtrauc sakarus un satiksmi, paņem izsūtāmo iedzīvotāju sarakstu un dokumentus un pēc divām stundām atiet.",
+ "iecere": "Visām grupām sākt vienlaikus pēc signālraķetes, lai pilsētā neviens nepaspēj paziņot. Tilta sardzi neaiztikt un tās ugunī nelīst. Darbu beigt divās stundās un izklīst divos virzienos.",
+ "vieta": {
+  "lat": 56.6131,
+  "lon": 25.7731,
+  "precizitate": "Bij. izpildkomitejas ēka — Lielā iela 17, Pļaviņas (56.6131, 25.7731, OpenStreetMap adrese).",
+  "apvidus": [
+   "Laukums ~2 × 1,5 km: Lielā iela gar Daugavu, izpildkomiteja (Lielā iela 17), pasts, dzelzceļa tilts pār Aivieksti."
+  ],
+  "apvidus_vektori": "plans/gostini.json → shemas[0].apvidus_musdienu (OpenStreetMap, mūsdienu stāvoklis; jāsalīdzina ar vēsturisko karti)"
+ },
+ "laiks": {
+  "laika_josla": "MSK (UTC+3)",
+  "ieteiktais_sakums_msk": "1946-01-06 22:00",
+  "ieteiktais_sakums_unix": -756882000,
+  "sakuma_pamatojums": "sākums, ja „naktī uz 7. janvāri”",
+  "atslegas_brizi": [
+   {
+    "laiks_msk": "1946-01-06 22:00",
+    "unix": -756882000,
+    "notikums": "sākums, ja „naktī uz 7. janvāri”"
+   },
+   {
+    "laiks_msk": "1946-01-07 00:00",
+    "unix": -756874800,
+    "notikums": "beigas, ja „naktī uz 7. janvāri”"
+   },
+   {
+    "laiks_msk": "1946-01-07 22:00",
+    "unix": -756795600,
+    "notikums": "sākums, ja 7. janvārī"
+   },
+   {
+    "laiks_msk": "1946-01-08 00:00",
+    "unix": -756788400,
+    "notikums": "beigas, ja 7. janvārī"
+   }
+  ],
+  "datu_aptvere_unix": [
+   -757036800,
+   -756694800
+  ],
+  "ielade": "weather.load_mission(\"gostini\"), pēc tam weather.timestamp = ieteiktais_sakums_unix",
+  "gaisma_un_laikapstakli": [
+   "22.00 ir pilnīga tumsa: šaurs Mēness sirpis jau norietējis.",
+   "Atkusnis ap 0…+3 °C, slapjš sniegs un lietus, rietumu vējš brāzmās 40–50 km/h.",
+   "Signālraķete un trasējošās lodes šādā naktī redzamas tālu."
+  ]
+ },
+ "speki": {
+  "savejie_pavele": [
+   "Kopā 15 kaujinieki. Komandieris — „Tēvocis”. Pavēlē visi saukti iesaukās.",
+   "Šosejas postenis — Pļaviņu puse (4), vecākais „Kalējs”: „Kalējs” (mašīnpistole MP 40), „Jūrnieks” (šautene Mosin), „Krauklis” (snaiperšautene Mauser 98k ar optiku), „Zēns” (šautene Mosin; skolnieks).",
+   "Šosejas postenis — Krustpils puse (3), vecākais „Mednieks”: „Mednieks” (mašīnpistole MP 40), „Garais” (rokas ložmetējs MG 34), „Mazais” (šautene Mosin; skolnieks).",
+   "Pasta grupa (3), vecākais „Rudais”: „Rudais” (mašīnpistole MP 40), „Melnais” (šautene Mauser 98k), „Stārķis” (šautene Mauser 98k).",
+   "Izpildkomitejas grupa (5), vecākais „Tēvocis”: „Tēvocis” (mašīnpistole MP 40 un pistole un signālpistole), „Dakteris” (mašīnpistole MP 40), „Zibens” (šautene Mauser 98k), „Pērkons” (šautene Mosin), „Sprīdītis” (šautene Mosin; skolnieks)."
+  ],
+  "savejie_sastavs": "missions.json → roster",
+  "pretinieks_zinams": [
+   "Pretinieks: tiltu pār Aivieksti sargā 20+ armijas karavīri ar automātiskajiem ieročiem; pilsētā bruņoti varas pārstāvji, kas slēpjas pagrabos."
+  ],
+  "pretinieks_pienemumi_pavele": [
+   "Tilta sardze savu posteni neatstās, bet šaus pilsētas virzienā.",
+   "Varas pārstāvji pretoties nemēģinās un slēpsies.",
+   "Palīgspēki no Pļaviņām vai Krustpils — ne ātrāk kā pēc divām stundām."
+  ],
+  "pievienotie": "Grupai uz akcijas laiku pievienoti trīs skolnieki — „Zēns”, „Mazais” un „Sprīdītis”; pēc akcijas viņi nodod ieročus un atgriežas Pļaviņās.",
+  "civiliedzivotaji": "Pilsētas iedzīvotāji ir mājās; pa ielām nešaut bez vajadzības."
+ },
+ "telu_izskats": {
+  "ticamiba": "[F] foto; [A] rakstīts avots; [V] vispārēja perioda prakse, šim notikumam nav apstiprināta; [?] nav zināms",
+  "speles_teliem": [
+   "Partizāni: pieņēmums — ziemas civilās drēbes un formas daļas kā citās 1945./46. g. ziemas grupās.",
+   "Pretinieks: sardze šineļos pie tilta; ložmetēja trasējošās lodes ir avotā."
+  ],
+  "pavele_apgerbs": "Civilās ziemas drēbes un formas daļas; skolnieki civilā, bez atšķirības zīmēm.",
+  "partizanu_apgerbs": [
+   "[?] R. Pārupa grupas fotogrāfiju no šī laika neatradu; apģērbs avotā nav aprakstīts.",
+   "[A] 12 vīri un 3 skolnieki."
+  ],
+  "partizanu_brunojums": [
+   "[?] Ieroču saraksta nav.",
+   "[A] Akcija sākas ar signālraķeti."
+  ],
+  "pretinieka_apgerbs": [
+   "[?] Apraksta nav.",
+   "[A] Tilta sardze — armijas karavīri; pilsētā bruņoti varas pārstāvji."
+  ],
+  "pretinieka_brunojums": [
+   "[A] Tilta sardzei (20+) automātiskie ieroči un ložmetējs ar trasējošām lodēm."
+  ]
+ },
+ "merki_pa_soliem": [
+  {
+   "nr": 1,
+   "merkis": "Pēc signālraķetes apturēt satiksmi",
+   "apraksts": "22.00 signālraķete: abi šosejas posteņi aptur satiksmi.",
+   "pamats": "avots",
+   "kadrs": "res://assets/history/steps/gostini-1.jpg"
+  },
+  {
+   "nr": 2,
+   "merkis": "Pārraut sakarus pastā",
+   "apraksts": "Pasta grupa pārgriež vadus un sašauj komutatoru.",
+   "pamats": "avots",
+   "kadrs": "res://assets/history/steps/gostini-2.jpg"
+  },
+  {
+   "nr": 3,
+   "merkis": "Ieņemt izpildkomiteju",
+   "apraksts": "„Tēvoča” grupa ieņem izpildkomiteju un iznes sarakstu, dokumentus, rakstāmmašīnas un radio.",
+   "pamats": "avots",
+   "kadrs": "res://assets/history/steps/gostini-3.jpg"
+  },
+  {
+   "nr": 4,
+   "merkis": "Atiet uz izejas punktu",
+   "apraksts": "24.00 atiešana uz izejas punktu; skolnieki nodod ieročus un gar dzelzceļu atgriežas Pļaviņās, pārējie caur Spīganu uz bunkuru pie Kaķīšiem.",
+   "pamats": "avots",
+   "kadrs": "res://assets/history/steps/gostini-4.jpg"
+  }
+ ],
+ "apaksvienibu_uzdevumi": [
+  "Šosejas postenis — Pļaviņu puse („Kalējs”): pēc signālraķetes aptur satiksmi uz šosejas Pļaviņu pusē; „Krauklis” ar snaiperšauteni tumsā šauj pa to automašīnu lukturiem, kuras neapstājas.",
+  "Šosejas postenis — Krustpils puse („Mednieks”): pēc signālraķetes aptur satiksmi uz šosejas Krustpils pusē.",
+  "Pasta grupa („Rudais”): pārgriež telefona vadus un sašauj komutatoru pastā.",
+  "Izpildkomitejas grupa („Tēvocis”): ieņem izpildkomiteju Lielajā ielā 17; paņem izsūtāmo sarakstu, dokumentus, rakstāmmašīnas un radio."
+ ],
+ "ierobezojumi_un_koordinacija": [
+  "Sākums 22.00 pēc sarkanas signālraķetes; beigas 24.00 pēc zaļas.",
+  "Uz tilta sardzi nešaut, ja tā nenāk pilsētā.",
+  "Iedzīvotājus neaiztikt; aizturētos atlaist pēc akcijas.",
+  "Izejas punkts — meža mala aiz kapsētas."
+ ],
+ "nodrosinajums": [
+  "Trofejas nes izpildkomitejas grupa; radio — „Dakteris”.",
+  "Ievainotos pārsien „Dakteris”.",
+  "Skolnieku šautenes izejas punktā pieņem „Kalējs”."
+ ],
+ "vadiba": [
+  "Komandieris — „Tēvocis”, ar izpildkomitejas grupu.",
+  "Vietnieks — „Rudais” (pasta grupa)."
+ ],
+ "sakari_un_signali": [
+  "Sākums — sarkana signālraķete; atiešana — zaļa.",
+  "Parole „Aiviekste”, atsauksme „Daugava”."
+ ],
+ "izdomats_spelei": [
+  "Savējo spēku sadalījums grupās, katra kaujinieka ierocis, ieroču un munīcijas skaits, granātu skaits, apģērba apraksts, pārtika, medicīniskā palīdzība, paroles, signāli, laiki, kas avotos nav minēti, un vietnieki ir izdomāti spēlei. Avotos apliecinātais ir pielikumos par vēsturisko norisi, spēkiem un avotiem.",
+  "Spēlei izdomātas iesaukas vēsturiskām personām, kuru īstās iesaukas publicētajos avotos neatradu: „Tēvocis” — Rihards Pārups.",
+  "Pārējās iesaukas ir izdomātas un neattiecas uz konkrētām vēsturiskām personām: „Kalējs”, „Jūrnieks”, „Krauklis”, „Zēns”, „Mednieks”, „Garais”, „Mazais”, „Rudais”, „Melnais”, „Stārķis”, „Dakteris”, „Zibens”, „Pērkons”, „Sprīdītis”.",
+  "Pretinieka „Pieņēmumi” ir izdomāts partizānu novērtējums pirms operācijas; „Zināms” ir no avotiem.",
+  "Kartē ar pārtrauktu līniju zīmētie elementi (virzieni, posteņu vietas, gredzenu rādiusi) ir pieņēmumi."
+ ],
+ "vesturiski_pec_avotiem": [
+  "Partizāni: 12 Riharda Pārupa grupas vīri + 3 skolnieki, darbojas grupās.",
+  "Grupas abpus pilsētai — aptur satiksmi uz šosejas (vietas kartē — pieņēmums).",
+  "Grupa pastā — pārgriež vadus, sašauj komutatoru.",
+  "Grupa izpildkomitejā (Lielā iela 17) — izsūtāmo saraksts, dokumenti, 2 rakstāmmašīnas, radio.",
+  "Skolnieki — izejas punktā nodod ieročus, gar dzelzceļu uz Pļaviņām.",
+  "Pārupieši — caur Spīganu uz bunkuru pie Kaķīšiem.",
+  "Sākums 22.00 ar signālraķeti; ilgums ~2 stundas.",
+  "Izejas punkta vieta kartē — pieņēmums.",
+  "Trofejas: izsūtāmo saraksts, dokumenti, 2 rakstāmmašīnas, radio.",
+  "Par munīciju un medicīnu publicētajos avotos ziņu nav; ievainoto nav.",
+  "Komandieris: Rihards Pārups.",
+  "Sākuma signāls — signālraķete 22.00.",
+  "Pretinieka sakari pārtraukti pastā: pārgriezti vadi, sašauts komutators.",
+  "Akcijā iegūst izsūtāmo iedzīvotāju sarakstu. Par iedzīvotājiem akcijas laikā publicētajos avotos ziņu nav.",
+  "Grupai pievienoti 3 skolnieki; pēc akcijas viņi izejas punktā nodod ieročus un gar dzelzceļu atgriežas Pļaviņās.",
+  "Pēc signālraķetes vienlaikus apturēt satiksmi abpus pilsētai, pārraut sakarus pastā un ieņemt izpildkomiteju; pēc ~2 stundām atiet. Formulēts pēc notikumu gaitas."
+ ],
+ "misijas_atskaite": {
+  "vesturiski": {
+   "iznakums": "Izpildkomiteja un pasts ieņemti; iegūts izsūtāmo saraksts, dokumenti, 2 rakstāmmašīnas, radio. Nevienā pusē nav ne kritušo, ne ievainoto.",
+   "partizani_krituši": 0,
+   "partizani_gusta": 0,
+   "pretinieka_zaudejumi": "nav",
+   "ilgums": "~2 stundas no 22.00"
+  },
+  "salidzinat": [
+   "izpildītie soļi no pavēles 3.b punkta",
+   "kritušie un ievainotie savējie",
+   "gūstā nonākušie",
+   "pretinieka zaudējumi",
+   "ilgums",
+   "izlietotā munīcija",
+   "vai spēlētāja tēls izdzīvoja un cik reižu spēlētājs mainīja tēlu"
+  ],
+  "piezime": "null nozīmē, ka skaitlis publicētajos avotos nav minēts."
+ },
+ "buves_piezimes": [
+  "Laukums ~2 × 1,5 km: Lielā iela gar Daugavu, izpildkomiteja (Lielā iela 17), pasts, dzelzceļa tilts pār Aivieksti.",
+  "Sākums 22.00 ar signālraķeti; ilgums ~2 stundas; nakts, janvāris.",
+  "Partizāni 12 + 3 skolnieki grupās: sakaru pārraušana pastā, satiksmes apturēšana abpus pilsētai, izpildkomiteja.",
+  "Pretinieks: tilta apsardze 20+ ar automātiskajiem ieročiem un ložmetēju (trasējošās lodes); varasvīri slēpjas pagrabos.",
+  "Mērķis: izsūtāmo saraksts un dokumenti, 2 rakstāmmašīnas, radio; bez zaudējumiem; atiešana uz izejas punktu."
+ ],
+ "vesturiskais_iznakums": [
+  "22.00 signālraķete; satiksme apturēta abpus pilsētai.",
+  "Pasts: pārgriež vadus, sašauj komutatoru.",
+  "Izpildkomiteja: izsūtāmo saraksts, dokumenti, 2 rakstāmmašīnas, radio.",
+  "No tilta puses šauj ložmetējs; pēc ~2 stundām atiet.",
+  "Zaudējumi: nevienā pusē nav ne kritušo, ne ievainoto."
+ ],
+ "vesturiski_vajadzigie_objekti": {
+  "saraksts": [
+   "izpildkomitejas ēka (Lielā iela 17)",
+   "pasts ar komutatoru",
+   "dzelzceļa tilts pār Aivieksti",
+   "signālraķete, trasējošās lodes",
+   "balsta ložmetējs",
+   "automašīnas ar ieslēgtiem lukturiem uz šosejas; lukturus var sašaut"
+  ],
+  "piezime": "Saraksts izriet no avotiem; kuri no šiem modeļiem un mehānikām spēlē jau ir, jāpārbauda ASSETU-LICENCES.md un scripts/ pirms būves."
+ },
+ "jaizlemj_vai_janoskaidro_pirms_buves": [
+  "Datums: nakts uz 7. janvāri vai 7. janvāris.",
+  "Pasta un bloķēšanas vietas.",
+  "Izejas punkta vieta.",
+  "H. Mangeļa atmiņas; pasta, bloķēšanas vietas un ielas avotā nav nosauktas. Datējums: „naktī uz 7. janvāri” vai 7. janvāris."
+ ]
+}

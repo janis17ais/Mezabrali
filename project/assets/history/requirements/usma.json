@@ -1,0 +1,219 @@
+{
+ "id": "usma",
+ "nosaukums": "Sakari pie Usmas",
+ "datums": "1946. gada septembris",
+ "statuss": "plānota; nav uzbūvēta",
+ "kas_sis_ir": "Prasības šīs misijas izveidei. Fakti ņemti no publicētajiem avotiem (saites: plans/usma.json, lauks avoti); viss, kas apzīmēts ar „pieņēmums” vai „iecere”, pirms būves jāpārbauda vai jāizlemj.",
+ "kopigas_prasibas": "res://assets/history/requirements/LASI-MANI.md",
+ "saistitie_faili": {
+  "pavele_un_apraksts": "res://assets/history/missions.json (id=usma, lauks order)",
+  "plans": "res://assets/history/plans/usma.json",
+  "shemas": [
+   "res://assets/history/schemes/usma.jpg",
+   "res://assets/history/schemes/usma-lva.jpg"
+  ],
+  "solu_kadri": [
+   "res://assets/history/steps/usma-0.jpg",
+   "res://assets/history/steps/usma-1.jpg",
+   "res://assets/history/steps/usma-2.jpg",
+   "res://assets/history/steps/usma-3.jpg"
+  ],
+  "laikapstakli": "res://assets/data/usma.json",
+  "debess": "res://assets/data/sky/usma.json"
+ },
+ "speletaja_loma": "Ierindas kaujinieks pēc spēlētāja izvēles (missions.json → roster, izvelams=true); komandieri nav izvēlami.",
+ "uzdevums": "Sakarnieki „Auseklis” un „Tālavs” 6. septembrī nogādā delegātu „Jumi” un ziņu no Spāres puses līdz sardzes postenim pie apspriedes vietas Usmas ezera mežos, neiesaistoties kaujā.",
+ "iecere": "Iet pa mežu, šoseju un dzelzceļu šķērsot starp patruļām vietā, kur mežs pienāk tuvu abās pusēs; pie posteņa pieteikties ar paroli.",
+ "vieta": {
+  "lat": 57.205,
+  "lon": 22.17,
+  "precizitate": "Usmas ezera vidus; apspriedes vieta publicētajos avotos nav precizēta.",
+  "apvidus": [
+   "Stealth misija bez kaujas: sakarnieks nogādā ziņu vai pavada delegātu līdz sardzes postenim.",
+   "Laukums pēc izvēles ezera austrumu krasta mežos; šoseja un dzelzceļš Rīga–Ventspils kā bīstamā josla."
+  ],
+  "apvidus_vektori": "plans/usma.json → shemas[0].apvidus_musdienu (OpenStreetMap, mūsdienu stāvoklis; jāsalīdzina ar vēsturisko karti)"
+ },
+ "laiks": {
+  "laika_josla": "MSK (UTC+3)",
+  "ieteiktais_sakums_msk": "1946-09-06 12:00",
+  "ieteiktais_sakums_unix": -735922800,
+  "sakuma_pamatojums": "dibināšanas saiets",
+  "atslegas_brizi": [
+   {
+    "laiks_msk": "1946-09-06 12:00",
+    "unix": -735922800,
+    "notikums": "dibināšanas saiets"
+   },
+   {
+    "laiks_msk": "1946-09-06 22:00",
+    "unix": -735886800,
+    "notikums": "nakts starp sanāksmes dienām"
+   },
+   {
+    "laiks_msk": "1946-09-07 12:00",
+    "unix": -735836400,
+    "notikums": "vadītāju sanāksme"
+   }
+  ],
+  "datu_aptvere_unix": [
+   -736041600,
+   -735699600
+  ],
+  "ielade": "weather.load_mission(\"usma\"), pēc tam weather.timestamp = ieteiktais_sakums_unix",
+  "gaisma_un_laikapstakli": [
+   "Diena gara — 13,5 h; tumsa no ~20.55.",
+   "6. septembrī līst (11 mm), 7. septembrī mazāk; +12,5…+18,9 °C.",
+   "Mēness turas zemu dienvidos — mežā naktī gaismas tikpat kā nav."
+  ]
+ },
+ "speki": {
+  "savejie_pavele": [
+   "Kopā 60 kaujinieki. Komandieris — „Šerifs”. Pavēlē visi saukti iesaukās.",
+   "Sakarnieki (3), vecākais „Auseklis”: „Auseklis” (pistole), „Jumis” (pistole; delegāts), „Tālavs” (mašīnpistole MP 40).",
+   "Sardzes posteņi (9), vadītājs „Namejs”: 3 triecienšautenes StG 44, 3 mašīnpistoles MP 40, 3 šautenes Mauser 98k.",
+   "Apspriedes dalībnieki (48), pie komandiera „Šerifs”: 6 triecienšautenes StG 44, 20 mašīnpistoles MP 40, 12 šautenes Mauser 98k, 10 pistoles."
+  ],
+  "savejie_sastavs": "missions.json → roster",
+  "pretinieks_zinams": [
+   "Klāt čekas aģenti: Marģers Vītoliņš (fotografē sanāksmi) un Jānis Vanags „Kaminskis”."
+  ],
+  "pretinieks_pienemumi_pavele": [
+   "Šoseju un dzelzceļu apsargā patruļas pa diviem–trim vīriem; pie pārbrauktuvēm posteņi.",
+   "Par apspriedi pretinieks nezina."
+  ],
+  "pievienotie": "Nav.",
+  "civiliedzivotaji": "Uz šosejas un pie stacijām ir civiliedzīvotāji; no viņiem izvairīties."
+ },
+ "telu_izskats": {
+  "ticamiba": "[F] foto; [A] rakstīts avots; [V] vispārēja perioda prakse, šim notikumam nav apstiprināta; [?] nav zināms",
+  "speles_teliem": [
+   "Labāk dokumentētā misija: tēlus var veidot tieši pēc četrām fotogrāfijām.",
+   "Sardzes posteņi ar StG 44 un mašīnpistolēm; delegāti ar pistolēm un binokļiem."
+  ],
+  "pavele_apgerbs": "Lauka cepures un frenči vai civilās žaketes; bez mēteļiem. Sakarnieki civilā, ieroči paslēpti.",
+  "partizanu_apgerbs": [
+   "[F] Paša notikuma fotogrāfijas: ap 20 cilvēku, vairākums lauka cepurēs ar nagu un frenčos ar krūšu kabatām, daži civilās žaketēs un žokejcepurēs; viena sieviete (LNPA „Kurzeme” dibināšanas saiets, 06.09.1946. (LNPA); Grupu vadītāju sanāksme, 07.09.1946. (LNPA); Ceļā uz apspriedi Usmas mežos, 1946. g. septembris (LNPA); Kabiles partizāni pie Usmas ezera, 1946. g. septembris (LSM)).",
+   "[A] ERA5: +12,5…+18,9 °C, 6. septembrī 11 mm lietus."
+  ],
+  "partizanu_brunojums": [
+   "[F] Automātiskie ieroči ar izliektu magazīnu (siluets kā StG 44), mašīnpistoles, binokļi."
+  ],
+  "pretinieka_apgerbs": [
+   "[A] Fotografējis čekas aģents M. Vītoliņš — viņš ir starp dalībniekiem, ģērbts kā partizāns."
+  ],
+  "pretinieka_brunojums": [
+   "[?] Pretinieka spēku pie saieta nav; misijā tie ir spēles iecere."
+  ]
+ },
+ "merki_pa_soliem": [
+  {
+   "nr": 1,
+   "merkis": "Grupas ierodas apspriedes rajonā",
+   "apraksts": "Grupu delegāti ierodas no Kabiles–Rendas un no Ventspils–Puzes puses.",
+   "pamats": "iecere vai pieņēmums",
+   "kadrs": "res://assets/history/steps/usma-1.jpg"
+  },
+  {
+   "nr": 2,
+   "merkis": "Šķērsot šoseju un dzelzceļu Rīga–Ventspils",
+   "apraksts": "Sakarnieki ar „Jumi” šķērso šoseju un dzelzceļu Rīga–Ventspils.",
+   "pamats": "iecere vai pieņēmums",
+   "kadrs": "res://assets/history/steps/usma-2.jpg"
+  },
+  {
+   "nr": 3,
+   "merkis": "Nonākt līdz sardzes postenim",
+   "apraksts": "Cauri mežam līdz sardzes postenim; „Jumi” nodot posteņa vecākajam „Namejam”.",
+   "pamats": "iecere vai pieņēmums",
+   "kadrs": "res://assets/history/steps/usma-3.jpg"
+  }
+ ],
+ "apaksvienibu_uzdevumi": [
+  "Sakarnieki („Auseklis”): nogādā ziņu un delegātu „Jumi” līdz sardzes postenim pie apspriedes vietas.",
+  "Sardzes posteņi („Namejs”): trīs posteņi ap apspriedes vietu; laiž cauri tikai ar paroli.",
+  "Apspriedes dalībnieki („Šerifs”): grupu vadītāji un delegāti no 16 grupām."
+ ],
+ "ierobezojumi_un_koordinacija": [
+  "Kaujā neiesaistīties; sastopot patruļu — paslēpties vai apiet.",
+  "Pie posteņa jābūt līdz tumsai (20.55).",
+  "Ja „Jumis” tiek aizturēts — ziņu nogādā „Auseklis” viens."
+ ],
+ "nodrosinajums": [
+  "Pārtika: sausā deva vienai dienai.",
+  "Ieroči tikai pašaizsardzībai."
+ ],
+ "vadiba": [
+  "Sakarnieku vecākais — „Auseklis”.",
+  "Apspriedi vada „Šerifs”; posteņus — „Namejs”."
+ ],
+ "sakari_un_signali": [
+  "Parole „Usma”, atsauksme „Kurzeme”.",
+  "Pie posteņa — trīs pūces saucieni, atbilde divi."
+ ],
+ "izdomats_spelei": [
+  "Savējo spēku sadalījums grupās, katra kaujinieka ierocis, ieroču un munīcijas skaits, granātu skaits, apģērba apraksts, pārtika, medicīniskā palīdzība, paroles, signāli, laiki, kas avotos nav minēti, un vietnieki ir izdomāti spēlei. Avotos apliecinātais ir pielikumos par vēsturisko norisi, spēkiem un avotiem.",
+  "Vēsturiskas iesaukas: „Šerifs” — Ēvalds Pakulis.",
+  "Pārējās iesaukas ir izdomātas un neattiecas uz konkrētām vēsturiskām personām: „Auseklis”, „Jumis”, „Tālavs”, „Namejs”.",
+  "Pretinieka „Pieņēmumi” ir izdomāts partizānu novērtējums pirms operācijas; „Zināms” ir no avotiem.",
+  "Kartē ar pārtrauktu līniju zīmētie elementi (virzieni, posteņu vietas, gredzenu rādiusi) ir pieņēmumi."
+ ],
+ "vesturiski_pec_avotiem": [
+  "Gandrīz 60 dalībnieku no 16 mežabrāļu grupām; apvienība pēc tam — 17 grupas, ap 500 cilvēku.",
+  "Ievēlēts vadītājs Ēvalds Pakulis; izveidota LNPA „Kurzeme”.",
+  "Sakarnieks — ziņa vai delegāts līdz sardzes postenim (iecere).",
+  "Sardzes posteņi apspriedes rajonā (iecere).",
+  "Dibināšanas saiets 6. septembrī, vadītāju sanāksme 7. septembrī.",
+  "Misija bez kaujas (iecere).",
+  "Apspriedes precīza vieta nav publicēta.",
+  "Par apgādi saieta laikā publicētajos avotos ziņu nav.",
+  "Sanāksmē par vadītāju ievēlēts Ēvalds Pakulis; izveidota LNPA „Kurzeme”.",
+  "Par signāliem un parolēm publicētajos avotos ziņu nav.",
+  "Publicētajos avotos ziņu nav.",
+  "Nav.",
+  "Slepens sakarnieka ceļš uz sanāksmi: no Spāres puses pāri šosejai un dzelzceļam, cauri mežam līdz sardzes postenim.",
+  "Vēsturiski pamatots: laiks, „pie Usmas ezera Talsu apriņķī”, dalībnieku skaits, aģenti. Maršruti, posteņi, patruļas — iecere."
+ ],
+ "misijas_atskaite": {
+  "vesturiski": {
+   "iznakums": "Saiets notiek; izveidota LNPA „Kurzeme”, par vadītāju ievēlēts Ēvalds Pakulis. Sanāksmi fotografē čekas aģents. Sakarnieka uzdevums ir spēles iecere.",
+   "partizani_krituši": null,
+   "partizani_gusta": null,
+   "pretinieka_zaudejumi": "nav",
+   "ilgums": "6.–7. septembris"
+  },
+  "salidzinat": [
+   "izpildītie soļi no pavēles 3.b punkta",
+   "kritušie un ievainotie savējie",
+   "gūstā nonākušie",
+   "pretinieka zaudējumi",
+   "ilgums",
+   "izlietotā munīcija",
+   "vai spēlētāja tēls izdzīvoja un cik reižu spēlētājs mainīja tēlu"
+  ],
+  "piezime": "null nozīmē, ka skaitlis publicētajos avotos nav minēts."
+ },
+ "buves_piezimes": [
+  "Stealth misija bez kaujas: sakarnieks nogādā ziņu vai pavada delegātu līdz sardzes postenim.",
+  "Laukums pēc izvēles ezera austrumu krasta mežos; šoseja un dzelzceļš Rīga–Ventspils kā bīstamā josla.",
+  "Vēsturiskais spriegums: sanāksmē jau ir divi čekas aģenti — spēlētājs to nezina.",
+  "Precīza vieta jānoskaidro LU maģistra darbā vai arhīvā, pirms būvēt konkrētu apvidu."
+ ],
+ "vesturiskais_iznakums": [
+  "Zaudējumi publicētajos avotos nav minēti."
+ ],
+ "vesturiski_vajadzigie_objekti": {
+  "saraksts": [
+   "šoseja un dzelzceļš ar patruļām",
+   "sardzes postenis",
+   "delegātu tēli pēc četrām fotogrāfijām",
+   "StG 44, binokļi"
+  ],
+  "piezime": "Saraksts izriet no avotiem; kuri no šiem modeļiem un mehānikām spēlē jau ir, jāpārbauda ASSETU-LICENCES.md un scripts/ pirms būves."
+ },
+ "jaizlemj_vai_janoskaidro_pirms_buves": [
+  "Apspriedes precīza vieta — LU maģistra darbs vai arhīvs.",
+  "Vai spēlētājs nes ziņu vai pavada delegātu.",
+  "Skat. kopīgās sadaļas „Avotu un datu nesakritības” un „Ko neizdevās iegūt”."
+ ]
+}

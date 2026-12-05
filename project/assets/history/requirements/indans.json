@@ -1,0 +1,210 @@
+{
+ "id": "indans",
+ "nosaukums": "Indāna–Grāvelsona pēdējā kauja",
+ "datums": "25.02.1950.",
+ "statuss": "plānota; nav uzbūvēta",
+ "kas_sis_ir": "Prasības šīs misijas izveidei. Fakti ņemti no publicētajiem avotiem (saites: plans/indans.json, lauks avoti); viss, kas apzīmēts ar „pieņēmums” vai „iecere”, pirms būves jāpārbauda vai jāizlemj.",
+ "kopigas_prasibas": "res://assets/history/requirements/LASI-MANI.md",
+ "saistitie_faili": {
+  "pavele_un_apraksts": "res://assets/history/missions.json (id=indans, lauks order)",
+  "plans": "res://assets/history/plans/indans.json",
+  "shemas": [
+   "res://assets/history/schemes/indans.jpg",
+   "res://assets/history/schemes/indans-apvidus.jpg",
+   "res://assets/history/schemes/indans-apvidus-lva.jpg"
+  ],
+  "solu_kadri": [
+   "res://assets/history/steps/indans-0.jpg",
+   "res://assets/history/steps/indans-1.jpg",
+   "res://assets/history/steps/indans-2.jpg",
+   "res://assets/history/steps/indans-3.jpg"
+  ],
+  "laikapstakli": "res://assets/data/indans.json",
+  "debess": "res://assets/data/sky/indans.json"
+ },
+ "speletaja_loma": "Ierindas kaujinieks pēc spēlētāja izvēles (missions.json → roster, izvelams=true); komandieri nav izvēlami.",
+ "uzdevums": "Apvienotā grupa „Sēļa” un „Grāvja” vadībā 25. februāra rītā aizstāv ziemas bunkuru Elkšņu mežā no ierakumu gredzena.",
+ "iecere": "Katrs savā ieroču ligzdā; ložmetējs sedz ziemeļaustrumu pusi, no kuras pieeja vieglākā. Uz skaļruņiem neatbildēt. Ja gredzens tiek pārrauts — izeja uz rietumiem.",
+ "vieta": {
+  "lat": 56.2888,
+  "lon": 25.6835,
+  "precizitate": "Piemiņas vieta un stends pie Sūpes purva pēc militaryheritagetourism.info (56.2888, 25.6835); bunkura precīza vieta mežā nav publicēta.",
+  "apvidus": [
+   "Vienīgā misija ar mērogotu nocietinājuma plānu: sistēma ~19 × 19 m, telpa ~30 m² (6,0 × 5,8–6,0 m), ierakumu gredzens 0,7–1,1 m plats, ložmetēja ligzda ZA stūrī, strēlnieku pozīcijas, izeja uz rietumiem, 10–15 m no bunkura pirtiņa."
+  ],
+  "apvidus_vektori": "plans/indans.json → shemas[0].apvidus_musdienu (OpenStreetMap, mūsdienu stāvoklis; jāsalīdzina ar vēsturisko karti)"
+ },
+ "laiks": {
+  "laika_josla": "MSK (UTC+3)",
+  "ieteiktais_sakums_msk": "1950-02-25 08:00",
+  "ieteiktais_sakums_unix": -626382000,
+  "sakuma_pamatojums": "rīta puse — uzbrukums",
+  "atslegas_brizi": [
+   {
+    "laiks_msk": "1950-02-25 08:00",
+    "unix": -626382000,
+    "notikums": "rīta puse — uzbrukums"
+   }
+  ],
+  "datu_aptvere_unix": [
+   -626486400,
+   -626144400
+  ],
+  "ielade": "weather.load_mission(\"indans\"), pēc tam weather.timestamp = ieteiktais_sakums_unix",
+  "gaisma_un_laikapstakli": [
+   "Ausma 07.42, saullēkts 08.20; Mēness norietējis 04.10 — pirms rītausmas tumšs.",
+   "Ap −6 °C; dienvidrietumu vējš brāzmās līdz 55 km/h dzen sniegu."
+  ]
+ },
+ "speki": {
+  "savejie_pavele": [
+   "Kopā 12 kaujinieki. Komandieris — „Sēlis”. Pavēlē visi saukti iesaukās.",
+   "Ložmetēja ligzda (2), vecākais „Grāvis”: „Grāvis” (rokas ložmetējs DP un pistole), „Leitis” (šautene Mosin; lietuviešu partizāns).",
+   "Strēlnieku pozīcijas (10), vecākais „Sēlis”: „Sēlis” (mašīnpistole PPŠ-41 un pistole), „Dzintars” (mašīnpistole PPŠ-41), „Vējš” (mašīnpistole MP 40), „Sals” (šautene Mosin), „Putenis” (šautene Mosin), „Madara” (šautene Mosin; sieviete), „Saulīte” (šautene Mosin; sieviete), „Vāvere” (šautene Mosin; sieviete), „Bezdelīga” (pistole; sieviete), „Lakstīgala” (pistole; sieviete)."
+  ],
+  "savejie_sastavs": "missions.json → roster",
+  "pretinieks_zinams": [
+   "Pretinieks: skaits un vienības nav publicētas; liecībās — armijas papildspēki ar automašīnām, karavīri baltos tērpos, granātas, skaļruņi; mežs ielenkts."
+  ],
+  "pretinieks_pienemumi_pavele": [
+   "Pretinieks vairāku vadu spēkā, baltos maskēšanās tērpos; papildspēki ar automašīnām.",
+   "Vietu kāds ir nodevis.",
+   "Lietos granātas un skaļruņus; naktī neuzbruks."
+  ],
+  "pievienotie": "Grupā ir lietuviešu partizāns „Leitis”.",
+  "civiliedzivotaji": "Bunkurā civiliedzīvotāju nav."
+ },
+ "telu_izskats": {
+  "ticamiba": "[F] foto; [A] rakstīts avots; [V] vispārēja perioda prakse, šim notikumam nav apstiprināta; [?] nav zināms",
+  "speles_teliem": [
+   "Partizāni: pieņēmums — ziemas drēbes kā Čevera grupai tajā pašā mēnesī.",
+   "Pretinieks: balti maskhalāti — vienīgā misija, kur tie apliecināti."
+  ],
+  "pavele_apgerbs": "Ziemas drēbes un formas daļas; baltu tērpu nav.",
+  "partizanu_apgerbs": [
+   "[?] Grupas fotogrāfiju neatradu; apģērbs avotā nav aprakstīts.",
+   "[A] 12 cilvēki, tostarp 5 sievietes un lietuviešu partizāns."
+  ],
+  "partizanu_brunojums": [
+   "[A] Bunkuram apļveida ierakumi ar ieroču ligzdām, ložmetēja ligzda ZA stūrī; ieroču saraksta nav."
+  ],
+  "pretinieka_apgerbs": [
+   "[A] Karavīri baltos tērpos aiz kokiem (H. Vietnieces un V. Biršas liecības: Military Heritage Tourism)."
+  ],
+  "pretinieka_brunojums": [
+   "[A] Granātas un skaļruņi; papildspēki ar automašīnām."
+  ]
+ },
+ "merki_pa_soliem": [
+  {
+   "nr": 1,
+   "merkis": "Ziemas apmetne un aizsardzības sistēma",
+   "apraksts": "Visi ierakumu gredzenā savās ligzdās; „Grāvis” pie ložmetēja ZA stūrī.",
+   "pamats": "avots",
+   "kadrs": "res://assets/history/steps/indans-1.jpg"
+  },
+  {
+   "nr": 2,
+   "merkis": "Uzbrukums rīta pusē",
+   "apraksts": "Pretinieks baltos tērpos uzbrūk no vairākām pusēm; šaut tikai pa redzamiem mērķiem.",
+   "pamats": "avots",
+   "kadrs": "res://assets/history/steps/indans-2.jpg"
+  },
+  {
+   "nr": 3,
+   "merkis": "Mežs ielenkts",
+   "apraksts": "Mežs ielenkts: turēties, kamēr ir patronas.",
+   "pamats": "avots",
+   "kadrs": "res://assets/history/steps/indans-3.jpg"
+  }
+ ],
+ "apaksvienibu_uzdevumi": [
+  "Ložmetēja ligzda („Grāvis”): ložmetēja ligzda ierakumu ZA stūrī.",
+  "Strēlnieku pozīcijas („Sēlis”): ierakumu gredzens ap bunkuru; katram sava ieroču ligzda."
+ ],
+ "ierobezojumi_un_koordinacija": [
+  "Uguni atklāt 30 m attālumā — baltie tērpi sniegā tālāk nav saskatāmi.",
+  "Granātas mest atpakaļ vai slēpties ierakuma līkumā.",
+  "Pirtiņu 10–15 m no bunkura neizmantot kā pozīciju."
+ ],
+ "nodrosinajums": [
+  "Bunkurā divstāvu lāvas, krāsniņa, galdiņš, patafons; pārtika nedēļai.",
+  "Ievainotos pārsien „Bezdelīga” bunkurā."
+ ],
+ "vadiba": [
+  "Vada „Sēlis”; vietnieks „Grāvis”."
+ ],
+ "sakari_un_signali": [
+  "Trauksme — „Sēļa” svilpiens.",
+  "Parole „Sēlija”, atsauksme „Daugava”."
+ ],
+ "izdomats_spelei": [
+  "Savējo spēku sadalījums grupās, katra kaujinieka ierocis, ieroču un munīcijas skaits, granātu skaits, apģērba apraksts, pārtika, medicīniskā palīdzība, paroles, signāli, laiki, kas avotos nav minēti, un vietnieki ir izdomāti spēlei. Avotos apliecinātais ir pielikumos par vēsturisko norisi, spēkiem un avotiem.",
+  "Spēlei izdomātas iesaukas vēsturiskām personām, kuru īstās iesaukas publicētajos avotos neatradu: „Sēlis” — J. Indāns, „Grāvis” — J. Grāvelsons.",
+  "Pārējās iesaukas ir izdomātas un neattiecas uz konkrētām vēsturiskām personām: „Leitis”, „Dzintars”, „Vējš”, „Sals”, „Putenis”, „Madara”, „Saulīte”, „Vāvere”, „Bezdelīga”, „Lakstīgala”.",
+  "Pretinieka „Pieņēmumi” ir izdomāts partizānu novērtējums pirms operācijas; „Zināms” ir no avotiem.",
+  "Kartē ar pārtrauktu līniju zīmētie elementi (virzieni, posteņu vietas, gredzenu rādiusi) ir pieņēmumi."
+ ],
+ "vesturiski_pec_avotiem": [
+  "Partizāni: 12 cilvēki (avotā: tostarp 5 sievietes un lietuviešu partizāns).",
+  "Ložmetējnieka pozīcija — ZA stūrī.",
+  "Strēlnieku pozīcijas — ierakumu gredzenā.",
+  "Izeja — uz rietumiem.",
+  "Uzbrukums rīta pusē, viegls sniegputenis; stunda avotos nav minēta.",
+  "Bunkurā divstāvu lāvas, krāsniņa, galdiņš, patafons; 10–15 m no bunkura pirtiņa.",
+  "Par munīciju un medicīnu publicētajos avotos ziņu nav.",
+  "Grupas vadītāji: J. Indāns un J. Grāvelsons.",
+  "Pretinieks lieto skaļruņus.",
+  "Par partizānu signāliem publicētajos avotos ziņu nav.",
+  "Publicētajos avotos ziņu nav.",
+  "Grupā ir lietuviešu partizāns.",
+  "Aizstāvēties no apļveida ierakumiem un ieroču ligzdām ap bunkuru. Formulēts pēc notikumu gaitas; vēsturiskais iznākums spēlē saglabājams."
+ ],
+ "misijas_atskaite": {
+  "vesturiski": {
+   "iznakums": "Bunkurs krīt; 11 partizāni krituši, viena gūstā.",
+   "partizani_krituši": 11,
+   "partizani_gusta": 1,
+   "pretinieka_zaudejumi": "avotos nav",
+   "ilgums": "rīta puse"
+  },
+  "salidzinat": [
+   "izpildītie soļi no pavēles 3.b punkta",
+   "kritušie un ievainotie savējie",
+   "gūstā nonākušie",
+   "pretinieka zaudējumi",
+   "ilgums",
+   "izlietotā munīcija",
+   "vai spēlētāja tēls izdzīvoja un cik reižu spēlētājs mainīja tēlu"
+  ],
+  "piezime": "null nozīmē, ka skaitlis publicētajos avotos nav minēts."
+ },
+ "buves_piezimes": [
+  "Vienīgā misija ar mērogotu nocietinājuma plānu: sistēma ~19 × 19 m, telpa ~30 m² (6,0 × 5,8–6,0 m), ierakumu gredzens 0,7–1,1 m plats, ložmetēja ligzda ZA stūrī, strēlnieku pozīcijas, izeja uz rietumiem, 10–15 m no bunkura pirtiņa.",
+  "12 aizstāvji, tostarp 5 sievietes un lietuviešu partizāns; iekšā divstāvu lāvas, krāsniņa, galdiņš, patafons.",
+  "Rīts, viegls sniegputenis; pretinieks baltos maskhalātos aiz kokiem, lieto granātas un skaļruņus.",
+  "Vēsturiskais iznākums: 11 krituši, 1 gūstā; pretinieka skaits nav zināms."
+ ],
+ "vesturiskais_iznakums": [
+  "Ziemas apmetne Elkšņu mežā: bunkurs ar apļveida ierakumiem un ieroču ligzdām; 10–15 m no tā pirtiņa.",
+  "Uzbrukums rīta pusē, viegls sniegputenis; pēc H. Vietnieces teiktā, vietu nodevis mežsargs.",
+  "Mežs ielenkts; bunkuru nav iespējams noturēt.",
+  "Zaudējumi: 11 partizāni krituši; gūstā nonāk Hilda Vietniece (Miezīte)."
+ ],
+ "vesturiski_vajadzigie_objekti": {
+  "saraksts": [
+   "bunkurs ar ierakumu gredzenu pēc G. Blūzmas skices",
+   "pirtiņa 10–15 m no bunkura",
+   "balti maskhalāti pretiniekam",
+   "skaļruņi, granātas",
+   "patafons, lāvas, krāsniņa"
+  ],
+  "piezime": "Saraksts izriet no avotiem; kuri no šiem modeļiem un mehānikām spēlē jau ir, jāpārbauda ASSETU-LICENCES.md un scripts/ pirms būves."
+ },
+ "jaizlemj_vai_janoskaidro_pirms_buves": [
+  "Bunkura vieta mežā nav publicēta.",
+  "Pretinieka skaits un virzieni.",
+  "Kā spēlē attēlot iepriekš zināmu zaudējumu.",
+  "Skat. kopīgās sadaļas „Avotu un datu nesakritības” un „Ko neizdevās iegūt”."
+ ]
+}

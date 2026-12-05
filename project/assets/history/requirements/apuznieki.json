@@ -1,0 +1,248 @@
+{
+ "id": "apuznieki",
+ "nosaukums": "Āpuznieku kauja",
+ "datums": "01.01.1946.",
+ "statuss": "plānota; nav uzbūvēta",
+ "kas_sis_ir": "Prasības šīs misijas izveidei. Fakti ņemti no publicētajiem avotiem (saites: plans/apuznieki.json, lauks avoti); viss, kas apzīmēts ar „pieņēmums” vai „iecere”, pirms būves jāpārbauda vai jāizlemj.",
+ "kopigas_prasibas": "res://assets/history/requirements/LASI-MANI.md",
+ "saistitie_faili": {
+  "pavele_un_apraksts": "res://assets/history/missions.json (id=apuznieki, lauks order)",
+  "plans": "res://assets/history/plans/apuznieki.json",
+  "shemas": [
+   "res://assets/history/schemes/apuznieki.jpg",
+   "res://assets/history/schemes/apuznieki-lva.jpg"
+  ],
+  "solu_kadri": [
+   "res://assets/history/steps/apuznieki-0.jpg",
+   "res://assets/history/steps/apuznieki-1.jpg",
+   "res://assets/history/steps/apuznieki-2.jpg",
+   "res://assets/history/steps/apuznieki-3.jpg",
+   "res://assets/history/steps/apuznieki-4.jpg"
+  ],
+  "laikapstakli": "res://assets/data/apuznieki.json",
+  "debess": "res://assets/data/sky/apuznieki.json"
+ },
+ "speletaja_loma": "Ierindas kaujinieks pēc spēlētāja izvēles (missions.json → roster, izvelams=true); komandieri nav izvēlami.",
+ "uzdevums": "Grupa „Šerifa” vadībā 1. janvārī aizstāv meža nometni pie Āpuzniekiem, notur to līdz tumsai un tumsā atiet, iznesot ievainoto „Bērzu”.",
+ "iecere": "Priekšgrupa aiztur pirmo triecienu un dod laiku ieņemt pozīcijas; ložmetēji sedz flangus; izdevīgā brīdī flanga nodaļa sit uzbrucēju sānos. Tumsā atrauties un ar garu pārgājienu mainīt rajonu.",
+ "vieta": {
+  "lat": 56.9972,
+  "lon": 22.363,
+  "precizitate": "Piemiņas vieta pie kaujas vietas pēc militaryheritagetourism.info (56.9972, 22.3630); iepriekš spēlē bija 57.05, 22.30 — ap 7 km par tālu uz ziemeļrietumiem.",
+  "apvidus": [
+   "Laukums ~1 × 1 km mežā: 4 bunkuri + zirgu novietne, priekšējā līnija 150 m nometnes priekšā."
+  ],
+  "apvidus_vektori": "plans/apuznieki.json → shemas[0].apvidus_musdienu (OpenStreetMap, mūsdienu stāvoklis; jāsalīdzina ar vēsturisko karti)"
+ },
+ "laiks": {
+  "laika_josla": "MSK (UTC+3)",
+  "ieteiktais_sakums_msk": "1946-01-01 10:00",
+  "ieteiktais_sakums_unix": -757357200,
+  "sakuma_pamatojums": "priekšpusdiena (stunda avotos nav minēta)",
+  "atslegas_brizi": [
+   {
+    "laiks_msk": "1946-01-01 10:00",
+    "unix": -757357200,
+    "notikums": "priekšpusdiena (stunda avotos nav minēta)"
+   },
+   {
+    "laiks_msk": "1946-01-01 12:00",
+    "unix": -757350000,
+    "notikums": "ap pusdienlaiku uzsprāgst šķūnis"
+   },
+   {
+    "laiks_msk": "1946-01-01 17:30",
+    "unix": -757330200,
+    "notikums": "tumsa — atiešana"
+   }
+  ],
+  "datu_aptvere_unix": [
+   -757555200,
+   -757213200
+  ],
+  "ielade": "weather.load_mission(\"apuznieki\"), pēc tam weather.timestamp = ieteiktais_sakums_unix",
+  "gaisma_un_laikapstakli": [
+   "Saullēkts 10.08, riets 16.58, tumsa 17.47.",
+   "Jauns mēness (4 %): nakts pēc kaujas pilnīgi tumša.",
+   "−5,9…−4,8 °C, apmācies, vājš ziemeļu vējš."
+  ]
+ },
+ "speki": {
+  "savejie_pavele": [
+   "Kopā 25 kaujinieki. Komandieris — „Šerifs”. Pavēlē visi saukti iesaukās.",
+   "Priekšgrupa (6), vecākais „Krauklis”: „Krauklis” (triecienšautene StG 44), „Vilks” (mašīnpistole MP 40), „Lapsa” (mašīnpistole MP 40), „Āpsis” (mašīnpistole MP 40), „Strazds” (mašīnpistole MP 40), „Irbe” (šautene Mauser 98k).",
+   "Labais flangs (2), vecākais „Lācītis”: „Lācītis” (rokas ložmetējs MG 34), „Ūdrs” (mašīnpistole MP 40).",
+   "Flanga nodaļa (5), vecākais „Vanags”: „Vanags” (triecienšautene StG 44), „Osis” (ložmetējs MG 42), „Džonis” (mašīnpistole MP 40), „Briedis” (mašīnpistole MP 40), „Alnis” (mašīnpistole MP 40).",
+   "Nometnes pozīcijas (12), vecākais „Šerifs”: „Šerifs” (mašīnpistole MP 40 un pistole), „Cīrulis” (rokas ložmetējs MG 34), „Ozols” (triecienšautene StG 44), „Bērzs” (triecienšautene StG 44), „Sīlis” (mašīnpistole MP 40), „Dzenis” (mašīnpistole MP 40), „Rubenis” (mašīnpistole MP 40), „Mednis” (mašīnpistole MP 40), „Ērglis” (mašīnpistole MP 40), „Piekūns” (mašīnpistole MP 40), „Sesks” (šautene Mauser 98k), „Zvirbulis” (šautene Mauser 98k)."
+  ],
+  "savejie_sastavs": "missions.json → roster",
+  "pretinieks_zinams": [
+   "Pretinieks: 200–300 PSRS Iekšlietu karaspēka 5. strēln. divīzijas 36. motorizētā strēln. pulka karavīri ar tanketi vai tanketēm, mīnmetēju, 4 ložmetējiem."
+  ],
+  "pretinieks_pienemumi_pavele": [
+   "Pretinieks nāks pa meža ceļu no dienvidaustrumiem.",
+   "Ar tanketi mežā tālāk par ceļu netiks.",
+   "Mīnmetējs viens; ložmetēji izvērsīsies pret priekšgrupu.",
+   "Naktī mežā neiesies — vajāšana atsāksies no rīta."
+  ],
+  "pievienotie": "Nav.",
+  "civiliedzivotaji": "Nometnē civiliedzīvotāju nav."
+ },
+ "telu_izskats": {
+  "ticamiba": "[F] foto; [A] rakstīts avots; [V] vispārēja perioda prakse, šim notikumam nav apstiprināta; [?] nav zināms",
+  "speles_teliem": [
+   "Partizāni: kā Kabilē; trīs ložmetēju apkalpes, četri vīri ar StG 44.",
+   "Pretinieks: strēlnieki šineļos ar PPŠ un šautenēm [V], 4 ložmetēju apkalpes, mīnmetējs, tankete [A]."
+  ],
+  "pavele_apgerbs": "Lauka cepures ar nagu, tumši frenči un mēteļi, garie zābaki; daļa civilās ziemas drēbēs. Ložmetējniekiem patronu lentes pār pleciem.",
+  "partizanu_apgerbs": [
+   "[F] Nometnes foto no šīs ziemas: vīri pie egļu slieteņa lauka cepurēs ar nagu, tumšos frenčos un mēteļos (Kabiles partizānu meža nometne, 1945./1946. g. ziema (TSDC; LSM)).",
+   "[A] ERA5 1. janvārī: −5,9…−4,8 °C, snigšana 0,1 cm; sniega segas biezums datos nav pieejams."
+  ],
+  "partizanu_brunojums": [
+   "[A] 3 ložmetēji, 4 triecienšautenes, 15 mašīnpistoles, rokas granātas, ~4000 patronu; A. Blūzmanis ar rokas ložmetēju sedz flangu (LSM).",
+   "[A] Šķūnī munīcija un spridzekļi — ap pusdienlaiku uzsprāgst."
+  ],
+  "pretinieka_apgerbs": [
+   "[?] Apraksta nav.",
+   "[V] 36. motorizētā strēlnieku pulka karavīriem ziemas forma: ausaine, šinelis vai vatenis."
+  ],
+  "pretinieka_brunojums": [
+   "[A] 200–300 vīru ar tanketi, mīnmetēju, 4 ložmetējiem un „citiem kājnieku ieročiem”; mīnas sprāgst koku galotnēs."
+  ]
+ },
+ "merki_pa_soliem": [
+  {
+   "nr": 1,
+   "merkis": "Priekšgrupa aiztur pirmo triecienu",
+   "apraksts": "Priekšgrupa „Kraukļa” vadībā 150 m nometnes priekšā aiztur pirmo triecienu.",
+   "pamats": "avots",
+   "kadrs": "res://assets/history/steps/apuznieki-1.jpg"
+  },
+  {
+   "nr": 2,
+   "merkis": "Tuvcīņa un trieciens flangā",
+   "apraksts": "Tuvcīņa ar granātām; „Vanaga” nodaļa ar „Oša” ložmetēju sit uzbrucēju flangā.",
+   "pamats": "avots",
+   "kadrs": "res://assets/history/steps/apuznieki-2.jpg"
+  },
+  {
+   "nr": 3,
+   "merkis": "Noturēties līdz tumsai",
+   "apraksts": "Turēt bunkuru līniju līdz tumsai; no šķūņa ar munīciju turēties tālāk.",
+   "pamats": "avots",
+   "kadrs": "res://assets/history/steps/apuznieki-3.jpg"
+  },
+  {
+   "nr": 4,
+   "merkis": "Tumsā atstāt nometni",
+   "apraksts": "Tumsā atstāt nometni; „Bērzu” nes uz nestuvēm; pārgājiens vairāk nekā 15 km.",
+   "pamats": "avots",
+   "kadrs": "res://assets/history/steps/apuznieki-4.jpg"
+  }
+ ],
+ "apaksvienibu_uzdevumi": [
+  "Priekšgrupa („Krauklis”): 150 m nometnes priekšā aiztur pirmo triecienu un dod nometnei laiku ieņemt pozīcijas.",
+  "Labais flangs („Lācītis”): ar rokas ložmetēju sedz nometnes labo flangu.",
+  "Flanga nodaļa („Vanags”): pēc komandiera signāla ar ložmetēju sit uzbrucēju flangā.",
+  "Nometnes pozīcijas („Šerifs”): tur bunkuru līniju; tumsā iznes ievainoto „Bērzu”."
+ ],
+ "ierobezojumi_un_koordinacija": [
+  "Uguni atklāt, kad pretinieks ir 50 m attālumā.",
+  "No ~4000 patronām pusi saglabāt atiešanai.",
+  "Atiešana pēc tumsas iestāšanās (17.47) pa vienam no labā flanga; savākšanās punkts — 2 km uz ziemeļrietumiem.",
+  "Mīnmetēja uguns laikā palikt ierakumos — mīnas sprāgst koku galotnēs."
+ ],
+ "nodrosinajums": [
+  "Munīcijas rezerve un spridzekļi — siena šķūnī; papildināt pa vienam nesējam no grupas.",
+  "Pārtika: sausā deva divām dienām atiešanai.",
+  "Ievainotos pārsien „Mednis”; „Bērzu” nes četri vīri no nometnes pozīcijām.",
+  "Zirgus palaist; ratus atstāt."
+ ],
+ "vadiba": [
+  "Komandieris — „Šerifs”, vidējā bunkurā.",
+  "Vietnieks — „Krauklis” (priekšgrupa)."
+ ],
+ "sakari_un_signali": [
+  "Flanga trieciens — sarkana raķete.",
+  "Atiešana — „Šerifa” svilpe, trīs īsi.",
+  "Parole „Venta”, atsauksme „Abava”."
+ ],
+ "izdomats_spelei": [
+  "Savējo spēku sadalījums grupās, katra kaujinieka ierocis, ieroču un munīcijas skaits, granātu skaits, apģērba apraksts, pārtika, medicīniskā palīdzība, paroles, signāli, laiki, kas avotos nav minēti, un vietnieki ir izdomāti spēlei. Avotos apliecinātais ir pielikumos par vēsturisko norisi, spēkiem un avotiem.",
+  "Vēsturiskas iesaukas: „Lācītis” — A. Blūzmanis, „Osis” — Oskars Radziņš, „Džonis” — Jānis Ozoliņš, „Šerifs” — Ēvalds Pakulis.",
+  "Spēlei izdomātas iesaukas vēsturiskām personām, kuru īstās iesaukas publicētajos avotos neatradu: „Krauklis” — K. Kristolcs, „Bērzs” — Artūrs Dišlers.",
+  "Pārējās iesaukas ir izdomātas un neattiecas uz konkrētām vēsturiskām personām: „Vilks”, „Lapsa”, „Āpsis”, „Strazds”, „Irbe”, „Ūdrs”, „Vanags”, „Briedis”, „Alnis”, „Cīrulis”, „Ozols”, „Sīlis”, „Dzenis”, „Rubenis”, „Mednis”, „Ērglis”, „Piekūns”, „Sesks”, „Zvirbulis”.",
+  "Pretinieka „Pieņēmumi” ir izdomāts partizānu novērtējums pirms operācijas; „Zināms” ir no avotiem.",
+  "Kartē ar pārtrauktu līniju zīmētie elementi (virzieni, posteņu vietas, gredzenu rādiusi) ir pieņēmumi."
+ ],
+ "vesturiski_pec_avotiem": [
+  "Partizāni: 25 vīri; 3 ložmetēji, 4 triecienšautenes, 15 mašīnpistoles, ~4000 patronu (izlietota puse). Komandē Ēvalds Pakulis „Šerifs”.",
+  "Priekšgrupa (K. Kristolcs) — 150 m nometnes priekšā.",
+  "A. Blūzmanis „Lācītis” — rokas ložmetējs labajā flangā.",
+  "Nodaļa ar rokas ložmetēju — trieciens pretinieka flangā.",
+  "Ievainotā A. Dišlera iznešana tumsā.",
+  "Uzbrukuma stunda avotos nav minēta; pirmais trieciens aizturēts ~1,5 stundas; ap pusdienlaiku uzsprāgst šķūnis.",
+  "Atiešana pēc tumsas, vairāk nekā 15 km; virziens kartē — pieņēmums.",
+  "Nometnē 4 bunkuri un zirgu novietne.",
+  "Munīcija un spridzekļi glabājas siena šķūnī; ap pusdienlaiku tas uzsprāgst.",
+  "No ~4000 patronām kaujā izlietota puse.",
+  "Ievainoto A. Dišleru iznes atejot.",
+  "Komandieris: Ēvalds Pakulis „Šerifs”.",
+  "Priekšgrupu vada K. Kristolcs.",
+  "Par signāliem publicētajos avotos ziņu nav.",
+  "Publicētajos avotos ziņu nav.",
+  "Nav zināmi.",
+  "Priekšgrupa aiztur pirmo triecienu 150 m nometnes priekšā, ložmetējs sedz flangu, nodaļas trieciens flangā izjauc uzbrukumu; tumsā atiet. Formulēts pēc notikumu gaitas."
+ ],
+ "misijas_atskaite": {
+  "vesturiski": {
+   "iznakums": "Nometne noturēta līdz tumsai; ievainotais iznests; grupa atiet vairāk nekā 15 km. Izlietota puse no ~4000 patronām.",
+   "partizani_krituši": 3,
+   "partizani_gusta": null,
+   "pretinieka_zaudejumi": "2 krituši, 7 ievainoti (padomju dokumenti); ap 50 (A. Ķeizars un vietējie)",
+   "ilgums": "no priekšpusdienas līdz tumsai"
+  },
+  "salidzinat": [
+   "izpildītie soļi no pavēles 3.b punkta",
+   "kritušie un ievainotie savējie",
+   "gūstā nonākušie",
+   "pretinieka zaudējumi",
+   "ilgums",
+   "izlietotā munīcija",
+   "vai spēlētāja tēls izdzīvoja un cik reižu spēlētājs mainīja tēlu"
+  ],
+  "piezime": "null nozīmē, ka skaitlis publicētajos avotos nav minēts."
+ },
+ "buves_piezimes": [
+  "Laukums ~1 × 1 km mežā: 4 bunkuri + zirgu novietne, priekšējā līnija 150 m nometnes priekšā.",
+  "Partizāni 25: 3 ložmetēji, 4 triecienšautenes, 15 mašīnpistoles, ~4000 patronu (kaujā izlieto pusi).",
+  "Pretinieks 200–300 ar tanketēm, mīnmetēju un 4 ložmetējiem; mīnas sprāgst koku galotnēs.",
+  "Mērķis: noturēties līdz tumsai un iznest ievainoto A. Dišleru; pirmais trieciens aizturēts ~1,5 h; ap pusdienlaiku uzsprāgst šķūnis ar munīciju.",
+  "Ziema, gadumija; čekisti pirms uzbrukuma iedzēruši — skaļi un neuzmanīgi."
+ ],
+ "vesturiskais_iznakums": [
+  "Priekšgrupa aiztur pirmo triecienu ~1,5 stundas.",
+  "Tuvcīņa ar granātām un ložmetējiem; nodaļa ar rokas ložmetēju sit flangā.",
+  "Jānoturas līdz tumsai, lai iznestu ievainoto Artūru Dišleru.",
+  "Tumsā partizāni atstāj nometni.",
+  "Zaudējumi: 3 partizāni. Čekisti: pēc padomju dok. 2 krituši, 7 ievainoti; pēc A. Ķeizara un vietējo ziņām — ap 50."
+ ],
+ "vesturiski_vajadzigie_objekti": {
+  "saraksts": [
+   "4 bunkuri, zirgu novietne, egļu slietenis",
+   "siena šķūnis ar sprādzienu",
+   "tankete",
+   "mīnmetējs, 4 ložmetēji",
+   "StG 44, rokas ložmetējs, mašīnpistoles",
+   "ievainotā nešana"
+  ],
+  "piezime": "Saraksts izriet no avotiem; kuri no šiem modeļiem un mehānikām spēlē jau ir, jāpārbauda ASSETU-LICENCES.md un scripts/ pirms būves."
+ },
+ "jaizlemj_vai_janoskaidro_pirms_buves": [
+  "Uzbrukuma virziens un stunda.",
+  "Šķūņa vieta.",
+  "Nometnes vieta: piemiņas vieta vai „Āpuznieku” mājas ~1,3 km uz DA.",
+  "Uzbrukuma virziens, šķūņa vieta un atiešanas ceļš. Nometne iezīmēta pie piemiņas vietas (56.9972, 22.3630); „Āpuznieku” mājas abās vēsturiskajās kartēs ir ~1,3 km uz DA no tās. „Alņu” vieta ņemta no mūsdienu kartes."
+ ]
+}

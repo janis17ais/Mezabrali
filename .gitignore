@@ -1,0 +1,8 @@
+﻿# Godot kešatmiņa un pagaidu faili
+.godot/
+project/.godot/
+*.tmp
+# Godot dzinējs (lejupielādējams no godotengine.org), nav spēles daļa
+runtime/
+# Koda arhīvi (tie paši faili jau ir repozitorijā)
+*-kods.zip

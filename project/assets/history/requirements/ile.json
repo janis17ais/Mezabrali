@@ -1,0 +1,245 @@
+{
+ "id": "ile",
+ "nosaukums": "Īles bunkura kauja",
+ "datums": "17.03.1949.",
+ "statuss": "plānota; nav uzbūvēta",
+ "kas_sis_ir": "Prasības šīs misijas izveidei. Fakti ņemti no publicētajiem avotiem (saites: plans/ile.json, lauks avoti); viss, kas apzīmēts ar „pieņēmums” vai „iecere”, pirms būves jāpārbauda vai jāizlemj.",
+ "kopigas_prasibas": "res://assets/history/requirements/LASI-MANI.md",
+ "saistitie_faili": {
+  "pavele_un_apraksts": "res://assets/history/missions.json (id=ile, lauks order)",
+  "plans": "res://assets/history/plans/ile.json",
+  "shemas": [
+   "res://assets/history/schemes/ile.jpg",
+   "res://assets/history/schemes/ile-lva.jpg"
+  ],
+  "solu_kadri": [
+   "res://assets/history/steps/ile-0.jpg",
+   "res://assets/history/steps/ile-1.jpg",
+   "res://assets/history/steps/ile-2.jpg",
+   "res://assets/history/steps/ile-3.jpg",
+   "res://assets/history/steps/ile-4.jpg"
+  ],
+  "laikapstakli": "res://assets/data/ile.json",
+  "debess": "res://assets/data/sky/ile.json"
+ },
+ "speletaja_loma": "Ierindas kaujinieks pēc spēlētāja izvēles (missions.json → roster, izvelams=true); komandieri nav izvēlami.",
+ "uzdevums": "Bunkura garnizons „Tālivalža” vadībā 17. martā aizstāv bunkuru Īles mežā pret aplenkumu, rītausmā mēģina izlauzties un, ja tas neizdodas, rok jaunu izeju.",
+ "iecere": "Ieeju turēt ar MG 42, pieejas apšaudīt ar mīnmetēju, mīnu joslu izmantot kā aizsargu. Izlauzties pie pirmās gaismas, kamēr pretinieks vēl nav sablīvējis ķēdes.",
+ "vieta": {
+  "lat": 56.5788,
+  "lon": 22.9249,
+  "precizitate": "Bunkura vieta; koordinātas nav mainītas.",
+  "apvidus": [
+   "Laukums ~600 × 600 m mežā; bunkurs 45 m garš ar kaujas ejām, iekšā krāsns, aka, tualete, noliktava; „Priedaišu” mājas 300 m uz dienvidiem."
+  ],
+  "apvidus_vektori": "plans/ile.json → shemas[0].apvidus_musdienu (OpenStreetMap, mūsdienu stāvoklis; jāsalīdzina ar vēsturisko karti)"
+ },
+ "laiks": {
+  "laika_josla": "MSK (UTC+3)",
+  "ieteiktais_sakums_msk": "1949-03-17 04:00",
+  "ieteiktais_sakums_unix": -656204400,
+  "sakuma_pamatojums": "trauksme",
+  "atslegas_brizi": [
+   {
+    "laiks_msk": "1949-03-17 04:00",
+    "unix": -656204400,
+    "notikums": "trauksme"
+   },
+   {
+    "laiks_msk": "1949-03-17 07:00",
+    "unix": -656193600,
+    "notikums": "izlaušanās mēģinājumi rītausmā"
+   },
+   {
+    "laiks_msk": "1949-03-17 14:00",
+    "unix": -656168400,
+    "notikums": "pēcpusdiena — jaunais tunelis, mīnmetējs"
+   }
+  ],
+  "datu_aptvere_unix": [
+   -656294400,
+   -655952400
+  ],
+  "ielade": "weather.load_mission(\"ile\"), pēc tam weather.timestamp = ieteiktais_sakums_unix",
+  "gaisma_un_laikapstakli": [
+   "4.00 ir nakts; Mēness (93 %) aiz mākoņiem, noriet 08.24.",
+   "Ausma 07.02, saullēkts 07.39.",
+   "−3,7…+1,5 °C, visu rītu viegli snieg."
+  ]
+ },
+ "speki": {
+  "savejie_pavele": [
+   "Kopā 24 kaujinieki. Komandieris — „Tālivaldis”. Pavēlē visi saukti iesaukās.",
+   "Ieejas ložmetējs (2), vecākais „Pļāvējs”: „Pļāvējs” (ložmetējs MG 42 un pistole), „Viesturs” (šautene Mauser 98k).",
+   "Posteņi (4), vecākais „Sēlis”: „Sēlis” (mašīnpistole MP 40), „Vidzemnieks” (šautene Mauser 98k), „Leitis” (mašīnpistole MP 40), „Žemaitis” (šautene Mauser 98k).",
+   "Mīnmetēja apkalpe (3), vecākais „Kalns”: „Kalns” (82 mm mīnmetējs un pistole), „Upe” (šautene Mauser 98k), „Ezers” (šautene Mauser 98k).",
+   "Rokas ložmetējs (2), vecākais „Zobens”: „Zobens” (rokas ložmetējs MG 34 un pistole), „Vairogs” (šautene Mauser 98k).",
+   "Strēlnieki (13), vecākais „Tālivaldis”: „Tālivaldis” (mašīnpistole MP 40 un pistole), „Ozols” (mašīnpistole MP 40), „Bērzs” (mašīnpistole MP 40), „Kļava” (mašīnpistole MP 40), „Goba” (mašīnpistole MP 40), „Vītols” (mašīnpistole MP 40), „Apse” (mašīnpistole MP 40), „Alksnis” (mašīnpistole MP 40), „Lazda” (mašīnpistole MP 40), „Priede” (šautene Mauser 98k), „Paeglis” (šautene Mauser 98k), „Ieva” (šautene Mauser 98k; sieviete), „Roze” (pistole; sanitāre)."
+  ],
+  "savejie_sastavs": "missions.json → roster",
+  "pretinieks_zinams": [
+   "Pretinieks: 760 VDM karavīru; trieciengrupā 150 vīru no 36. strēlnieku pulka."
+  ],
+  "pretinieks_pienemumi_pavele": [
+   "Pretinieks zina bunkura vietu; aplenkums vairākās ķēdēs.",
+   "Tiešā triecienā pār mīnu joslu neies, kamēr tā nav atmīnēta.",
+   "Lietos granātas un mēģinās bunkuru uzspridzināt vai izkūpināt."
+  ],
+  "pievienotie": "Bunkurā kopā ar latviešiem ir lietuviešu partizāni „Leitis” un „Žemaitis”.",
+  "civiliedzivotaji": "„Priedaišu” mājas 300 m uz dienvidiem no bunkura; tur var būt pretinieks."
+ },
+ "telu_izskats": {
+  "ticamiba": "[F] foto; [A] rakstīts avots; [V] vispārēja perioda prakse, šim notikumam nav apstiprināta; [?] nav zināms",
+  "speles_teliem": [
+   "Partizāni: bunkura garnizons ar MG-42, diviem ložmetējiem un mīnmetēju — pēc trofeju saraksta.",
+   "Pretinieks: ķēdes šineļos; balti tērpi nav apliecināti."
+  ],
+  "pavele_apgerbs": "Ziemas drēbes un formas daļas; bunkurā bez mēteļiem, izlaužoties — ar tiem.",
+  "partizanu_apgerbs": [
+   "[F] Komandieris V. Ž. Brizga 1948. g. vasarā: gaišs krekls, binoklis, ierocis plecā (V. Ž. Brizga, 1948. g. vasara (LNPA)); bunkura vīru foto no 1949. g. marta neatradu.",
+   "[A] 24 cilvēki bunkurā, latvieši un lietuvieši."
+  ],
+  "partizanu_brunojums": [
+   "[A] Čekas trofeju saraksts: 82 mm mīnmetējs, balsta un rokas ložmetējs, 11 mašīnpistoles, 9 šautenes, 5 pistoles; liecībā MG-42 pie ieejas (Timenote).",
+   "[A] Ap bunkuru 70 tālvadāmas mīnas (Military Heritage Tourism)."
+  ],
+  "pretinieka_apgerbs": [
+   "[?] Apraksta nav.",
+   "[V] MGB karaspēks marta vidū ziemas formā; ERA5: −3,7…+1,5 °C, snigšana 1,7 cm."
+  ],
+  "pretinieka_brunojums": [
+   "[A] 760 VDM karavīru, trieciengrupā 150 no 36. strēlnieku pulka; ieroču saraksts nav publicēts."
+  ]
+ },
+ "merki_pa_soliem": [
+  {
+   "nr": 1,
+   "merkis": "Trauksme; posteņi atklāj uguni",
+   "apraksts": "04.00 trauksme: posteņi atklāj uguni un atiet bunkurā.",
+   "pamats": "avots",
+   "kadrs": "res://assets/history/steps/ile-1.jpg"
+  },
+  {
+   "nr": 2,
+   "merkis": "Noturēt ieeju un izlauzties rītausmā",
+   "apraksts": "„Pļāvējs” ar MG 42 tur ieeju; rītausmā izlaušanās grupa mēģina izlauzties.",
+   "pamats": "avots",
+   "kadrs": "res://assets/history/steps/ile-2.jpg"
+  },
+  {
+   "nr": 3,
+   "merkis": "Rakt jaunu tuneli, šaut ar mīnmetēju",
+   "apraksts": "Pēcpusdienā strēlnieki pēc kārtas rok jaunu tuneli; „Kalna” mīnmetējs apšauda pretinieka pulcēšanās vietas.",
+   "pamats": "avots",
+   "kadrs": "res://assets/history/steps/ile-3.jpg"
+  },
+  {
+   "nr": 4,
+   "merkis": "Kaujas beigas",
+   "apraksts": "Turēties līdz tumsai.",
+   "pamats": "avots",
+   "kadrs": "res://assets/history/steps/ile-4.jpg"
+  }
+ ],
+ "apaksvienibu_uzdevumi": [
+  "Ieejas ložmetējs („Pļāvējs”): ar MG 42 tur bunkura ieeju un pieeju no meža ceļa.",
+  "Posteņi („Sēlis”): divi ārējie posteņi; pēc trauksmes atklāj uguni un atiet bunkurā.",
+  "Mīnmetēja apkalpe („Kalns”): ar 82 mm mīnmetēju apšauda pretinieka pulcēšanās vietas; 30 mīnas.",
+  "Rokas ložmetējs („Zobens”): sedz kaujas ejas pretējo galu.",
+  "Strēlnieki („Tālivaldis”): tur kaujas ejas; rītausmā izlaušanās grupa; pēcpusdienā pēc kārtas rok jauno tuneli."
+ ],
+ "ierobezojumi_un_koordinacija": [
+  "Izlaušanās mēģinājums 07.00 pēc „Tālivalža” pavēles.",
+  "Mīnas ap bunkuru: ejas zina tikai posteņi — sekot viņiem.",
+  "Mīnmetējam 30 mīnas — šaut tikai pa redzamiem mērķiem.",
+  "Jauno tuneli rakt uz ziemeļiem; zeme sasalusi — mainīties ik pēc 15 minūtēm."
+ ],
+ "nodrosinajums": [
+  "Bunkurā krāsns, aka, tualete un noliktava; pārtika nedēļai.",
+  "Ievainotos pārsien sanitāre „Roze” noliktavas telpā.",
+  "Munīcijas rezerve — noliktavā pie akas."
+ ],
+ "vadiba": [
+  "Komandieris „Kārlis Krauja” nav bunkurā; vada vecākais — „Tālivaldis”.",
+  "Vietnieks — „Pļāvējs”."
+ ],
+ "sakari_un_signali": [
+  "Trauksme — posteņa šāviens.",
+  "Izlaušanās — „Tālivalža” svilpe.",
+  "Parole „Īle”, atsauksme „Zebrus”."
+ ],
+ "izdomats_spelei": [
+  "Savējo spēku sadalījums grupās, katra kaujinieka ierocis, ieroču un munīcijas skaits, granātu skaits, apģērba apraksts, pārtika, medicīniskā palīdzība, paroles, signāli, laiki, kas avotos nav minēti, un vietnieki ir izdomāti spēlei. Avotos apliecinātais ir pielikumos par vēsturisko norisi, spēkiem un avotiem.",
+  "Spēlei izdomātas iesaukas vēsturiskām personām, kuru īstās iesaukas publicētajos avotos neatradu: „Pļāvējs” — A. Šķēle.",
+  "Pārējās iesaukas ir izdomātas un neattiecas uz konkrētām vēsturiskām personām: „Viesturs”, „Sēlis”, „Vidzemnieks”, „Leitis”, „Žemaitis”, „Kalns”, „Upe”, „Ezers”, „Zobens”, „Vairogs”, „Tālivaldis”, „Ozols”, „Bērzs”, „Kļava”, „Goba”, „Vītols”, „Apse”, „Alksnis”, „Lazda”, „Priede”, „Paeglis”, „Ieva”, „Roze”.",
+  "Pretinieka „Pieņēmumi” ir izdomāts partizānu novērtējums pirms operācijas; „Zināms” ir no avotiem.",
+  "Kartē ar pārtrauktu līniju zīmētie elementi (virzieni, posteņu vietas, gredzenu rādiusi) ir pieņēmumi."
+ ],
+ "vesturiski_pec_avotiem": [
+  "Partizāni: 24 bunkurā (latvieši un lietuvieši); komandieris V. Ž. Brizga „Kārlis Krauja” tajā dienā nav bunkurā.",
+  "Bruņojums (čekas trofeju saraksts): 82 mm mīnmetējs, balsta un rokas ložmetējs, 11 mašīnpistoles, 9 šautenes, 5 pistoles.",
+  "A. Šķēle — MG-42 pie ieejas.",
+  "Posteņi — atklāj uguni ~10 min pēc trauksmes.",
+  "Pārējie — izlaušanās mēģinājumi rītausmā; pēcpusdienā jauna tuneļa rakšana.",
+  "Trauksme ~4.00; ausma 07.02, saullēkts 07.39.",
+  "Mīnu josla ap bunkuru traucē arī pašu izlaušanos.",
+  "Zeme sasalusi.",
+  "Bunkurā krāsns, aka, tualete un noliktava.",
+  "Mīnmetējam ~30 mīnu.",
+  "Par medicīnu publicētajos avotos ziņu nav.",
+  "Komandieris V. Ž. Brizga „Kārlis Krauja” kaujas dienā nav bunkurā; kas vadīja aizstāvēšanos, publicētajos avotos nav teikts.",
+  "Par signāliem publicētajos avotos ziņu nav.",
+  "„Priedaišu” mājas 300 m uz dienvidiem no bunkura.",
+  "Bunkurā kopā latviešu un lietuviešu partizāni.",
+  "Noturēt ieeju ar ložmetēja uguni un izlauzties rītausmā; kad tas neizdodas — rakt jaunu izeju. Formulēts pēc notikumu gaitas; vēsturiskais iznākums spēlē saglabājams."
+ ],
+ "misijas_atskaite": {
+  "vesturiski": {
+   "iznakums": "Izlaušanās neizdodas; 15 partizāni krīt, 9 sagūstīti.",
+   "partizani_krituši": 15,
+   "partizani_gusta": 9,
+   "pretinieka_zaudejumi": "nav publicēti",
+   "ilgums": "no ~4.00 līdz pēcpusdienai"
+  },
+  "salidzinat": [
+   "izpildītie soļi no pavēles 3.b punkta",
+   "kritušie un ievainotie savējie",
+   "gūstā nonākušie",
+   "pretinieka zaudējumi",
+   "ilgums",
+   "izlietotā munīcija",
+   "vai spēlētāja tēls izdzīvoja un cik reižu spēlētājs mainīja tēlu"
+  ],
+  "piezime": "null nozīmē, ka skaitlis publicētajos avotos nav minēts."
+ },
+ "buves_piezimes": [
+  "Laukums ~600 × 600 m mežā; bunkurs 45 m garš ar kaujas ejām, iekšā krāsns, aka, tualete, noliktava; „Priedaišu” mājas 300 m uz dienvidiem.",
+  "Aizstāvji 24 bez komandiera; MG-42 pie ieejas, balsta un rokas ložmetējs, 82 mm mīnmetējs ar ~30 mīnām, 11 mašīnpistoles, 9 šautenes, 5 pistoles.",
+  "Pretinieks 760, trieciengrupā 150; trauksme ~4.00, kauja līdz pēcpusdienai; zeme sasalusi.",
+  "Mīnu josla ap bunkuru (avotos 12 vai 70 mīnas) traucē arī pašu izlaušanos.",
+  "Iznākums saglabājams vēsturiskais: 15 krituši, 9 sagūstīti — misija kā noturēšanās uz laiku, nevis uzvara."
+ ],
+ "vesturiskais_iznakums": [
+  "~4.00 trauksme, pēc ~10 min posteņi atklāj uguni.",
+  "A. Šķēle šauj ar MG-42 no ieejas; izlaušanās rītausmā neizdodas.",
+  "Pēcpusdienā rok jaunu tuneli, šauj ar mīnmetēju; zeme sasalusi.",
+  "Izdzīvojušie iznāk pa ieeju un tiek sagūstīti.",
+  "Zaudējumi: 15 partizāni krituši, 9 sagūstīti; pretinieka zaudējumi nav publicēti."
+ ],
+ "vesturiski_vajadzigie_objekti": {
+  "saraksts": [
+   "45 m bunkurs ar kaujas ejām, krāsni, aku, noliktavu",
+   "mīnu josla",
+   "MG-42, balsta un rokas ložmetējs, 82 mm mīnmetējs",
+   "tuneļa rakšana",
+   "„Priedaišu” mājas"
+  ],
+  "piezime": "Saraksts izriet no avotiem; kuri no šiem modeļiem un mehānikām spēlē jau ir, jāpārbauda ASSETU-LICENCES.md un scripts/ pirms būves."
+ },
+ "jaizlemj_vai_janoskaidro_pirms_buves": [
+  "Mīnu skaits: 12 vai 70.",
+  "Aplenkuma loku rādiusi.",
+  "Kā spēlē attēlot iepriekš zināmu zaudējumu.",
+  "Skat. kopīgās sadaļas „Avotu un datu nesakritības” un „Ko neizdevās iegūt”."
+ ]
+}

@@ -1,0 +1,219 @@
+{
+ "id": "kligene",
+ "nosaukums": "Kliģenes akcija",
+ "datums": "20.08.1949.",
+ "statuss": "uzbūvēta (0.47): spēlējama Kliģenes apvidū ar reljefu pēc EU-DEM, saglabāšanu, vasaras zemnieku drēbēm un atšķirīgiem tēliem (scripts/wardrobe.gd), diennakts brīža izvēli (stunda avotos nav minēta) un lejupielādētiem MG 34 un MP 40 modeļiem (scripts/site.gd, scripts/scenario.gd, scripts/ally.gd); ēku vietas, norise un pretinieka spēki ir spēles iecere",
+ "kas_sis_ir": "Prasības šīs misijas izveidei. Fakti ņemti no publicētajiem avotiem (saites: plans/kligene.json, lauks avoti); viss, kas apzīmēts ar „pieņēmums” vai „iecere”, pirms būves jāpārbauda vai jāizlemj.",
+ "kopigas_prasibas": "res://assets/history/requirements/LASI-MANI.md",
+ "saistitie_faili": {
+  "pavele_un_apraksts": "res://assets/history/missions.json (id=kligene, lauks order)",
+  "plans": "res://assets/history/plans/kligene.json",
+  "shemas": [
+   "res://assets/history/schemes/kligene.jpg",
+   "res://assets/history/schemes/kligene-lva.jpg"
+  ],
+  "solu_kadri": [
+   "res://assets/history/steps/kligene-0.jpg",
+   "res://assets/history/steps/kligene-1.jpg",
+   "res://assets/history/steps/kligene-2.jpg",
+   "res://assets/history/steps/kligene-3.jpg",
+   "res://assets/history/steps/kligene-4.jpg"
+  ],
+  "laikapstakli": "res://assets/data/kligene.json",
+  "debess": "res://assets/data/sky/kligene.json"
+ },
+ "speletaja_loma": "Ierindas kaujinieks pēc spēlētāja izvēles (missions.json → roster, izvelams=true); komandieri nav izvēlami.",
+ "uzdevums": "Grupa „Mauriņa” vadībā 20. augustā ieņem Kliģenes ciema padomi un veikalu, paņem dokumentus un preces un atiet pāri Līčupei mežā.",
+ "iecere": "Vispirms pārliecināties no meža malas, ka ciemā nav karaspēka; nosegt abus ceļus; triecienu veikt ātri un bez šaušanas, ja iespējams.",
+ "vieta": {
+  "lat": 56.9864,
+  "lon": 25.3524,
+  "precizitate": "Kliģenes ciems pēc OpenStreetMap (56.9864, 25.3524); iepriekš spēlē bija 56.99, 25.26 — ap 5,5 km par tālu uz rietumiem.",
+  "apvidus": [
+   "Laukums ~1,5 × 1,5 km: neliels ciems pie ceļa Mālpils–Zaube–Kliģene, Līčupe austrumos, mežs aiz upes."
+  ],
+  "apvidus_vektori": "plans/kligene.json → shemas[0].apvidus_musdienu (OpenStreetMap, mūsdienu stāvoklis; jāsalīdzina ar vēsturisko karti)"
+ },
+ "laiks": {
+  "laika_josla": "MSK (UTC+3)",
+  "ieteiktais_sakums_msk": "1949-08-20 12:00",
+  "ieteiktais_sakums_unix": -642697200,
+  "sakuma_pamatojums": "diena (stunda avotos nav minēta)",
+  "atslegas_brizi": [
+   {
+    "laiks_msk": "1949-08-20 12:00",
+    "unix": -642697200,
+    "notikums": "diena (stunda avotos nav minēta)"
+   },
+   {
+    "laiks_msk": "1949-08-20 23:00",
+    "unix": -642657600,
+    "notikums": "nakts (stunda avotos nav minēta)"
+   }
+  ],
+  "datu_aptvere_unix": [
+   -642816000,
+   -642474000
+  ],
+  "ielade": "weather.load_mission(\"kligene\"), pēc tam weather.timestamp = ieteiktais_sakums_unix",
+  "gaisma_un_laikapstakli": [
+   "Saullēkts 05.54, riets 20.47, tumsa 21.30.",
+   "Mēness sirpis (18 %) noriet 19.49 — nakts tumša.",
+   "+6,3…+14,7 °C, gandrīz bez nokrišņiem, ziemeļrietumu vējš."
+  ]
+ },
+ "speki": {
+  "savejie_pavele": [
+   "Kopā 8 kaujinieki. Komandieris — „Mauriņš”. Pavēlē visi saukti iesaukās.",
+   "Novērotājs (1), vecākais „Dzērve”: „Dzērve” (snaiperšautene Mauser 98k ar optiku).",
+   "Ceļu nosegšana (4), vecākais „Gulbis”: „Gulbis” (rokas ložmetējs MG 34), „Līdaka” (šautene Mosin), „Asaris” (mašīnpistole PPŠ-41), „Rubenis” (šautene Mosin).",
+   "Trieciengrupa (3), vecākais „Mauriņš”: „Mauriņš” (mašīnpistole PPŠ-41 un pistole), „Mednis” (mašīnpistole MP 40), „Irbe” (šautene Mosin)."
+  ],
+  "savejie_sastavs": "missions.json → roster",
+  "pretinieks_zinams": [],
+  "pretinieks_pienemumi_pavele": [
+   "Ciemā karaspēka nav; var būt daži bruņoti iznīcinātāji vai ciema padomes darbinieki ar šautenēm.",
+   "Palīgspēki no Zaubes — ne ātrāk kā pēc stundas."
+  ],
+  "pievienotie": "Nav.",
+  "civiliedzivotaji": "Ciema iedzīvotāji; veikalā var būt pārdevēja."
+ },
+ "telu_izskats": {
+  "ticamiba": "[F] foto; [A] rakstīts avots; [V] vispārēja perioda prakse, šim notikumam nav apstiprināta; [?] nav zināms",
+  "speles_teliem": [
+   "Partizāni: vasaras zemnieku drēbes, nevis formas — vienīgā misija, kur tas apliecināts ar foto.",
+   "Pretinieks: spēles iecere; ja apsardze, tad iznīcinātāji civilā ar šautenēm [V]."
+  ],
+  "pavele_apgerbs": "Vasaras zemnieku drēbes: žokejcepures, rūtaini krekli, pašaustas bikses — lai ciemā neizceltos.",
+  "partizanu_apgerbs": [
+   "[F] Foto, kurā grupa atzīmē tieši šo akciju: žokejcepures, rūtaini krekli, pašaustas bikses (P. Ābeles grupa atzīmē 20.08.1949. akciju (kolorēts; LNPA))."
+  ],
+  "partizanu_brunojums": [
+   "[F] Uz ratiem ložmetējs ar perforētu stobra apvalku; tips pēc foto nav droši nosakāms.",
+   "[F] 1950. g. ziemā P. Ābelem mašīnpistole ar perforētu apvalku (siluets kā PPŠ-41), binoklis, plecu siksnas (P. Ābele pie bunkura ieejas, 1950. g. ziema (LNPA))."
+  ],
+  "pretinieka_apgerbs": [
+   "[?] Vai ciema padomē bija apsardze, nav zināms."
+  ],
+  "pretinieka_brunojums": [
+   "[?] Nav zināms."
+  ]
+ },
+ "merki_pa_soliem": [
+  {
+   "nr": 1,
+   "merkis": "Novērot ciemu no meža malas",
+   "apraksts": "„Dzērve” no meža malas novēro ciemu un dod zīmi.",
+   "pamats": "iecere vai pieņēmums",
+   "kadrs": "res://assets/history/steps/kligene-1.jpg"
+  },
+  {
+   "nr": 2,
+   "merkis": "Nosegt ceļus",
+   "apraksts": "„Gulbja” vīri ar ložmetēju uz ratiem nosedz ceļu no Zaubes puses, otrs pāris — no Taurupes puses.",
+   "pamats": "iecere vai pieņēmums",
+   "kadrs": "res://assets/history/steps/kligene-2.jpg"
+  },
+  {
+   "nr": 3,
+   "merkis": "Ieņemt ciema padomi un veikalu",
+   "apraksts": "„Mauriņa” trijnieks ieņem ciema padomi un veikalu.",
+   "pamats": "iecere vai pieņēmums",
+   "kadrs": "res://assets/history/steps/kligene-3.jpg"
+  },
+  {
+   "nr": 4,
+   "merkis": "Atiet pāri Līčupei",
+   "apraksts": "Atiešana pāri Līčupei mežā; ceļu nosegšana atraujas pēdējā.",
+   "pamats": "iecere vai pieņēmums",
+   "kadrs": "res://assets/history/steps/kligene-4.jpg"
+  }
+ ],
+ "apaksvienibu_uzdevumi": [
+  "Novērotājs („Dzērve”): no meža malas novēro ciemu un dod zīmi, kad ceļš brīvs; ar snaiperšauteni sedz trieciengrupu un atiešanu; ja no Zaubes puses nāk palīgspēki — šauj no slēpņa pa vienam un pēc katra šāviena maina vietu.",
+  "Ceļu nosegšana („Gulbis”): ar ložmetēju uz ratiem noslēdz ceļu no Zaubes puses; otrs pāris — ceļu no Taurupes puses.",
+  "Trieciengrupa („Mauriņš”): ieņem ciema padomi un veikalu; iznes dokumentus un preces."
+ ],
+ "ierobezojumi_un_koordinacija": [
+  "Sākums 21.00, krēslā.",
+  "Ciemā uzturēties ne ilgāk par 30 minūtēm.",
+  "Iedzīvotājus neaiztikt.",
+  "Savākšanās — brasls pie Līčupes."
+ ],
+ "nodrosinajums": [
+  "Preces no veikala nes trieciengrupa un novērotājs; rati brauc līdz braslam.",
+  "Pārtika: nav vajadzīga — atgriešanās tajā pašā naktī."
+ ],
+ "vadiba": [
+  "Komandieris — „Mauriņš”, ar trieciengrupu.",
+  "Vietnieks — „Gulbis”."
+ ],
+ "sakari_un_signali": [
+  "Ceļš brīvs — „Dzērve” noņem cepuri; briesmas — šāviens.",
+  "Atiešana — „Mauriņa” svilpiens.",
+  "Parole „Zaube”, atsauksme „Ogre”."
+ ],
+ "izdomats_spelei": [
+  "Savējo spēku sadalījums grupās, katra kaujinieka ierocis, ieroču un munīcijas skaits, granātu skaits, apģērba apraksts, pārtika, medicīniskā palīdzība, paroles, signāli, laiki, kas avotos nav minēti, un vietnieki ir izdomāti spēlei. Avotos apliecinātais ir pielikumos par vēsturisko norisi, spēkiem un avotiem.",
+  "Vēsturiskas iesaukas: „Mauriņš” — Pēteris Ābele.",
+  "Pārējās iesaukas ir izdomātas un neattiecas uz konkrētām vēsturiskām personām: „Dzērve”, „Gulbis”, „Līdaka”, „Asaris”, „Rubenis”, „Mednis”, „Irbe”.",
+  "Pretinieka „Pieņēmumi” ir izdomāts partizānu novērtējums pirms operācijas; „Zināms” ir no avotiem.",
+  "Kartē ar pārtrauktu līniju zīmētie elementi (virzieni, posteņu vietas, gredzenu rādiusi) ir pieņēmumi."
+ ],
+ "vesturiski_pec_avotiem": [
+  "1949. gada 20. augustā Pētera Ābeles („Mauriņš”) grupa veiksmīgi uzbruka Kliģenes ciema padomei un veikalam Zaubes pagastā.",
+  "Saglabājies grupas foto, kas uzņemts, atzīmējot šo akciju.",
+  "Novērošanas postenis (iecere).",
+  "Ceļu nosegšanas grupas (iecere).",
+  "Trieciengrupa (iecere).",
+  "Diennakts laiks avotos nav minēts.",
+  "Viens no mērķiem ir veikals; kas tajā paņemts, publicētajos avotos nav teikts.",
+  "Komandieris: Pēteris Ābele („Mauriņš”).",
+  "Par signāliem publicētajos avotos ziņu nav.",
+  "Publicētajos avotos ziņu nav.",
+  "Nav zināmi.",
+  "Novērot ciemu no meža malas, nosegt ceļus, ar īsu triecienu ieņemt ciema padomi un veikalu un atiet pāri Līčupei mežā. Viss ir spēles iecere — akcijas norise avotos nav aprakstīta."
+ ],
+ "misijas_atskaite": {
+  "vesturiski": {
+   "iznakums": "Uzbrukums ciema padomei un veikalam izdodas; grupa pēc tam nofotografējas.",
+   "partizani_krituši": null,
+   "partizani_gusta": null,
+   "pretinieka_zaudejumi": "avotos nav",
+   "ilgums": "avotos nav"
+  },
+  "salidzinat": [
+   "izpildītie soļi no pavēles 3.b punkta",
+   "kritušie un ievainotie savējie",
+   "gūstā nonākušie",
+   "pretinieka zaudējumi",
+   "ilgums",
+   "izlietotā munīcija",
+   "vai spēlētāja tēls izdzīvoja un cik reižu spēlētājs mainīja tēlu"
+  ],
+  "piezime": "null nozīmē, ka skaitlis publicētajos avotos nav minēts."
+ },
+ "buves_piezimes": [
+  "Vājākais avotu segums no visām desmit misijām: zināms tikai datums, mērķi (ciema padome un veikals), grupa un tas, ka akcija izdevās.",
+  "Laukums ~1,5 × 1,5 km: neliels ciems pie ceļa Mālpils–Zaube–Kliģene, Līčupe austrumos, mežs aiz upes.",
+  "Pirms būves vajag arhīva avotu (LVA krimināllietas, Z. Turčinska darbi) par dalībnieku skaitu, laiku un norisi."
+ ],
+ "vesturiskais_iznakums": [
+  "Zaudējumi publicētajos avotos nav minēti."
+ ],
+ "vesturiski_vajadzigie_objekti": {
+  "saraksts": [
+   "ciema padomes ēka un veikals",
+   "Līčupe ar pāreju",
+   "vasaras zemnieku drēbes tēliem",
+   "ložmetējs uz ratiem"
+  ],
+  "piezime": "Saraksts izriet no avotiem; kuri no šiem modeļiem un mehānikām spēlē jau ir, jāpārbauda ASSETU-LICENCES.md un scripts/ pirms būves."
+ },
+ "jaizlemj_vai_janoskaidro_pirms_buves": [
+  "Pirms būves vajag arhīva avotu (LVA krimināllietas, Z. Turčinska darbi): dalībnieku skaits, laiks, norise.",
+  "Ēku vieta.",
+  "Diena vai nakts.",
+  "Dalībnieku skaits, pretinieka spēki, diennakts laiks, zaudējumi un norise. Viss kartē iezīmētais ir spēles iecere uz vēsturiskā apvidus pamata. Padomju kartē pie Kliģenes ir atzīme „СС” (ciema padome)."
+ ]
+}

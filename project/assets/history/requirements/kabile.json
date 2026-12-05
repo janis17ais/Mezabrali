@@ -1,0 +1,265 @@
+{
+ "id": "kabile",
+ "nosaukums": "Kabiles ieņemšana",
+ "datums": "24.12.1945.",
+ "statuss": "plānota; nav uzbūvēta",
+ "kas_sis_ir": "Prasības šīs misijas izveidei. Fakti ņemti no publicētajiem avotiem (saites: plans/kabile.json, lauks avoti); viss, kas apzīmēts ar „pieņēmums” vai „iecere”, pirms būves jāpārbauda vai jāizlemj.",
+ "kopigas_prasibas": "res://assets/history/requirements/LASI-MANI.md",
+ "saistitie_faili": {
+  "pavele_un_apraksts": "res://assets/history/missions.json (id=kabile, lauks order)",
+  "plans": "res://assets/history/plans/kabile.json",
+  "shemas": [
+   "res://assets/history/schemes/kabile.jpg",
+   "res://assets/history/schemes/kabile-lva.jpg"
+  ],
+  "solu_kadri": [
+   "res://assets/history/steps/kabile-0.jpg",
+   "res://assets/history/steps/kabile-1.jpg",
+   "res://assets/history/steps/kabile-2.jpg",
+   "res://assets/history/steps/kabile-3.jpg",
+   "res://assets/history/steps/kabile-4.jpg",
+   "res://assets/history/steps/kabile-5.jpg",
+   "res://assets/history/steps/kabile-6.jpg"
+  ],
+  "laikapstakli": "res://assets/data/kabile.json",
+  "debess": "res://assets/data/sky/kabile.json"
+ },
+ "speletaja_loma": "Ierindas kaujinieks pēc spēlētāja izvēles (missions.json → roster, izvelams=true); komandieri nav izvēlami.",
+ "uzdevums": "Grupa „Kārkļa” vadībā 24. decembrī pirms gaismas ieņem Kabiles pagastmāju, atbruņo miliciju un iznīcinātāju vadu, atbrīvo apcietinātos, paņem ieročus un dokumentus un paceļ virs ēkas Latvijas karogu; pēc tumsas atiet uz meža nometni.",
+ "iecere": "Vispirms nošķirt ciemu no ārpasaules — vadi un ceļi —, tad ar pēkšņu triecienu pa logiem ieņemt 1. stāvu, pirms 2. stāvs pamostas. Ēkā strādāt ar šaujamieročiem un rokām: granātas aizliegtas. Ciemu turēt visu dienu; atiet tumsā.",
+ "vieta": {
+  "lat": 56.9503,
+  "lon": 22.3985,
+  "precizitate": "Kabiles centrs pēc OpenStreetMap (56.9503, 22.3985); iepriekš spēlē bija 56.95, 22.30 — ap 6 km par tālu uz rietumiem.",
+  "apvidus": [
+   "Laukums ~1,5 × 1,5 km ap ciema centru; partizānu izejas pozīcijas 300 m no centra."
+  ],
+  "apvidus_vektori": "plans/kabile.json → shemas[0].apvidus_musdienu (OpenStreetMap, mūsdienu stāvoklis; jāsalīdzina ar vēsturisko karti)"
+ },
+ "laiks": {
+  "laika_josla": "MSK (UTC+3)",
+  "ieteiktais_sakums_msk": "1945-12-24 06:00",
+  "ieteiktais_sakums_unix": -758062800,
+  "sakuma_pamatojums": "agrs rīts (stunda avotos nav minēta)",
+  "atslegas_brizi": [
+   {
+    "laiks_msk": "1945-12-24 06:00",
+    "unix": -758062800,
+    "notikums": "agrs rīts (stunda avotos nav minēta)"
+   },
+   {
+    "laiks_msk": "1945-12-24 18:00",
+    "unix": -758019600,
+    "notikums": "pēc tumsas — auto no Kuldīgas puses"
+   }
+  ],
+  "datu_aptvere_unix": [
+   -758160000,
+   -757818000
+  ],
+  "ielade": "weather.load_mission(\"kabile\"), pēc tam weather.timestamp = ieteiktais_sakums_unix",
+  "gaisma_un_laikapstakli": [
+   "„Agrs rīts” ir dziļa tumsa: ausma 09.18, saullēkts 10.07.",
+   "Mēness (ap 70 %) 6.00 stāv augstu dienvidos — ja mākoņi pašķiras, ir gaišs.",
+   "−4,6…−2,4 °C, gandrīz bezvējš; tumsa no 17.41, pēc tam Mēness nav līdz 23.32."
+  ]
+ },
+ "speki": {
+  "savejie_pavele": [
+   "Kopā 20 kaujinieki. Komandieris — „Kārklis”. Pavēlē visi saukti iesaukās.",
+   "Vadu griezēji (2), vecākais „Sesks”: „Sesks” (mašīnpistole MP 40), „Ūdrs” (šautene Mauser 98k).",
+   "Bloķētāji — Kuldīgas ceļš (2), vecākais „Džonis”: „Džonis” (mašīnpistole MP 40), „Osis” (ložmetējs MG 42).",
+   "Bloķētāji — Sabiles ceļš (2), vecākais „Briedis”: „Briedis” (mašīnpistole MP 40), „Alnis” (šautene Mauser 98k).",
+   "Bloķētāji — Rendas ceļš (2), vecākais „Sīlis”: „Sīlis” (mašīnpistole MP 40), „Dzenis” (šautene Mauser 98k).",
+   "Trieciengrupa (8), vecākais „Vanags”: „Vanags” (triecienšautene StG 44), „Krauklis” (triecienšautene StG 44), „Bērzs” (triecienšautene StG 44), „Ozols” (triecienšautene StG 44), „Vilks” (mašīnpistole MP 40), „Lapsa” (mašīnpistole MP 40), „Āpsis” (mašīnpistole MP 40), „Strazds” (mašīnpistole MP 40).",
+   "Otrā stāva grupa (4), vecākais „Kārklis”: „Kārklis” (mašīnpistole MP 40 un pistole), „Cīrulis” (rokas ložmetējs MG 34), „Irbe” (mašīnpistole MP 40), „Rubenis” (mašīnpistole MP 40)."
+  ],
+  "savejie_sastavs": "missions.json → roster",
+  "pretinieks_zinams": [
+   "Pretinieks: naktīs ēkā ~25 bruņoti miliči un iznīcinātāji; 2. stāvā Kuldīgas iznīcinātāju bataljona Kabiles vads."
+  ],
+  "pretinieks_pienemumi_pavele": [
+   "Naktī ēkā visi guļ; sardzē viens milicis pie durvīm.",
+   "Bruņojums — šautenes un dažas mašīnpistoles; ložmetēja nav.",
+   "Palīgspēki no Kuldīgas var ierasties ne ātrāk kā pēc divām stundām un tikai tad, ja kāds paspēj paziņot; drīzāk — vakarā."
+  ],
+  "pievienotie": "Nav.",
+  "civiliedzivotaji": "Blakus milicijas telpām dzīvo rakstveža ģimene. Arestantu telpā ir apcietinātie — atbrīvot."
+ },
+ "telu_izskats": {
+  "ticamiba": "[F] foto; [A] rakstīts avots; [V] vispārēja perioda prakse, šim notikumam nav apstiprināta; [?] nav zināms",
+  "speles_teliem": [
+   "Partizāni: lauka cepures, tumši frenči un mēteļi, daļa civilā; mašīnpistoles, granātas pie jostas.",
+   "Pretinieks: miliči un civili ģērbti iznīcinātāji ar šautenēm un vācu mašīnpistolēm."
+  ],
+  "pavele_apgerbs": "Lauka cepures ar nagu, tumši frenči un mēteļi, garie zābaki; daļa civilās ziemas drēbēs. Patronsomas pie jostas, granātas aiz jostas.",
+  "partizanu_apgerbs": [
+   "[F] Tā pati grupa tajā pašā ziemā: lauka cepures ar nagu, tumši frenči un mēteļi (Kabiles partizānu meža nometne, 1945./1946. g. ziema (TSDC; LSM)); kažokādas cepure, patronu lentes pār pleciem (J. Ozoliņš „Džonis” un O. Radziņš „Osis”, 1946. g. ziema (LNPA)).",
+   "[A] ERA5 24. decembrī: −4,6…−2,4 °C, bez nokrišņiem; sniega segas biezums datos nav pieejams."
+  ],
+  "partizanu_brunojums": [
+   "[A] Ap 20 vīru ar mašīnpistolēm un rokas granātām; granātas nelieto (LSM).",
+   "[A] Nedēļu vēlāk tai pašai grupai 3 ložmetēji, 4 triecienšautenes, 15 mašīnpistoles."
+  ],
+  "pretinieka_apgerbs": [
+   "[A] Ap 25 miliči un iznīcinātāji nakts dežūrā bij. pagastmājā.",
+   "[?] Milicijas forma 1945. g. decembrī nav aprakstīta.",
+   "[A] Iznīcinātāji — bez vienotas formas."
+  ],
+  "pretinieka_brunojums": [
+   "[A] Kurzemes iznīcinātājiem pārsvarā vācu automātiskie ieroči (Bambals); šī vada ieroču saraksta nav.",
+   "[A] Partizāni ēkā paņem ieročus kā trofejas."
+  ]
+ },
+ "merki_pa_soliem": [
+  {
+   "nr": 1,
+   "merkis": "Izolēt ciemu un ieņemt izejas pozīcijas",
+   "apraksts": "„Seska” pāris pārgriež telefona vadus; bloķētāji slēdz trīs ceļus; pārējie ieņem izejas pozīcijas 300 m no pagastmājas.",
+   "pamats": "avots",
+   "kadrs": "res://assets/history/steps/kabile-1.jpg"
+  },
+  {
+   "nr": 2,
+   "merkis": "Ieņemt milicijas telpas",
+   "apraksts": "Trieciengrupa „Vanaga” vadībā izgāž logus ar rāmjiem un ieņem milicijas telpas 1. stāvā.",
+   "pamats": "avots",
+   "kadrs": "res://assets/history/steps/kabile-2.jpg"
+  },
+  {
+   "nr": 3,
+   "merkis": "Ieņemt 2. stāvu",
+   "apraksts": "„Kārkļa” grupa pa kāpnēm ieņem 2. stāvu un atbruņo iznīcinātāju vadu.",
+   "pamats": "avots",
+   "kadrs": "res://assets/history/steps/kabile-3.jpg"
+  },
+  {
+   "nr": 4,
+   "merkis": "Paņemt trofejas, atbrīvot apcietinātos, izkārt karogu",
+   "apraksts": "Savākt ieročus, dokumentus un rakstāmmašīnas, atbrīvot apcietinātos; „Cīrulis” paceļ karogu virs ēkas.",
+   "pamats": "avots",
+   "kadrs": "res://assets/history/steps/kabile-4.jpg"
+  },
+  {
+   "nr": 5,
+   "merkis": "Sagaidīt auto no Kuldīgas puses",
+   "apraksts": "„Džonis” un „Osis” uz Kuldīgas ceļa aptur palīgspēkus, ja tādi nāk.",
+   "pamats": "avots",
+   "kadrs": "res://assets/history/steps/kabile-5.jpg"
+  },
+  {
+   "nr": 6,
+   "merkis": "Atiet uz meža nometni",
+   "apraksts": "Pēc tumsas — atiešana uz meža nometni ziemeļrietumos; bloķētāji atraujas pēdējie.",
+   "pamats": "iecere vai pieņēmums",
+   "kadrs": "res://assets/history/steps/kabile-6.jpg"
+  }
+ ],
+ "apaksvienibu_uzdevumi": [
+  "Vadu griezēji („Sesks”): pirms trieciena pārgriež telefona vadus uz Kuldīgu un Sabili, tad pirms uguns atbalsta ieņem nogriešanas vietu aiz pagastmājas un apšauda bēgošos.",
+  "Bloķētāji — Kuldīgas ceļš („Džonis”): slēdz ceļu no Kuldīgas puses; nevienu nelaiž ne iekšā, ne ārā; palīgspēku auto sagaida slēpnī ciema malā, apšauda un maina vietu.",
+  "Bloķētāji — Sabiles ceļš („Briedis”): slēdz ceļu no Sabiles puses.",
+  "Bloķētāji — Rendas ceļš („Sīlis”): slēdz ceļu no Rendas puses.",
+  "Trieciengrupa („Vanags”): izgāž pagastmājas logus ar rāmjiem un ieņem milicijas telpas 1. stāvā.",
+  "Otrā stāva grupa („Kārklis”): pēc trieciengrupas ieiet ēkā un ieņem 2. stāvu, kur guļ iznīcinātāju vads; atbrīvo apcietinātos."
+ ],
+ "ierobezojumi_un_koordinacija": [
+  "Gatavība izejas pozīcijās 05.30; trieciens 06.00 pēc „Kārkļa” svilpiena.",
+  "Granātas ēkā nelietot: blakus milicijas telpām dzīvo rakstveža ģimene.",
+  "Uz bēgošiem bez ieročiem nešaut; padevušos ieslēgt arestantu telpā.",
+  "Atiešana 18.00; savākšanās pie meža malas ziemeļrietumos no ciema."
+ ],
+ "nodrosinajums": [
+  "Pārtika: sausā deva vienai dienai.",
+  "Trofeju ieročus un munīciju sadalīt uz vietas; rakstāmmašīnas un dokumentus nes otrā stāva grupa.",
+  "Ievainotos pārsien „Irbe”; smagi ievainotos ved ar pagasta zirgu."
+ ],
+ "vadiba": [
+  "Komandieris — „Kārklis”, ar otrā stāva grupu.",
+  "Vietnieks — „Vanags” (trieciengrupa)."
+ ],
+ "sakari_un_signali": [
+  "Trieciena sākums — viens garš svilpiens.",
+  "Parole „Venta”, atsauksme „Abava”.",
+  "Briesmas uz ceļa — bloķētāju šāvieni; atiešana — divi gari svilpieni."
+ ],
+ "izdomats_spelei": [
+  "Savējo spēku sadalījums grupās, katra kaujinieka ierocis, ieroču un munīcijas skaits, granātu skaits, apģērba apraksts, pārtika, medicīniskā palīdzība, paroles, signāli, laiki, kas avotos nav minēti, un vietnieki ir izdomāti spēlei. Avotos apliecinātais ir pielikumos par vēsturisko norisi, spēkiem un avotiem.",
+  "Vēsturiskas iesaukas: „Džonis” — Jānis Ozoliņš, „Osis” — Oskars Radziņš.",
+  "Spēlei izdomātas iesaukas vēsturiskām personām, kuru īstās iesaukas publicētajos avotos neatradu: „Kārklis” — F. Kārkliņš.",
+  "Pārējās iesaukas ir izdomātas un neattiecas uz konkrētām vēsturiskām personām: „Sesks”, „Ūdrs”, „Briedis”, „Alnis”, „Sīlis”, „Dzenis”, „Vanags”, „Krauklis”, „Bērzs”, „Ozols”, „Vilks”, „Lapsa”, „Āpsis”, „Strazds”, „Cīrulis”, „Irbe”, „Rubenis”.",
+  "Pretinieka „Pieņēmumi” ir izdomāts partizānu novērtējums pirms operācijas; „Zināms” ir no avotiem.",
+  "Kartē ar pārtrauktu līniju zīmētie elementi (virzieni, posteņu vietas, gredzenu rādiusi) ir pieņēmumi."
+ ],
+ "vesturiski_pec_avotiem": [
+  "Partizāni: 20 bruņoti vīri vairākās grupās (Kabiles grupa, F. Kārkliņš).",
+  "Vadu griezēji — pārgriež telefona vadus.",
+  "Bloķētāji — slēdz ceļus (vietas kartē — pieņēmums).",
+  "Trieciengrupa — izgāž logus ar rāmjiem un ieņem milicijas telpas 1. stāvā.",
+  "Pārējie — 2. stāvs, kur izvietots iznīcinātāju vads.",
+  "J. Ozoliņš „Džonis” — ceļš no Kuldīgas puses: ar mašīnpistoles kārtām nošauj divus izlūkus.",
+  "Izejas pozīcijas 300 m no ciema centra.",
+  "Granātas ēkā nelietot.",
+  "Laiks: agrs rīts, stunda avotos nav minēta; auto ar čekistiem piebrauc pēc tumsas (tumsa 17.41).",
+  "Trofejas: ieroči, izpildkomitejas dokumenti, rakstāmmašīnas.",
+  "Par munīciju, medicīnu un transportu publicētajos avotos ziņu nav.",
+  "Kabiles grupa, F. Kārkliņš.",
+  "Pretinieka sakari pārtraukti, pārgriežot telefona vadus.",
+  "Pēc ieņemšanas virs ēkas pacelts karogs.",
+  "Par partizānu signāliem publicētajos avotos ziņu nav.",
+  "Blakus milicijas telpām dzīvo rakstveža ģimene — tāpēc granātas ēkā nelieto. Ēkā ir apcietinātie, kas jāatbrīvo.",
+  "Nav zināmi.",
+  "Vispirms nošķirt ciemu no ārpasaules (telefona vadi, ceļi), tad ar pēkšņu triecienu pa logiem ieņemt milicijas telpas; civiliedzīvotājus saudzēt. Formulēts pēc notikumu gaitas."
+ ],
+ "misijas_atskaite": {
+  "vesturiski": {
+   "iznakums": "Pagastmāja ieņemta, apcietinātie atbrīvoti, paņemti ieroči, dokumenti un rakstāmmašīnas, virs ēkas pacelts karogs. Auto ar čekistiem pēc tumsas kaujā neiesaistās.",
+   "partizani_krituši": null,
+   "partizani_gusta": null,
+   "pretinieka_zaudejumi": "4 krituši, 4 ievainoti (VDTK izziņa)",
+   "ilgums": "no agra rīta līdz tumsai"
+  },
+  "salidzinat": [
+   "izpildītie soļi no pavēles 3.b punkta",
+   "kritušie un ievainotie savējie",
+   "gūstā nonākušie",
+   "pretinieka zaudējumi",
+   "ilgums",
+   "izlietotā munīcija",
+   "vai spēlētāja tēls izdzīvoja un cik reižu spēlētājs mainīja tēlu"
+  ],
+  "piezime": "null nozīmē, ka skaitlis publicētajos avotos nav minēts."
+ },
+ "buves_piezimes": [
+  "Laukums ~1,5 × 1,5 km ap ciema centru; partizānu izejas pozīcijas 300 m no centra.",
+  "Mērķis: divstāvu bij. pagastmāja — 1. stāvā milicija, 2. stāvā iznīcinātāju vads; blakus dzīvo rakstveža ģimene (granātas aizliegtas).",
+  "Pretinieks ēkā ~25; partizāni 20 vairākās grupās (bloķētāji, vadu griezēji, trieciengrupa).",
+  "Uzvaras nosacījumi: ieroči, dokumenti, rakstāmmašīnas, atbrīvoti apcietinātie, pacelts karogs; pēc tumsas — auto ar čekistiem no Kuldīgas puses.",
+  "Pirms būves jāpārbauda pagastmājas ēka (vieta kartē ir pieņēmums) vēsturiskajā kartē."
+ ],
+ "vesturiskais_iznakums": [
+  "Pārgriež telefona vadus, bloķē ceļus, ieņem izejas pozīcijas 300 m no centra.",
+  "Trieciengrupa izgāž logus ar rāmjiem un ieņem milicijas telpas.",
+  "Pārējie uz 2. stāvu; granātas nelieto — blakus dzīvo rakstveža ģimene.",
+  "Paņem ieročus un dokumentus, atbrīvo apcietinātos; virs ēkas — karogs.",
+  "Pēc tumsas no Kuldīgas puses piebrauc auto ar čekistiem, kaujā neiesaistās.",
+  "Pretinieka zaudējumi (VDTK izziņa): 4 krituši, 4 ievainoti. Partizānu zaudējumi nav minēti."
+ ],
+ "vesturiski_vajadzigie_objekti": {
+  "saraksts": [
+   "divstāvu pagastmāja ar izgāžamiem logiem",
+   "karogs",
+   "telefona līnija",
+   "kravas auto",
+   "apcietināto un rakstveža ģimenes tēli",
+   "mašīnpistoles, rokas granātas"
+  ],
+  "piezime": "Saraksts izriet no avotiem; kuri no šiem modeļiem un mehānikām spēlē jau ir, jāpārbauda ASSETU-LICENCES.md un scripts/ pirms būves."
+ },
+ "jaizlemj_vai_janoskaidro_pirms_buves": [
+  "Pagastmājas ēka vēsturiskajā kartē.",
+  "Grupu izvietojums un atiešanas ceļš.",
+  "Uzbrukuma stunda.",
+  "Pagastmājas precīza ēka, grupu izvietojums un atiešanas ceļš — kartē pieņēmumi. Padomju kartē pie Kabiles atzīmēts „СС” (ciema padome)."
+ ]
+}

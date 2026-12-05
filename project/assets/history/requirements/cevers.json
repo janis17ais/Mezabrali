@@ -1,0 +1,222 @@
+{
+ "id": "cevers",
+ "nosaukums": "Čevera bunkura kauja",
+ "datums": "03.02.1950.",
+ "statuss": "plānota; nav uzbūvēta",
+ "kas_sis_ir": "Prasības šīs misijas izveidei. Fakti ņemti no publicētajiem avotiem (saites: plans/cevers.json, lauks avoti); viss, kas apzīmēts ar „pieņēmums” vai „iecere”, pirms būves jāpārbauda vai jāizlemj.",
+ "kopigas_prasibas": "res://assets/history/requirements/LASI-MANI.md",
+ "saistitie_faili": {
+  "pavele_un_apraksts": "res://assets/history/missions.json (id=cevers, lauks order)",
+  "plans": "res://assets/history/plans/cevers.json",
+  "shemas": [
+   "res://assets/history/schemes/cevers.jpg",
+   "res://assets/history/schemes/cevers-lva.jpg"
+  ],
+  "solu_kadri": [
+   "res://assets/history/steps/cevers-0.jpg",
+   "res://assets/history/steps/cevers-1.jpg",
+   "res://assets/history/steps/cevers-2.jpg",
+   "res://assets/history/steps/cevers-3.jpg"
+  ],
+  "laikapstakli": "res://assets/data/cevers.json",
+  "debess": "res://assets/data/sky/cevers.json"
+ },
+ "speletaja_loma": "Ierindas kaujinieks pēc spēlētāja izvēles (missions.json → roster, izvelams=true); komandieri nav izvēlami.",
+ "uzdevums": "Grupa „Kapteiņa” vadībā 3. februārī izlaužas no bunkura cauri abām aplenkuma ķēdēm un savācas norunātajā vietā.",
+ "iecere": "Sarga uguns dod trauksmi; abi ložmetēji no bunkura sāniem piespiež tuvāko ķēdi pie zemes, un izlaušanās grupa vienā skrējienā lauž abas ķēdes vienā vietā.",
+ "vieta": {
+  "lat": 57.3087,
+  "lon": 22.9143,
+  "precizitate": "Atjaunotā bunkura vieta pēc militaryheritagetourism.info un OpenStreetMap (57.3087, 22.9143); iepriekš spēlē bija 57.34, 22.68 — ap 14,5 km par tālu uz rietumiem.",
+  "apvidus": [
+   "Laukums ~2 × 2 km ziemas mežā; bunkurs ~31 m² (atjaunotā izmērs), ieeja un postenis redzami 1950. g. fotogrāfijās."
+  ],
+  "apvidus_vektori": "plans/cevers.json → shemas[0].apvidus_musdienu (OpenStreetMap, mūsdienu stāvoklis; jāsalīdzina ar vēsturisko karti)"
+ },
+ "laiks": {
+  "laika_josla": "MSK (UTC+3)",
+  "ieteiktais_sakums_msk": "1950-02-03 08:00",
+  "ieteiktais_sakums_unix": -628282800,
+  "sakuma_pamatojums": "rīts (stunda avotos nav minēta)",
+  "atslegas_brizi": [
+   {
+    "laiks_msk": "1950-02-03 08:00",
+    "unix": -628282800,
+    "notikums": "rīts (stunda avotos nav minēta)"
+   },
+   {
+    "laiks_msk": "1950-02-03 13:00",
+    "unix": -628264800,
+    "notikums": "diena"
+   }
+  ],
+  "datu_aptvere_unix": [
+   -628387200,
+   -628045200
+  ],
+  "ielade": "weather.load_mission(\"cevers\"), pēc tam weather.timestamp = ieteiktais_sakums_unix",
+  "gaisma_un_laikapstakli": [
+   "Pilnmēness (100 %) virs horizonta līdz 10.11; saullēkts tikai 09.26.",
+   "Stiprs sals, −16,1…−11,3 °C, bez nokrišņiem.",
+   "Dienvidu vējš 12–15 km/h, brāzmās līdz 42."
+  ]
+ },
+ "speki": {
+  "savejie_pavele": [
+   "Kopā 19 kaujinieki. Komandieris — „Kapteinis”. Pavēlē visi saukti iesaukās.",
+   "Sargs (1), vecākais „Sniegs”: „Sniegs” (mašīnpistole PPŠ-41).",
+   "1. ložmetējs (2), vecākais „Tēvs”: „Tēvs” (rokas ložmetējs DP), „Dēls” (šautene Mosin).",
+   "2. ložmetējs (2), vecākais „Kalējs”: „Kalējs” (rokas ložmetējs DP), „Māceklis” (šautene Mosin).",
+   "Izlaušanās grupa (14), vecākais „Kapteinis”: „Kapteinis” (mašīnpistole MP 40 un pistole), „Jūrnieks” (mašīnpistole PPŠ-41), „Zvejnieks” (mašīnpistole PPŠ-41), „Mežsargs” (mašīnpistole PPŠ-41), „Arājs” (mašīnpistole MP 40), „Sējējs” (mašīnpistole MP 40), „Pļāvējs” (mašīnpistole PPŠ-41), „Ganiņš” (šautene Mosin), „Dzirnavnieks” (šautene Mosin), „Namdaris” (šautene Mosin), „Galdnieks” (šautene Mosin), „Skroderis” (šautene Mosin), „Zīle” (pistole; sieviete), „Bite” (pistole; sieviete)."
+  ],
+  "savejie_sastavs": "missions.json → roster",
+  "pretinieks_zinams": [
+   "Pretinieks: vairāk nekā 300 čekas karaspēka karavīru."
+  ],
+  "pretinieks_pienemumi_pavele": [
+   "Pretinieks vairāku rotu spēkā, divos gredzenos.",
+   "Ceļu uz bunkuru kāds ir parādījis — pārsteiguma nav.",
+   "Pilnmēness un sniegs: redzamība laba abām pusēm."
+  ],
+  "pievienotie": "Nav.",
+  "civiliedzivotaji": "Bunkurā civiliedzīvotāju nav."
+ },
+ "telu_izskats": {
+  "ticamiba": "[F] foto; [A] rakstīts avots; [V] vispārēja perioda prakse, šim notikumam nav apstiprināta; [?] nav zināms",
+  "speles_teliem": [
+   "Partizāni: tēli tieši pēc grupas foto; sargam balts tērps ar kapuci, divas DP apkalpes.",
+   "Pretinieks: divas ķēdes ziemas formā."
+  ],
+  "pavele_apgerbs": "Vatētas jakas un šineļi, cepures ar ausīm; balti virsvalki „Sniegam”, „Tēvam” un „Kalējam”.",
+  "partizanu_apgerbs": [
+   "[F] Grupas foto pirms kaujas, 16 vīri: cepures, tumšas vilnas un vatētas jakas, šineļi, divi baltos virsvalkos (Čevera grupa pirms 3. februāra kaujas (LNPA)); sargs pilnā baltā tērpā ar kapuci (Postenis pie Čevera bunkura, 1950. g. ziema (LNPA)); dēļu durvis bunkura ieejā (Ieeja Čevera grupas bunkurā, 1950. g. ziema (LNPA)).",
+   "[A] 19 cilvēki, 2 sievietes; ERA5 3. februārī −16,1…−11,3 °C, bez nokrišņiem."
+  ],
+  "partizanu_brunojums": [
+   "[F] Priekšplānā divi rokas ložmetēji ar diska magazīnu (siluets kā DP); vairākas mašīnpistoles (silueti kā PPŠ-41 un MP 40)."
+  ],
+  "pretinieka_apgerbs": [
+   "[?] Apraksta nav.",
+   "[V] Ziemas forma; balti tērpi šai kaujai nav apliecināti."
+  ],
+  "pretinieka_brunojums": [
+   "[A] Vairāk nekā 300 čekas karaspēka karavīru divos gredzenos; ieroču saraksts nav publicēts."
+  ]
+ },
+ "merki_pa_soliem": [
+  {
+   "nr": 1,
+   "merkis": "Pretinieks tuvojas bunkuram",
+   "apraksts": "Pretinieks tuvojas pa ceļu no dienvidaustrumiem; „Sniegs” novēro.",
+   "pamats": "avots",
+   "kadrs": "res://assets/history/steps/cevers-1.jpg"
+  },
+  {
+   "nr": 2,
+   "merkis": "Sargs atklāj uguni",
+   "apraksts": "„Sniegs” atklāj uguni; visi ieņem vietas; ložmetēji atklāj uguni.",
+   "pamats": "avots",
+   "kadrs": "res://assets/history/steps/cevers-2.jpg"
+  },
+  {
+   "nr": 3,
+   "merkis": "Izlauzties cauri abām ķēdēm",
+   "apraksts": "Izlaušanās grupa lauž abas ķēdes ziemeļrietumu virzienā; ložmetēji atraujas pēdējie.",
+   "pamats": "avots",
+   "kadrs": "res://assets/history/steps/cevers-3.jpg"
+  }
+ ],
+ "apaksvienibu_uzdevumi": [
+  "Sargs („Sniegs”): postenis pie bunkura baltā maskēšanās tērpā; pretiniekam tuvojoties, atklāj uguni — tas ir trauksmes signāls.",
+  "1. ložmetējs („Tēvs”): sedz izlaušanos pa kreisi no ieejas.",
+  "2. ložmetējs („Kalējs”): sedz izlaušanos pa labi no ieejas.",
+  "Izlaušanās grupa („Kapteinis”): izlaužas cauri abām ķēdēm; sievietes un ievainotie vidū."
+ ],
+ "ierobezojumi_un_koordinacija": [
+  "Izlaušanās tūlīt pēc ložmetēju uguns — negaidīt, kamēr gredzeni sablīvējas.",
+  "Sievietes un ievainotie grupas vidū.",
+  "Savākšanās vieta — vecā siena šķūņa drupas 3 km uz ziemeļrietumiem.",
+  "Baltos virsvalkus velk „Sniegs”, „Tēvs” un „Kalējs”."
+ ],
+ "nodrosinajums": [
+  "Pārtika: sausā deva divām dienām pie katra.",
+  "Ievainotos pārsien „Zīle”.",
+  "Bunkurā neko nededzināt un neatstāt sarakstus."
+ ],
+ "vadiba": [
+  "Komandieris — „Kapteinis”, izlaušanās grupas priekšgalā.",
+  "Vietnieks — „Tēvs”."
+ ],
+ "sakari_un_signali": [
+  "Trauksme — sarga uguns.",
+  "Izlaušanās — „Kapteiņa” sauciens „Uz priekšu!”.",
+  "Parole „Engure”, atsauksme „Tukums”."
+ ],
+ "izdomats_spelei": [
+  "Savējo spēku sadalījums grupās, katra kaujinieka ierocis, ieroču un munīcijas skaits, granātu skaits, apģērba apraksts, pārtika, medicīniskā palīdzība, paroles, signāli, laiki, kas avotos nav minēti, un vietnieki ir izdomāti spēlei. Avotos apliecinātais ir pielikumos par vēsturisko norisi, spēkiem un avotiem.",
+  "Spēlei izdomātas iesaukas vēsturiskām personām, kuru īstās iesaukas publicētajos avotos neatradu: „Kapteinis” — Pēteris Čevers.",
+  "Pārējās iesaukas ir izdomātas un neattiecas uz konkrētām vēsturiskām personām: „Sniegs”, „Tēvs”, „Dēls”, „Kalējs”, „Māceklis”, „Jūrnieks”, „Zvejnieks”, „Mežsargs”, „Arājs”, „Sējējs”, „Pļāvējs”, „Ganiņš”, „Dzirnavnieks”, „Namdaris”, „Galdnieks”, „Skroderis”, „Zīle”, „Bite”.",
+  "Pretinieka „Pieņēmumi” ir izdomāts partizānu novērtējums pirms operācijas; „Zināms” ir no avotiem.",
+  "Kartē ar pārtrauktu līniju zīmētie elementi (virzieni, posteņu vietas, gredzenu rādiusi) ir pieņēmumi."
+ ],
+ "vesturiski_pec_avotiem": [
+  "Partizāni: 19 cilvēki bunkurā (17 vīrieši, 2 sievietes); komandieris kapteinis Pēteris Čevers.",
+  "Sargs pie bunkura — atklāj uguni.",
+  "Pārējie — izlaušanās cauri abām ķēdēm (virziens kartē — pieņēmums).",
+  "Diennakts stunda avotos nav minēta.",
+  "Gredzenu rādiusi un izlaušanās virziens kartē — pieņēmumi.",
+  "Bunkurs ~31 m² (atjaunotā izmērs).",
+  "Par munīciju un medicīnu publicētajos avotos ziņu nav.",
+  "Komandieris: kapteinis Pēteris Čevers.",
+  "Par signāliem publicētajos avotos ziņu nav.",
+  "Atbalstītājs V. Ģērmanis, ko čekisti piespiež parādīt ceļu.",
+  "Nav zināmi.",
+  "Sargs ar uguni brīdina grupu; pārējie izlaužas cauri abām ķēdēm. Formulēts pēc notikumu gaitas."
+ ],
+ "misijas_atskaite": {
+  "vesturiski": {
+   "iznakums": "Pārējie izlaužas cauri abām ķēdēm; bunkuru pēc kaujas uzspridzina.",
+   "partizani_krituši": 6,
+   "partizani_gusta": null,
+   "pretinieka_zaudejumi": "vismaz 3 krituši, 1 ievainots",
+   "ilgums": "avotos nav"
+  },
+  "salidzinat": [
+   "izpildītie soļi no pavēles 3.b punkta",
+   "kritušie un ievainotie savējie",
+   "gūstā nonākušie",
+   "pretinieka zaudējumi",
+   "ilgums",
+   "izlietotā munīcija",
+   "vai spēlētāja tēls izdzīvoja un cik reižu spēlētājs mainīja tēlu"
+  ],
+  "piezime": "null nozīmē, ka skaitlis publicētajos avotos nav minēts."
+ },
+ "buves_piezimes": [
+  "Laukums ~2 × 2 km ziemas mežā; bunkurs ~31 m² (atjaunotā izmērs), ieeja un postenis redzami 1950. g. fotogrāfijās.",
+  "19 cilvēki (17 vīrieši, 2 sievietes); pretinieks 300+ divās ķēdēs.",
+  "Sākums: sargs atklāj uguni, pārsteiguma moments zudis abām pusēm.",
+  "Mērķis: izlauzties cauri abām ķēdēm; vēsturiski krīt 6, pārējie izlaužas.",
+  "Gredzenu rādiusi un izlaušanās virziens kartē ir pieņēmumi."
+ ],
+ "vesturiskais_iznakums": [
+  "Čekisti piespiež atbalstītāju V. Ģērmani parādīt ceļu.",
+  "Bunkuru ielenc divos gredzenos; sargs atklāj uguni.",
+  "Pārējie izlaužas cauri abām ķēdēm; bunkuru pēc kaujas uzspridzina.",
+  "Zaudējumi: 6 partizāni; pretinieks — vismaz 3 krituši, 1 ievainots."
+ ],
+ "vesturiski_vajadzigie_objekti": {
+  "saraksts": [
+   "bunkurs ~31 m² ar dēļu durvīm",
+   "balti maskēšanās virsvalki",
+   "DP rokas ložmetēji, PPŠ-41, MP 40",
+   "sniegs pilnmēness gaismā"
+  ],
+  "piezime": "Saraksts izriet no avotiem; kuri no šiem modeļiem un mehānikām spēlē jau ir, jāpārbauda ASSETU-LICENCES.md un scripts/ pirms būves."
+ },
+ "jaizlemj_vai_janoskaidro_pirms_buves": [
+  "Diennakts stunda.",
+  "Gredzenu rādiusi, pieejas un izlaušanās virziens.",
+  "Pieejas un izlaušanās virzieni, gredzenu rādiusi, diennakts stunda. Bunkurs: 57.3087, 22.9143, ~4 km no ceļa Talsi–Upesgrīva."
+ ]
+}

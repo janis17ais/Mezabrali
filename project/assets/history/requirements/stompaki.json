@@ -1,0 +1,252 @@
+{
+ "id": "stompaki",
+ "nosaukums": "Stompaku purva kauja",
+ "datums": "02.–03.03.1945.",
+ "statuss": "plānota; nav uzbūvēta",
+ "kas_sis_ir": "Prasības šīs misijas izveidei. Fakti ņemti no publicētajiem avotiem (saites: plans/stompaki.json, lauks avoti); viss, kas apzīmēts ar „pieņēmums” vai „iecere”, pirms būves jāpārbauda vai jāizlemj.",
+ "kopigas_prasibas": "res://assets/history/requirements/LASI-MANI.md",
+ "saistitie_faili": {
+  "pavele_un_apraksts": "res://assets/history/missions.json (id=stompaki, lauks order)",
+  "plans": "res://assets/history/plans/stompaki.json",
+  "shemas": [
+   "res://assets/history/schemes/stompaki.jpg",
+   "res://assets/history/schemes/stompaki-apvidus.jpg",
+   "res://assets/history/schemes/stompaki-apvidus-lva.jpg"
+  ],
+  "solu_kadri": [
+   "res://assets/history/steps/stompaki-0.jpg",
+   "res://assets/history/steps/stompaki-1.jpg",
+   "res://assets/history/steps/stompaki-2.jpg",
+   "res://assets/history/steps/stompaki-3.jpg"
+  ],
+  "laikapstakli": "res://assets/data/stompaki.json",
+  "debess": "res://assets/data/sky/stompaki.json"
+ },
+ "speletaja_loma": "Ierindas kaujinieks pēc spēlētāja izvēles (missions.json → roster, izvelams=true); komandieri nav izvēlami.",
+ "uzdevums": "Nometnes spēki „Cinīša” vadībā 2. martā no saullēkta aizstāv Saliņu mītņu nometni Stompaku purvā, notur līniju starp salām līdz tumsai un naktī uz 3. martu izlaužas no aplenkuma kopā ar nometnes civiliedzīvotājiem.",
+ "iecere": "Pretinieku aizturēt purva šaurumos starp salām, kur tas nevar izvērsties; līdz tumsai kaujā neiesaistīt rezervi bez vajadzības. Naktī snigšanas aizsegā izlauzties trīs viļņos uz ziemeļrietumiem; sedzējgrupas notur pretinieku ar uguni līdz 2.00.",
+ "vieta": {
+  "lat": 57.1434,
+  "lon": 27.5203,
+  "precizitate": "Nometnes vieta pēc militaryheritagetourism.info (57.1434, 27.5203); iepriekš spēlē bija 57.14, 27.66 — ap 8,5 km par tālu uz austrumiem.",
+  "apvidus": [
+   "Laukums ~1 × 1 km: divas salas un staigns purvs starp tām; fronte 70–80 m. 1989. g. shēmā mēroga nav — attālumi jāpieņem."
+  ],
+  "apvidus_vektori": "plans/stompaki.json → shemas[0].apvidus_musdienu (OpenStreetMap, mūsdienu stāvoklis; jāsalīdzina ar vēsturisko karti)"
+ },
+ "laiks": {
+  "laika_josla": "MSK (UTC+3)",
+  "ieteiktais_sakums_msk": "1945-03-02 07:30",
+  "ieteiktais_sakums_unix": -783718200,
+  "sakuma_pamatojums": "izlūki saduras ar posteni",
+  "atslegas_brizi": [
+   {
+    "laiks_msk": "1945-03-02 07:30",
+    "unix": -783718200,
+    "notikums": "izlūki saduras ar posteni"
+   },
+   {
+    "laiks_msk": "1945-03-02 08:00",
+    "unix": -783716400,
+    "notikums": "uzbrukuma sākums"
+   },
+   {
+    "laiks_msk": "1945-03-02 19:30",
+    "unix": -783675000,
+    "notikums": "kauja pieklust"
+   },
+   {
+    "laiks_msk": "1945-03-03 02:00",
+    "unix": -783651600,
+    "notikums": "sedzējgrupas beidz apšaudi"
+   }
+  ],
+  "datu_aptvere_unix": [
+   -783820800,
+   -783478800
+  ],
+  "ielade": "weather.load_mission(\"stompaki\"), pēc tam weather.timestamp = ieteiktais_sakums_unix",
+  "gaisma_un_laikapstakli": [
+   "Uzbrukums ~8.00 sakrīt ar saullēktu (08.01); tumsa no 19.21.",
+   "Naktī snieg; Mēness (90 %) lec 22.33 un spīd aiz mākoņiem — nakts nav pilnīgi tumša.",
+   "Pēc pusnakts vējš griežas uz ziemeļiem, brāzmas līdz 55 km/h."
+  ]
+ },
+ "speki": {
+  "savejie_pavele": [
+   "Kopā 300 kaujinieki. Komandieris — „Cinītis”. Pavēlē visi saukti iesaukās.",
+   "Imanta grupa (12), vecākais „Imants”: „Imants” (mašīnpistole MP 40 un pistole), „Lāčplēsis” (rokas ložmetējs MG 34), „Tālavs” (mašīnpistole MP 40), „Namejs” (mašīnpistole MP 40), „Viesturs” (snaiperšautene Mauser 98k ar optiku), „Auseklis” (šautene Mauser 98k), „Jumis” (šautene Mauser 98k), „Sils” (šautene Mauser 98k), „Purvs” (šautene Mauser 98k), „Akmens” (šautene Mauser 98k), „Krams” (šautene Mosin), „Dzelzs” (šautene Mosin).",
+   "Žagatas grupa (20), vadītājs „Žagata”: 1 rokas ložmetējs MG 34, 4 mašīnpistoles MP 40, 15 šautenes Mauser 98k.",
+   "Ziemeļnieku grupa (20), vadītājs „Ziemeļnieks”: 1 ložmetējs MG 42, 4 mašīnpistoles MP 40, 15 šautenes Mauser 98k.",
+   "Ārējais postenis (6), vadītājs „Strazds”: 2 mašīnpistoles MP 40, 4 šautenes Mauser 98k.",
+   "Rezerve (40), vadītājs „Tērauds”: 2 rokas ložmetēji MG 34, 8 mašīnpistoles MP 40, 2 snaiperšautenes, 28 šautenes Mauser 98k.",
+   "1. sedzējgrupa (15), vadītājs „Vanags”: 1 ložmetējs MG 42, 1 rokas ložmetējs MG 34, 4 mašīnpistoles MP 40, 9 šautenes Mauser 98k.",
+   "2. sedzējgrupa (15), vadītājs „Krauklis”: 2 rokas ložmetēji MG 34, 4 mašīnpistoles MP 40, 9 šautenes Mauser 98k.",
+   "Pārējās 11 grupas (172), pie komandiera „Cinītis”: 2 ložmetēji MG 42, 5 rokas ložmetēji MG 34, 30 mašīnpistoles MP 40, 120 šautenes Mauser 98k, 15 šautenes Mosin."
+  ],
+  "savejie_sastavs": "missions.json → roster",
+  "pretinieks_zinams": [
+   "NKVD: 483 karavīri — 5. strēln. divīzijas 143. pulka 2. un 3. bataljona apakšvienības, automātistu vads, mīnmetēju rota (4 mīnmetēji), izlūku un sapieru vads, Abrenes istrebiķeļi."
+  ],
+  "pretinieks_pienemumi_pavele": [
+   "Pretinieks uzbruks no ceļa puses dienvidaustrumos, sākot ar gaismu.",
+   "Smago tehniku purvā neievedīs; salas apšaudīs ar mīnmetējiem.",
+   "Papildspēki un artilērija var pienākt nākamajā rītā.",
+   "Aplenkuma ķēde naktī būs retāka ziemeļrietumos, kur purvs staignāks."
+  ],
+  "pievienotie": "Nav.",
+  "civiliedzivotaji": "Nometnē 40–50 sievietes, bērni un veci cilvēki. Kaujas laikā viņi paliek Bāzes salas bunkuros; izlaužoties iet otrajā vilnī."
+ },
+ "telu_izskats": {
+  "ticamiba": "[F] foto; [A] rakstīts avots; [V] vispārēja perioda prakse, šim notikumam nav apstiprināta; [?] nav zināms",
+  "speles_teliem": [
+   "Partizāni: jaukti — lauka formas daļas un zemnieku ziemas drēbes; nometnē civiliedzīvotāji.",
+   "Pretinieks: ziemas forma bez baltiem tērpiem (balti tērpi šai kaujai nav apliecināti)."
+  ],
+  "pavele_apgerbs": "Ziemas apģērbs: lauka formas daļas un zemnieku kažoki, ausaines un lauka cepures; baltu maskēšanās tērpu nav.",
+  "partizanu_apgerbs": [
+   "[?] Nometnes vai kaujas laika fotogrāfijas neatradu.",
+   "[A] Daļa nometnes vīru bija leģionāri, kas palika mājās ar visiem ieročiem (Military Heritage Tourism); kā viņi bija ģērbušies, avotā nav teikts.",
+   "[A] Nometnē arī 40–50 sievietes, bērni un veci cilvēki — civilās drēbēs."
+  ],
+  "partizanu_brunojums": [
+   "[A] Ložmetēji un snaiperi; tipi un skaits nav publicēti."
+  ],
+  "pretinieka_apgerbs": [
+   "[?] Apraksta nav.",
+   "[V] 143. pulka karavīriem marta sākumā ziemas forma: ausaine, šinelis vai vatenis, velteņi.",
+   "[A] Abrenes iznīcinātāji — bez vienotas formas."
+  ],
+  "pretinieka_brunojums": [
+   "[A] 483 vīri: automātistu vads, mīnmetēju rota ar 4 mīnmetējiem, izlūku un sapieru vads; 3. martā no rīta klāt artilērija un strēlnieku rota."
+  ]
+ },
+ "merki_pa_soliem": [
+  {
+   "nr": 1,
+   "merkis": "Aizturēt uzbrukumu Priekšsalā",
+   "apraksts": "Ārējais postenis brīdina par pretinieku un atiet; grupas ieņem pozīcijas Priekšsalā.",
+   "pamats": "avots",
+   "kadrs": "res://assets/history/steps/stompaki-1.jpg"
+  },
+  {
+   "nr": 2,
+   "merkis": "Noturēt līniju starp salām līdz tumsai",
+   "apraksts": "Ja Priekšsala jāatstāj — „Žagatas”, „Imanta” un „Ziemeļnieka” grupa ieņem līniju starp salām un tur to līdz tumsai.",
+   "pamats": "avots",
+   "kadrs": "res://assets/history/steps/stompaki-2.jpg"
+  },
+  {
+   "nr": 3,
+   "merkis": "Naktī izlauzties; sedzējgrupas piesedz",
+   "apraksts": "Tumsā izlaušanās uz ziemeļrietumiem: pirmais vilnis lauž ķēdi, otrais ved civiliedzīvotājus, sedzējgrupas atraujas pēdējās.",
+   "pamats": "avots",
+   "kadrs": "res://assets/history/steps/stompaki-3.jpg"
+  }
+ ],
+ "apaksvienibu_uzdevumi": [
+  "Imanta grupa („Imants”): tur līniju starp Priekšsalu un Bāzes salu centrā; naktī izlaužas otrajā vilnī kopā ar civiliedzīvotājiem.",
+  "Žagatas grupa („Žagata”): tur līnijas kreiso spārnu.",
+  "Ziemeļnieku grupa („Ziemeļnieks”): tur līnijas labo spārnu.",
+  "Ārējais postenis („Strazds”): postenis pie ceļa; pēc pirmajiem šāvieniem atiet uz Priekšsalu.",
+  "Rezerve („Tērauds”): Bāzes galvenajā salā; pretuzbrukums pēc komandiera pavēles.",
+  "1. sedzējgrupa („Vanags”): naktī ar uguni piesedz izlaušanos līdz 2.00, tad atraujas.",
+  "2. sedzējgrupa („Krauklis”): naktī ar uguni piesedz izlaušanos līdz 2.00, tad atraujas.",
+  "Pārējās 11 grupas („Cinītis”): savās salās pēc komandiera norādījuma; vadītāji: „Vilks”, „Lapsa”, „Āpsis”, „Briedis”, „Alnis”, „Ērglis”, „Piekūns”, „Mednis”, „Rubenis”, „Ozols”, „Bērzs”."
+ ],
+ "ierobezojumi_un_koordinacija": [
+  "Uguni atklāt tikai drošā šāviena attālumā; patronas taupīt.",
+  "Pozīcijas bez pavēles neatstāt.",
+  "Izlaušanās sākums — pēc tumsas iestāšanās, ne agrāk par 21.00; sedzējgrupas šauj līdz 2.00.",
+  "Savākšanās vieta pēc izlaušanās — katrai grupai tās iepriekšējā bāze."
+ ],
+ "nodrosinajums": [
+  "Pārtika: sausā deva divām dienām katram; nometnes maizes ceptuve strādā līdz kaujas sākumam.",
+  "Ievainotos nes uz pazemes baznīcu Bāzes salā; izlaužoties katra grupa savus ievainotos ņem līdzi.",
+  "Zirgus un ratus atstāt; līdzi tikai ieroči, munīcija un pārtika."
+ ],
+ "vadiba": [
+  "Komandieris — „Cinītis”; komandpunkts štāba bunkurā Bāzes salā.",
+  "Ja komandieris izkrīt — vada „Tērauds” (rezerve)."
+ ],
+ "sakari_un_signali": [
+  "Sakarus starp grupām uztur ziņneši.",
+  "Trauksme — trīs šāvieni pēc kārtas.",
+  "Parole „Abrene”, atsauksme „Balvi”.",
+  "Izlaušanās sākums — zaļa raķete no Bāzes salas."
+ ],
+ "izdomats_spelei": [
+  "Savējo spēku sadalījums grupās, katra kaujinieka ierocis, ieroču un munīcijas skaits, granātu skaits, apģērba apraksts, pārtika, medicīniskā palīdzība, paroles, signāli, laiki, kas avotos nav minēti, un vietnieki ir izdomāti spēlei. Avotos apliecinātais ir pielikumos par vēsturisko norisi, spēkiem un avotiem.",
+  "Vēsturiskas iesaukas: „Cinītis” — Pēteris Supe.",
+  "Pārējās iesaukas ir izdomātas un neattiecas uz konkrētām vēsturiskām personām: „Imants”, „Lāčplēsis”, „Tālavs”, „Namejs”, „Viesturs”, „Auseklis”, „Jumis”, „Sils”, „Purvs”, „Akmens”, „Krams”, „Dzelzs”, „Žagata”, „Ziemeļnieks”, „Strazds”, „Tērauds”, „Vanags”, „Krauklis”.",
+  "Pretinieka „Pieņēmumi” ir izdomāts partizānu novērtējums pirms operācijas; „Zināms” ir no avotiem.",
+  "Kartē ar pārtrauktu līniju zīmētie elementi (virzieni, posteņu vietas, gredzenu rādiusi) ir pieņēmumi."
+ ],
+ "vesturiski_pec_avotiem": [
+  "Partizāni: ap 350 cilvēku nometnē (tostarp 40–50 sievietes, bērni, veci cilvēki); 18 grupas, komandieris Pēteris Supe. Ložmetēji, snaiperi.",
+  "Ārējais postenis pie ceļa — pirmā sadursme ar pretinieka izlūkiem ~7.30.",
+  "Žagatas, Ziemeļnieku un Imanta grupa — pozīcijas līnijā starp salām (izvietojums pēc 1989. g. shēmas).",
+  "Rezerve — Bāzes galvenajā salā (pēc 1989. g. shēmas).",
+  "Divas sedzējgrupas — piesedz izlaušanos ar uguni līdz 2.00.",
+  "Laiki (MSK): ~7.30 sadursme ar posteni; ~8.00 uzbrukuma sākums; līdz ~19.30 pozīciju kauja; sedzējgrupas šauj līdz 2.00.",
+  "Izlaušanās izdodas ar trešo mēģinājumu; virziens kartē — pieņēmums.",
+  "Pēc izlaušanās grupas izklīst uz iepriekšējām bāzēm (virzieni — pieņēmums).",
+  "Nometnē pusiegremdēti dzīvojamie bunkuri (avotā 24), maizes ceptuve, pazemes baznīca un trīs zirgu staļļi (Military Heritage Tourism).",
+  "Par munīcijas krājumiem, medicīnisko palīdzību un ievainoto evakuāciju publicētajos avotos ziņu nav.",
+  "Komandieris: Pēteris Supe.",
+  "Štāba bunkurs — 7. bunkurs (LNPA); vietnieki avotos nav nosaukti.",
+  "Par signāliem un sakariem publicētajos avotos ziņu nav.",
+  "Nometnē 40–50 sievietes, bērni un veci cilvēki; izlaužoties jāizved līdzi.",
+  "Nav zināmi.",
+  "Aizturēt pretinieku purva salās, kur fronte ir 70–80 m plata, noturēties līdz tumsai un nakts snigšanā ar sedzējgrupu atbalstu izvest no aplenkuma kaujiniekus un civiliedzīvotājus. Formulēts pēc notikumu gaitas."
+ ],
+ "misijas_atskaite": {
+  "vesturiski": {
+   "iznakums": "Nometne noturēta līdz tumsai; naktī ar trešo mēģinājumu izlaužas 200–250 cilvēku. 3. martā pretinieks ieņem tukšu nometni.",
+   "partizani_krituši": 28,
+   "partizani_gusta": null,
+   "pretinieka_zaudejumi": "46 (cits avots: 32)",
+   "ilgums": "no ~7.30 līdz 2.00 nākamajā naktī"
+  },
+  "salidzinat": [
+   "izpildītie soļi no pavēles 3.b punkta",
+   "kritušie un ievainotie savējie",
+   "gūstā nonākušie",
+   "pretinieka zaudējumi",
+   "ilgums",
+   "izlietotā munīcija",
+   "vai spēlētāja tēls izdzīvoja un cik reižu spēlētājs mainīja tēlu"
+  ],
+  "piezime": "null nozīmē, ka skaitlis publicētajos avotos nav minēts."
+ },
+ "buves_piezimes": [
+  "Laukums ~1 × 1 km: divas salas un staigns purvs starp tām; fronte 70–80 m. 1989. g. shēmā mēroga nav — attālumi jāpieņem.",
+  "Bunkuru izmēri no izrakumiem: 7. bunkurs 5,80 × 4,70 m, iedziļināts 60–70 cm; 20. bunkurs 4,80 × 4,00 m, iedziļināts 100–110 cm; galvenā izeja austrumos, rezerves izeja ziemeļos.",
+  "Laiks: 7.30 sadursme ar posteni, 8.00–9.00 Priekšsalas zaudēšana, līdz 19.30 pozīciju kauja, naktī izlaušanās stiprā snigšanā; sedzējgrupas līdz 2.00.",
+  "Pretinieks: 483 vīri, 4 mīnmetēji; 3. martā no rīta klāt artilērija un strēlnieku rota (nometne jau tukša).",
+  "Civilie: nometnē 40–50 sievietes, bērni un veci cilvēki — jāizved līdzi."
+ ],
+ "vesturiskais_iznakums": [
+  "2.03. ~7.30 izlūki saduras ar ārējo posteni pie ceļa; ~8.00 uzbrukums, stundas laikā ieņemta Priekšsalas vidusdaļa.",
+  "Pēc neveiksmīga pretuzbrukuma — frontes līnija starp salām; pozīcijas 70–80 m attālumā; apšaude līdz ~19.30.",
+  "Naktī, stipri snieg: divas sedzējgrupas šauj līdz 2.00; ar trešo mēģinājumu izlaužas 200–250 cilvēku.",
+  "Zaudējumi: partizāni 28 (25 krituši, 3 miruši no ievainojumiem); NKVD 46 (cits avots: 32)."
+ ],
+ "vesturiski_vajadzigie_objekti": {
+  "saraksts": [
+   "pusiegremdēti bunkuri (izmēri no izrakumiem)",
+   "virszemes būves, baznīca, zirgu staļļi",
+   "purva salas ar laipām",
+   "82 mm mīnmetējs un tā sprādzieni",
+   "civiliedzīvotāju tēli",
+   "snigšana naktī"
+  ],
+  "piezime": "Saraksts izriet no avotiem; kuri no šiem modeļiem un mehānikām spēlē jau ir, jāpārbauda ASSETU-LICENCES.md un scripts/ pirms būves."
+ },
+ "jaizlemj_vai_janoskaidro_pirms_buves": [
+  "Mērogs: 1989. g. shēmā tā nav.",
+  "Izlaušanās virziens.",
+  "Vai spēlētājs vada grupu vai ir viens kaujinieks.",
+  "Skat. kopīgās sadaļas „Avotu un datu nesakritības” un „Ko neizdevās iegūt”."
+ ]
+}

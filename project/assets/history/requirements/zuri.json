@@ -1,0 +1,228 @@
+{
+ "id": "zuri",
+ "nosaukums": "Zūru meža kauja",
+ "datums": "23.02.1946.",
+ "statuss": "plānota; nav uzbūvēta",
+ "kas_sis_ir": "Prasības šīs misijas izveidei. Fakti ņemti no publicētajiem avotiem (saites: plans/zuri.json, lauks avoti); viss, kas apzīmēts ar „pieņēmums” vai „iecere”, pirms būves jāpārbauda vai jāizlemj.",
+ "kopigas_prasibas": "res://assets/history/requirements/LASI-MANI.md",
+ "saistitie_faili": {
+  "pavele_un_apraksts": "res://assets/history/missions.json (id=zuri, lauks order)",
+  "plans": "res://assets/history/plans/zuri.json",
+  "shemas": [
+   "res://assets/history/schemes/zuri.jpg",
+   "res://assets/history/schemes/zuri-lva.jpg"
+  ],
+  "solu_kadri": [
+   "res://assets/history/steps/zuri-0.jpg",
+   "res://assets/history/steps/zuri-1.jpg",
+   "res://assets/history/steps/zuri-2.jpg",
+   "res://assets/history/steps/zuri-3.jpg"
+  ],
+  "laikapstakli": "res://assets/data/zuri.json",
+  "debess": "res://assets/data/sky/zuri.json"
+ },
+ "speletaja_loma": "Ierindas kaujinieks pēc spēlētāja izvēles (missions.json → roster, izvelams=true); komandieri nav izvēlami.",
+ "uzdevums": "Grupa „Vecā” vadībā 23. februārī izlaužas no aplenkuma ziemas nometnē Zūru mežā, iznes ievainotos, sajauc pēdas un sadalās.",
+ "iecere": "Atiet ar kauju caur egļu jaunaudzi, kur pretinieks neredz tālāk par dažiem soļiem; stigu krustojumā ar triecienu iznīcināt ložmetējus; aiz tiem jaukt pēdas sniegā un sadalīties trijos virzienos.",
+ "vieta": {
+  "lat": 57.3244,
+  "lon": 21.8497,
+  "precizitate": "Dzelzkalnu brāļu kapi pie kaujas vietas pēc militaryheritagetourism.info (57.3244, 21.8497); iepriekš spēlē bija 57.26, 21.68 — ap 12 km par tālu uz dienvidrietumiem.",
+  "apvidus": [
+   "Laukums ~2 × 2 km līdzenā mežā ar kvartālstigu tīklu; nometnē vairāki bunkuri, 40+ vīru."
+  ],
+  "apvidus_vektori": "plans/zuri.json → shemas[0].apvidus_musdienu (OpenStreetMap, mūsdienu stāvoklis; jāsalīdzina ar vēsturisko karti)"
+ },
+ "laiks": {
+  "laika_josla": "MSK (UTC+3)",
+  "ieteiktais_sakums_msk": "1946-02-23 08:00",
+  "ieteiktais_sakums_unix": -752785200,
+  "sakuma_pamatojums": "rīts (stunda avotos nav minēta)",
+  "atslegas_brizi": [
+   {
+    "laiks_msk": "1946-02-23 08:00",
+    "unix": -752785200,
+    "notikums": "rīts (stunda avotos nav minēta)"
+   },
+   {
+    "laiks_msk": "1946-02-23 13:00",
+    "unix": -752767200,
+    "notikums": "diena"
+   }
+  ],
+  "datu_aptvere_unix": [
+   -752889600,
+   -752547600
+  ],
+  "ielade": "weather.load_mission(\"zuri\"), pēc tam weather.timestamp = ieteiktais_sakums_unix",
+  "gaisma_un_laikapstakli": [
+   "Saullēkts 08.43; rīts apmācies, ap pusdienlaiku skaidrs.",
+   "Atmiņās sals līdz −30 °C; reanalīzē −12,6 °C no rīta, dienā −4…−5 °C.",
+   "Dienvidu vējš 13 km/h, brāzmās līdz 41."
+  ]
+ },
+ "speki": {
+  "savejie_pavele": [
+   "Kopā 42 kaujinieki. Komandieris — „Vecais”. Pavēlē visi saukti iesaukās.",
+   "1. grupa (10), vecākais „Tērauds”: „Tērauds” (mašīnpistole MP 40), „Akmens” (rokas ložmetējs MG 34), „Krams” (mašīnpistole MP 40), „Dzelzs” (mašīnpistole MP 40), „Sils” (šautene Mauser 98k), „Purvs” (šautene Mauser 98k), „Krūze” (šautene Mauser 98k), „Gotiņš” (šautene Mauser 98k), „Liepa” (šautene Mauser 98k), „Egle” (šautene Mauser 98k).",
+   "2. grupa (11), vadītājs „Kurzemnieks”: 1 rokas ložmetējs MG 34, 3 mašīnpistoles MP 40, 7 šautenes Mauser 98k.",
+   "3. grupa (11), vadītājs „Zemgalis”: 1 ložmetējs MG 42, 3 mašīnpistoles MP 40, 7 šautenes Mauser 98k.",
+   "Štāba grupa (10), pie komandiera „Vecais”: 4 mašīnpistoles MP 40, 5 šautenes Mauser 98k, 2 pistoles."
+  ],
+  "savejie_sastavs": "missions.json → roster",
+  "pretinieks_zinams": [
+   "Pretinieks: čekas speciālā karaspēka vienība ap bataljona lielumā, ar auto; ložmetēji uz stigām."
+  ],
+  "pretinieks_pienemumi_pavele": [
+   "Pretinieks ap bataljonu; atbraucis ar automašīnām pa šoseju.",
+   "Stigas nosegtas ar ložmetējiem, jaunaudzē ķēde ir reta.",
+   "Suņu nav; vajās pa pēdām sniegā."
+  ],
+  "pievienotie": "Nav.",
+  "civiliedzivotaji": "Nometnē civiliedzīvotāju nav."
+ },
+ "telu_izskats": {
+  "ticamiba": "[F] foto; [A] rakstīts avots; [V] vispārēja perioda prakse, šim notikumam nav apstiprināta; [?] nav zināms",
+  "speles_teliem": [
+   "Partizāni: pieņēmums — ziemas drēbes kā Kabiles grupai; balti tērpi nav apliecināti.",
+   "Pretinieks: strēlnieku ķēdes, 2 ložmetēji stigu krustojumā, kravas auto uz ceļa."
+  ],
+  "pavele_apgerbs": "Ziemas drēbes un formas daļas; daļai nav silto virsdrēbju — dalīties.",
+  "partizanu_apgerbs": [
+   "[?] Puzes–Piltenes grupas fotogrāfiju neatradu; apģērbs avotā nav aprakstīts.",
+   "[A] Dziļš sniegs un stiprs sals (liecībās līdz −30 °C; ERA5 −12,6 °C)."
+  ],
+  "partizanu_brunojums": [
+   "[?] Ieroču saraksta nav.",
+   "[A] Partizāni iznīcina divu ložmetēju apkalpes pie stigu krustojuma."
+  ],
+  "pretinieka_apgerbs": [
+   "[?] Apraksta nav.",
+   "[V] Ziemas forma: ausaine, šinelis vai vatenis, velteņi."
+  ],
+  "pretinieka_brunojums": [
+   "[A] Ap bataljonu, atbraukuši ar automašīnām; ložmetēji uz stigām."
+  ]
+ },
+ "merki_pa_soliem": [
+  {
+   "nr": 1,
+   "merkis": "Pretinieks aplenc nometni",
+   "apraksts": "Trauksme: grupas pamet bunkurus un savācas jaunaudzes malā.",
+   "pamats": "avots",
+   "kadrs": "res://assets/history/steps/zuri-1.jpg"
+  },
+  {
+   "nr": 2,
+   "merkis": "Izlauzties un iznīcināt ložmetējus",
+   "apraksts": "1. grupa „Tērauda” vadībā izlaužas caur jaunaudzi un stigu krustojumā iznīcina abu ložmetēju apkalpes; 2. grupa nes ievainotos.",
+   "pamats": "avots",
+   "kadrs": "res://assets/history/steps/zuri-2.jpg"
+  },
+  {
+   "nr": 3,
+   "merkis": "Jaukt pēdas un sadalīties",
+   "apraksts": "Aiz nākamās stigas jaukt pēdas un sadalīties: lielākā daļa uz Puzes „Bētmejiem”, daļa uz Kabiles mežiem, „Krūze” un „Gotiņš” uz Ventspili.",
+   "pamats": "avots",
+   "kadrs": "res://assets/history/steps/zuri-3.jpg"
+  }
+ ],
+ "apaksvienibu_uzdevumi": [
+  "1. grupa („Tērauds”): iet izlaušanās priekšgalā caur egļu jaunaudzi; stigu krustojumā iznīcina abu ložmetēju apkalpes.",
+  "2. grupa („Kurzemnieks”): seko 1. grupai; nes ievainotos.",
+  "3. grupa („Zemgalis”): sedz atiešanu no nometnes puses, atraujas pēdējā.",
+  "Štāba grupa („Vecais”): komandieris, sanitārs, sakarnieki; iet aiz 1. grupas."
+ ],
+ "ierobezojumi_un_koordinacija": [
+  "Stigas šķērsot skriešus, pa vienam posmam visi reizē.",
+  "Ievainotos neatstāt.",
+  "Pēc sadalīšanās trīs dienas grupas savā starpā nesazinās."
+ ],
+ "nodrosinajums": [
+  "Pārtika: kas kabatās; nometnes krājumus atstāt.",
+  "Ievainotos nes 2. grupa uz egļu zaru nestuvēm; pārsien sanitārs „Dakteris” no štāba grupas.",
+  "Siltās drēbes dalīt ar tiem, kam nav."
+ ],
+ "vadiba": [
+  "Komandieris — „Vecais”, ar štāba grupu aiz 1. grupas.",
+  "Vietnieks — „Tērauds”."
+ ],
+ "sakari_un_signali": [
+  "Trauksme — sarga šāviens.",
+  "Izlaušanās sākums — „Vecā” svilpe.",
+  "Parole „Usma”, atsauksme „Puze”."
+ ],
+ "izdomats_spelei": [
+  "Savējo spēku sadalījums grupās, katra kaujinieka ierocis, ieroču un munīcijas skaits, granātu skaits, apģērba apraksts, pārtika, medicīniskā palīdzība, paroles, signāli, laiki, kas avotos nav minēti, un vietnieki ir izdomāti spēlei. Avotos apliecinātais ir pielikumos par vēsturisko norisi, spēkiem un avotiem.",
+  "Spēlei izdomātas iesaukas vēsturiskām personām, kuru īstās iesaukas publicētajos avotos neatradu: „Vecais” — Kārlis Brīvnieks, „Krūze” — A. Krūziņš, „Gotiņš” — Ē. Vangrovs.",
+  "Pārējās iesaukas ir izdomātas un neattiecas uz konkrētām vēsturiskām personām: „Tērauds”, „Akmens”, „Krams”, „Dzelzs”, „Sils”, „Purvs”, „Liepa”, „Egle”, „Kurzemnieks”, „Zemgalis”.",
+  "Pretinieka „Pieņēmumi” ir izdomāts partizānu novērtējums pirms operācijas; „Zināms” ir no avotiem.",
+  "Kartē ar pārtrauktu līniju zīmētie elementi (virzieni, posteņu vietas, gredzenu rādiusi) ir pieņēmumi."
+ ],
+ "vesturiski_pec_avotiem": [
+  "Partizāni: vairāk nekā 40 vīru — Puzes–Piltenes grupa (Kārlis Brīvnieks).",
+  "Lielākā daļa — pāri šosejai, dzelzceļam un Rindai uz Puzes „Bētmejiem”.",
+  "Daļa — uz Kabiles mežiem.",
+  "A. Krūziņš un Ē. Vangrovs — uz Ventspili.",
+  "Ievainotos nes līdzi.",
+  "Kaujas stunda avotos nav minēta.",
+  "Stigu krustojuma un ķēdes vieta kartē — pieņēmums.",
+  "Dziļā sniegā pēdas jājauc.",
+  "Daļa partizānu nepietiekami apģērbti salam.",
+  "Par munīciju un medicīnu publicētajos avotos ziņu nav; ievainotos nes līdzi.",
+  "Komandieris: Kārlis Brīvnieks.",
+  "Par signāliem publicētajos avotos ziņu nav.",
+  "Publicētajos avotos ziņu nav.",
+  "Nav zināmi.",
+  "Atiet ar kauju caur egļu jaunaudzi, iznīcināt ložmetējus stigu krustojumā, tad jaukt pēdas sniegā un sadalīties. Formulēts pēc notikumu gaitas."
+ ],
+ "misijas_atskaite": {
+  "vesturiski": {
+   "iznakums": "Grupa izlaužas, iznes ievainotos, sajauc pēdas un sadalās.",
+   "partizani_krituši": 8,
+   "partizani_gusta": null,
+   "pretinieka_zaudejumi": "vismaz divu ložmetēju apkalpes",
+   "ilgums": "avotos nav"
+  },
+  "salidzinat": [
+   "izpildītie soļi no pavēles 3.b punkta",
+   "kritušie un ievainotie savējie",
+   "gūstā nonākušie",
+   "pretinieka zaudējumi",
+   "ilgums",
+   "izlietotā munīcija",
+   "vai spēlētāja tēls izdzīvoja un cik reižu spēlētājs mainīja tēlu"
+  ],
+  "piezime": "null nozīmē, ka skaitlis publicētajos avotos nav minēts."
+ },
+ "buves_piezimes": [
+  "Laukums ~2 × 2 km līdzenā mežā ar kvartālstigu tīklu; nometnē vairāki bunkuri, 40+ vīru.",
+  "Dziļš sniegs, sals līdz −30 °C; daļa partizānu nepietiekami apģērbti; pēdas sniegā jājauc.",
+  "Pretinieks ap bataljonu, ieradies ar auto; uz stigu krustojuma 2 ložmetēji, uz nākamās stigas ķēde.",
+  "Mērķis: izlauzties caur egļu jaunaudzi, iznīcināt abu ložmetēju apkalpes, iznest ievainotos, sadalīties.",
+  "Stigu krustojuma vieta kartē ir pieņēmums — jāsaskaņo ar meža kvartālu karti."
+ ],
+ "vesturiskais_iznakums": [
+  "Pēkšņs uzbrukums un aplenkums.",
+  "Atiet ar kauju, nes ievainotos; pie stigu krustojuma iznīcina divu ložmetēju apkalpes.",
+  "Uz nākamās stigas — čekistu ķēde; jauc pēdas un sadalās grupās.",
+  "Zaudējumi: 8 partizāni; pretinieka — vismaz divu ložmetēju apkalpes."
+ ],
+ "vesturiski_vajadzigie_objekti": {
+  "saraksts": [
+   "ziemas nometne ar bunkuriem",
+   "kvartālstigu tīkls, egļu jaunaudze",
+   "kravas auto",
+   "2 balsta ložmetēji",
+   "dziļš sniegs ar pēdām",
+   "ievainoto nešana"
+  ],
+  "piezime": "Saraksts izriet no avotiem; kuri no šiem modeļiem un mehānikām spēlē jau ir, jāpārbauda ASSETU-LICENCES.md un scripts/ pirms būves."
+ },
+ "jaizlemj_vai_janoskaidro_pirms_buves": [
+  "Stigu krustojuma un ķēdes vieta — jāsaskaņo ar meža kvartālu karti.",
+  "Kaujas stunda.",
+  "Sals: −30 °C (atmiņas) vai −12,6 °C (ERA5).",
+  "Stigu krustojuma un ķēdes vieta, aplenkuma rādiuss un azimuti; zināmi tikai galamērķi. Atmiņās: dziļš sniegs, sals līdz −30 °C."
+ ]
+}
