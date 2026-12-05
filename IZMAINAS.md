@@ -1,5 +1,14 @@
 # Izmaiņu vēsture
 
+## 0.99.34 — dzīvīgāki tēli
+
+Iestrādāti lietotāja atsūtītie tēlu kustību uzlabojumi (woman.gd, guard.gd, gait.gd, character_pose.gd, art.gd), pielāgoti 0.99.33 kodam; 0.99.33 ātrdarbības LOD saglabāts.
+
+- **Kareivji, sargi, spēlētāja tēls** (`scripts/art.gd` `animate()`): elpošana (krūtis, pleci, ierocis viegli šūpojas), miera stāvoklī galva lēni apskatās, pagriežoties krūtis un galva atpaliek un sasveras, trāpījumā satrūkstas (`hit_flinch` — `guard.gd`, `ally.gd` `take_damage()`, `combat.gd` `hurt()`), jūtamāks atsitiens, pārlādējot skatās uz ieroci un vairs nenoliecas ar visu ķermeni (animācija „PickUp” vairs netiek lietota), lēciens un piezemēšanās plūstoši, apstājoties bremzē lēnāk (pēdas neslīd), pietupiens 0,45 m (bija 0,58). Elpošana, galvas kustība un pagrieziena inerce — tikai tuvāk par 12 m (`DETAIL_FAR`), kā pirksti un seja.
+- **Kājas** (`scripts/character_pose.gd`, `scripts/gait.gd` `breath()`, `stance_offset()`): stāvot un tēmējot vai pietupienā kājas izvērstas kaujas stājā; griežoties uz vietas pēdas pārliek; pietupienā ceļi uz āru.
+- **Pagriešanās** (`guard.gd`, `ally.gd`, `art.gd` `facing_yaw()`): sargi un biedri pagriežas plūstoši (~0,1–0,2 s), nevis uzreiz.
+- **Ciema iedzīvotāji** (`scripts/woman.gd` `animate()`, `turn()`): krīt plūstoši ar saliektiem ceļiem; ejot gurni nolaižas un griežas, krūtis pretī, pēda veļas no papēža uz purngalu; elpo, galva apskatās.
+
 ## 0.99.33 — ātrdarbība (Kabile)
 
 Mērīts šajā klēpjdatorā (i7-8650U, GeForce MX130, zemā kvalitāte, 1920×1080) ar jaunu mērījuma skriptu `tests/perf_kabile.gd`. Skaitļi ir no viena datora un svārstās starp palaidieniem ±20 %. Kadros un rokās spēlējot nav skatīts; automātisko testu rezultāts — zemāk.

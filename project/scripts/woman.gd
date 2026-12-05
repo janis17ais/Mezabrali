@@ -547,21 +547,64 @@ static func animate(root: Node3D, phase: float, speed: float, wave: bool, dead: 
 	rig.reset_bone_poses()
 	var look: Dictionary = root.get_meta("look")
 	for key in MODELS[look.model].upright: aim(rig,key,Vector3.UP) # miera poza ar sasvērtiem gurniem — iztaisno
-	root.rotation.z = PI*0.5 if dead else 0.0
-	root.position.y = 0.2 if dead else 0.0
+	# 0.99.34 (lietotāja atsūtītie tēlu uzlabojumi): krītot apgāžas pusotras sekundes laikā, nevis vienā kadrā. time — tēla pulkstenis;
+	# ja tas nekustas (kritušais), solis ir 1/60 s.
+	var step := clampf(time-float(root.get_meta("anim_time",time)),0.0,0.1)
+	if step<=0.0: step = 1.0/60.0
+	root.set_meta("anim_time",time)
+	var fall := move_toward(float(root.get_meta("fall_weight",1.0 if dead and time==0.0 else 0.0)),1.0 if dead else 0.0,step*2.1)
+	root.set_meta("fall_weight",fall)
+	var down := smoothstep(0.0,1.0,fall)
+	root.rotation.z = PI*0.5*down
+	root.position.y = 0.2*down
 	var walk := 0.0 if dead else clampf(speed/1.2,0.0,1.0)
 	var swing := sin(phase)*(0.50 if look.has("man") else 0.30)*walk # sievietēm īss solis: svārki ir stingra forma
+	var metre := float(MODELS[look.model].units)/float(look.get("height",1.7)) # skeleta vienības metrā
+	# 0.99.34: gurni nolaižas, kad kājas izvērstas (citādi balsta pēda pacēlās virs zemes), griežas līdzi priekšējai kājai un
+	# nedaudz sasveras; krūtis griežas pretī, rumpis elpo; miera stāvoklī galva lēni apskatās.
+	if not dead:
+		var hips := bone(rig,"Hips")
+		if hips>=0:
+			var pose := rig.get_bone_global_pose(hips)
+			pose.origin += rig.get_meta("frame",Basis.IDENTITY)*Vector3(0,-0.85*(1.0-cos(swing))*metre,0)
+			rig.set_bone_global_pose(hips,pose)
+			turn(rig,"Hips",Vector3(0.04*walk,-sin(phase)*0.07*walk,cos(phase)*0.03*walk))
+		var breath := sin(time*1.7)*0.018*(1.0-walk*0.5)
+		turn(rig,"Spine1",Vector3(breath+(-0.06 if wave else 0.0),sin(phase)*0.12*walk,0))
+		turn(rig,"Head",Vector3(-breath*0.8,sin(time*0.55)*0.09*(1.0-walk*0.7),0))
+	if down>0.05:
+		# Kritušais: ceļi saliekti, rokas atslābušas (nevis stīvs stabs).
+		for side in [1.0,-1.0]:
+			var prefix := "Left" if side>0.0 else "Right"
+			var bend := 0.65 if side>0.0 else 0.30
+			aim(rig,prefix+"UpLeg",Vector3(0.08*side,-cos(bend),sin(bend)))
+			aim(rig,prefix+"Leg",Vector3(0.04*side,-cos(bend-1.15),sin(bend-1.15)))
+			aim(rig,prefix+"Arm",Vector3(0.45*side,-0.85,0.20))
+			aim(rig,prefix+"ForeArm",Vector3(0.25*side,-0.75,0.55))
+		return
 	for side in [1.0,-1.0]:
 		var prefix := "Left" if side>0.0 else "Right"
 		var leg: float = swing*side
 		aim(rig,prefix+"UpLeg",Vector3(0.02*side,-cos(leg),sin(leg)))
 		var knee: float = leg-0.55*walk*maxf(0.0,cos(phase)*side)
 		aim(rig,prefix+"Leg",Vector3(0,-cos(knee),sin(knee)))
-		aim(rig,prefix+"Foot",Vector3(0.05*side,-0.32,0.95))
+		# 0.99.34: pēda veļas no papēža uz purngalu.
+		aim(rig,prefix+"Foot",Vector3(0.05*side,-0.32-cos(phase)*side*0.28*walk,0.95))
 		var arm: float = -swing*side*0.7
-		aim(rig,prefix+"Arm",Vector3(0.27*side,-1.0,0.04+sin(arm)))
+		var idle := sin(time*1.7+(0.0 if side>0.0 else 0.4))*0.02*(1.0-walk)
+		aim(rig,prefix+"Arm",Vector3((0.27+idle)*side,-1.0,0.04+sin(arm)))
 		aim(rig,prefix+"ForeArm",Vector3(0.16*side,-1.0,0.22+sin(arm)*1.2))
 	if wave and not dead: # labā roka ar karodziņu augšā
 		var sway := sin(time*5.0)*0.25
 		aim(rig,"RightArm",Vector3(-0.55,0.55,0.55))
 		aim(rig,"RightForeArm",Vector3(-0.15+sway,1.0,0.25))
+
+# 0.99.34: pagriež kaulu ap savu vietu par Eilera leņķiem skeleta telpā (+X pa kreisi, +Y augšup, +Z uz priekšu; skeletiem ar citu
+# asu izkārtojumu — caur "frame"). Kaula, kura modelim nav (piem., Spine1 Fuse modelim), nepagriež.
+static func turn(rig: Skeleton3D, key: String, angles: Vector3) -> void:
+	var index := bone(rig,key)
+	if index<0 or angles.is_zero_approx(): return
+	var frame: Basis = rig.get_meta("frame",Basis.IDENTITY)
+	var pose := rig.get_bone_global_pose(index)
+	pose.basis = (frame*Basis.from_euler(angles)*frame.inverse())*pose.basis
+	rig.set_bone_global_pose(index,pose)

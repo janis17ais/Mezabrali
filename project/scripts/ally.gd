@@ -181,6 +181,7 @@ func take_damage(amount: int) -> void:
 	if dead: return
 	health = maxi(0,health-amount)
 	game.sound.play_at("hit",position)
+	if health>0 and model!=null: model.set_meta("hit_flinch",1.0) # 0.99.34: satrūkstas (art.gd animate())
 	if health<=0:
 		dead = true
 		collision_layer = 0
@@ -333,7 +334,8 @@ func think(delta: float) -> void:
 		if not direct: route.clear()
 	var moved := Vector2(velocity.x,velocity.z).length()
 	phase += delta*moved*TAU/Gait.cycle(moved,crouched)
-	model.rotation.y = atan2(-facing.x,-facing.z)
+	# 0.99.34: pagriežas plūstoši (tēmējot ātrāk), nevis uzreiz; guļus slīpumu neskaita līdzi (art.gd facing_yaw()).
+	model.rotation.y = lerp_angle(game.art.facing_yaw(model),atan2(-facing.x,-facing.z),minf(1.0,delta*(10.0 if aiming else 6.5)))
 	if woman>=0:
 		clock += delta
 		var flag: Node3D = get_meta("flag") if has_meta("flag") else null # get_meta() ar noklusējumu null katrā kadrā raksta kļūdu žurnālā

@@ -382,6 +382,7 @@ func hurt(amount: int) -> void:
 	health = maxi(0, health - amount)
 	if game.effects!=null: game.effects.hit(amount)
 	game.sound.play_at("hit", game.player.position)
+	if health>0 and game.player.model!=null: game.player.model.set_meta("hit_flinch",1.0) # 0.99.34: tēls satrūkstas (art.gd animate())
 	if health <= 0: game.finish(false,"dead")
 
 func status() -> String:

@@ -361,6 +361,12 @@ func think_glide(body: CharacterBody3D, delta: float) -> void:
 func pose_skipped(node: Node) -> bool:
 	return int(node.get_meta("pose_skip_tick",-1))==Engine.get_physics_frames()
 
+# 0.99.34: tēla virziens bez guļus slīpuma (animate() guļošam pieskaita PRONE_SKEW). Plūstošam pagriezienam (guard.gd, ally.gd)
+# jāsāk no šī — ja sāktu no rotation.y ar slīpumu, slīpums katrā solī krātos un guļošais grieztos.
+func facing_yaw(root: Node3D) -> float:
+	if root.has_meta("skew_yaw") and is_equal_approx(root.rotation.y,float(root.get_meta("skew_yaw"))): return float(root.get_meta("skew_base"))
+	return root.rotation.y
+
 func animate(root: Node3D, phase: float, movement: float, crouch: bool, aim: bool, recoil: float, reload_progress: float, dead: bool, delta: float) -> void:
 	if pose_skipped(root): return
 	if root.has_meta("pose_wait"):
@@ -372,13 +378,33 @@ func animate(root: Node3D, phase: float, movement: float, crouch: bool, aim: boo
 	var prone: bool = root.get_meta("prone",false)
 	var clock: float = float(root.get_meta("pose_clock",0.0))+delta
 	root.set_meta("pose_clock",clock)
+	# 0.99.34 (lietotāja atsūtītie tēlu uzlabojumi): pagrieziena ātrums (rad/s, nogludināts) — krūšu un galvas inercei
+	# un pēdu pārlikšanai, griežoties uz vietas (character_pose.gd). Ar pozu LOD delta ietver izlaistos soļus (pose_wait).
+	var last_yaw: float = float(root.get_meta("prev_yaw",root.rotation.y))
+	var turn_now := clampf(wrapf(root.rotation.y-last_yaw,-PI,PI)/maxf(delta,0.001),-6.0,6.0)
+	var turn_vel: float = lerpf(float(root.get_meta("turn_vel",0.0)),turn_now,minf(1.0,delta*11.0))
+	root.set_meta("prev_yaw",root.rotation.y)
+	root.set_meta("turn_vel",turn_vel)
+	# 0.99.34: lēciens — kājas pievelk pakāpeniski (air_weight); piezemējoties ceļi īsi ieliecas (landing_dip).
+	var airborne: bool = root.get_meta("airborne",false) and not dead and not prone
+	var air_weight: float = move_toward(float(root.get_meta("air_weight",0.0)),1.0 if airborne else 0.0,delta*10.0)
+	root.set_meta("air_weight",air_weight)
+	var landing_dip: float = float(root.get_meta("landing_dip",0.0))
+	if root.get_meta("was_airborne",false) and not airborne: landing_dip = 1.0
+	landing_dip = move_toward(landing_dip,0.0,delta*4.2)
+	root.set_meta("was_airborne",airborne)
+	root.set_meta("landing_dip",landing_dip)
+	# 0.99.34: trāpījuma satrūkšanās — hit_flinch uzliek 1.0 trāpījumā (guard.gd, ally.gd, combat.gd hurt()), te tā izdziest.
+	var hit_flinch: float = move_toward(float(root.get_meta("hit_flinch",0.0)),0.0,delta*4.5)
+	if hit_flinch>0.0 or root.has_meta("hit_flinch"): root.set_meta("hit_flinch",hit_flinch)
 	crouch = crouch or grapple
-	var crouch_weight: float = move_toward(float(root.get_meta("crouch_weight",0.0)),1.0 if crouch else 0.0,delta*6)
+	var crouch_weight: float = move_toward(float(root.get_meta("crouch_weight",0.0)),1.0 if crouch else 0.0,delta*6.5)
 	root.set_meta("crouch_weight",crouch_weight)
 	var prone_weight: float = move_toward(float(root.get_meta("prone_weight",1.0 if prone and not root.get_meta("controlled",false) else 0.0)),1.0 if prone else 0.0,delta*2.8)
 	root.set_meta("prone_weight",prone_weight)
 	var own: bool = root.get_meta("controlled",false)
-	root.position.y = lerpf(-0.58*crouch_weight,0.32 if own else 0.2,prone_weight) # savējais guļ zemāk: viņu redz no malas
+	var dip := -0.11*sin(landing_dip*PI)*(1.0-prone_weight)*(1.0-crouch_weight*0.6)
+	root.position.y = lerpf(-0.45*crouch_weight+dip,0.32 if own else 0.2,prone_weight) # savējais guļ zemāk: viņu redz no malas; 0.99.34 pietupiens 0,45 m (bija 0,58)
 	# Guļus tēlu nogulda uz vēdera. Līdz 0.99.2 to darīja tikai spēlētāja tēlam — savējie (ložmetējnieks slēpnī) palika
 	# stāvus pacelti gaisā ar stobru pret debesīm. "lying" atceras, ka tēls bija noguldīts, lai pieceļoties to iztaisnotu.
 	if root.get_meta("controlled",false) or prone_weight>0.0 or root.get_meta("lying",false):
@@ -401,14 +427,14 @@ func animate(root: Node3D, phase: float, movement: float, crouch: bool, aim: boo
 	if movement > 0.1: clip = "Run_Carry" if movement > 1.1 else "Walk_Carry"
 	if aim: clip = "Walk_Carry"
 	if root.get_meta("prone",false): clip = "Crawl"
-	if reload_progress > 0: clip = "PickUp"
+	# 0.99.34: pārlādējot paliek stāvēšanas/iešanas pamats (agrāk "PickUp" noliecā visu ķermeni); rokas liek reload_hands().
 	if root.get_meta("knife_mode",false): clip = "MeleeStrike"+["A","B","C"][int(root.get_meta("knife_variant",0))%3]
 	# Guļus kritušais paliek guļot (savējais slēpnī), nevis pieceļas, lai kristu.
 	var still_down: bool = prone and not own and (dead or movement<0.1)
 	if dead and not (prone and not own): clip = "Death"
 	clip = "CharacterArmature|" + clip
-	if anim.assigned_animation != clip: anim.play(clip, 0.0 if root.get_meta("knife_mode",false) else 0.15)
-	anim.advance(delta * (0.7 if crouch else 1.0))
+	if anim.assigned_animation != clip: anim.play(clip, 0.0 if root.get_meta("knife_mode",false) else 0.18)
+	anim.advance(delta * (0.75 if crouch else 1.0))
 	if aim and movement<0.1 and not dead and reload_progress<=0 and recoil<0.5: anim.seek(0.25,true)
 	if still_down: anim.seek(0.0,true) # guļ mierīgi, nevis rāpo uz vietas
 	if root.get_meta("knife_mode",false) and not dead: anim.seek(float(root.get_meta("knife_progress",0.0)),true)
@@ -428,28 +454,36 @@ func animate(root: Node3D, phase: float, movement: float, crouch: bool, aim: boo
 
 	# Carry across the chest; shoulder the stock only while aiming.
 	var aim_target := 1.0 if aim and reload_progress<=0 and not grapple else 0.0
-	var aim_weight: float = move_toward(float(root.get_meta("aim_weight",0.0)),aim_target,delta*5.0)
+	var aim_weight: float = move_toward(float(root.get_meta("aim_weight",0.0)),aim_target,delta*6.0)
 	root.set_meta("aim_weight",aim_weight)
 	var pose_weight := smoothstep(0,1,aim_weight)
 	# Gaita: faktiskais ātrums (m/s) nosaka iegurņa kustību un rumpja noliekumu; ierocis un brīvās rokas seko krūtīm.
 	var pace_target: float = 0.0 if dead or grapple else float(root.get_meta("gait_speed",4.5 if movement>1.1 else movement*1.5))
-	var pace: float = move_toward(float(root.get_meta("gait_now",pace_target)),pace_target,delta*12.0)
+	# 0.99.34: bremzē lēnāk nekā ieskrienas, lai apstājoties pēdas neslīd atpakaļ kā uz ledus.
+	var pace_was: float = float(root.get_meta("gait_now",pace_target))
+	var pace: float = move_toward(pace_was,pace_target,delta*(12.0 if pace_target>pace_was else 7.5))
 	root.set_meta("gait_now",pace)
 	var gait_amount := clampf(pace/0.8,0,1)*(1.0-prone_weight)
 	var chest_shift := Vector3.ZERO if dead else gait_body(root,skeleton,phase,pace,crouch,gait_amount,1.0-pose_weight)
 	var swing_l: Vector3 = chest_shift+Gait.arm_swing(pace,fposmod(phase/TAU,1.0),true)*gait_amount
 	var swing_r: Vector3 = chest_shift+Gait.arm_swing(pace,fposmod(phase/TAU,1.0),false)*gait_amount
+	# 0.99.34 dzīvīgums: elpošana, galvas apskatīšanās, pagrieziena inerce. Pozu LOD: tikai tuvu kamerai (DETAIL_FAR, kā pirksti
+	# un seja) — tālumā nav saskatāms, bet katrs kaula pagrieziens maksā laiku (Kabile, 0.99.33).
+	var detail: bool = own or float(root.get_meta("pose_gap",0.0))<=DETAIL_FAR
+	var breath: Vector2 = Gait.breath(clock,pace,aim) if detail and not dead else Vector2.ZERO
+	var idle_blend := (1.0-gait_amount)*(1.0-prone_weight)
 	var carry_pos := Vector3(0.05,0.25,-0.25)
 	var shoulder_pos := Vector3(0.19,0.74 if root.get_meta("cast")=="partizans" else 0.54,-0.27)
 	var carry_rotation := Quaternion.from_euler(Vector3(0,PI/2,-0.12))
-	var shoulder_rotation := Quaternion.from_euler(Vector3(recoil*0.05,0,0))
+	var shoulder_rotation := Quaternion.from_euler(Vector3(recoil*0.09,0,0)) # 0.99.34: atsitiens jūtamāks (bija 0,05)
 	if held_gun.get_meta("pistol",false):
 		carry_pos = Vector3(0.16,0.10,-0.24)
 		shoulder_pos = Vector3(0.05,0.39,-0.48)
 		carry_rotation = Quaternion.from_euler(Vector3(-0.65,0,0))
 	held_gun.position = carry_pos.lerp(shoulder_pos,pose_weight)
 	held_gun.quaternion = carry_rotation.slerp(shoulder_rotation,pose_weight)
-	held_gun.position.z += recoil*0.035*pose_weight
+	held_gun.position.z += recoil*0.045*pose_weight
+	held_gun.position.y += breath.x*0.25*idle_blend # 0.99.34: ierocis viegli šūpojas līdz ar elpu
 	# Pārlādējot ierocis nāk krūšu priekšā, stobrs uz priekšu un augšup, sasvērts pret to roku, kas strādā (reload_motion.gd).
 	var reload_plan := {}
 	if reload_progress>0.0 and not dead and prone_weight<0.5:
@@ -482,10 +516,40 @@ func animate(root: Node3D, phase: float, movement: float, crouch: bool, aim: boo
 	bipod(held_gun,propped>0.5)
 
 	if not dead:
+		# 0.99.34: elpošana (krūtis, pleci), miera stāvoklī galva lēni apskatās; pagriežoties krūtis un galva atpaliek un sasveras.
+		if detail:
+			turn_bone(root,skeleton,"Chest",Vector3.RIGHT,breath.x*(1.0-prone_weight))
+			if idle_blend>0.05:
+				turn_bone(root,skeleton,"Shoulder.L",Vector3.FORWARD,breath.y*idle_blend)
+				turn_bone(root,skeleton,"Shoulder.R",Vector3.FORWARD,-breath.y*idle_blend)
+				if not aim and not grapple:
+					var scan := sin(clock*0.47)*0.07+sin(clock*1.13)*0.025
+					turn_bone(root,skeleton,"Head",Vector3.UP,scan*idle_blend)
+					turn_bone(root,skeleton,"Head",Vector3.RIGHT,-breath.x*0.5*idle_blend)
+			var lag := clampf(turn_vel*0.055,-0.24,0.24)*(1.0-prone_weight)
+			if absf(lag)>0.002:
+				turn_bone(root,skeleton,"Spine",Vector3.UP,-lag*0.45)
+				turn_bone(root,skeleton,"Chest",Vector3.UP,-lag*0.55)
+				turn_bone(root,skeleton,"Head",Vector3.UP,lag*0.65)
+				turn_bone(root,skeleton,"Chest",Vector3.FORWARD,clampf(turn_vel*0.032,-0.14,0.14)*gait_amount)
+		# 0.99.34: atsitiens pleciem un galvai, trāpījuma satrūkšanās, pārlādējot skatās uz ieroci.
+		if recoil>0.01:
+			var kick := clampf(recoil,0.0,1.0)
+			turn_bone(root,skeleton,"Chest",Vector3.RIGHT,-0.07*kick*pose_weight)
+			turn_bone(root,skeleton,"Head",Vector3.RIGHT,0.04*kick*pose_weight)
+		if hit_flinch>0.01:
+			var flinch := sin(hit_flinch*PI)*0.24
+			turn_bone(root,skeleton,"Spine",Vector3.RIGHT,-flinch*0.6)
+			turn_bone(root,skeleton,"Chest",Vector3.UP,flinch*0.45)
+			turn_bone(root,skeleton,"Head",Vector3.RIGHT,flinch*0.4)
+		if not reload_plan.is_empty():
+			var looking := float(reload_plan.get("weight",0.0))
+			turn_bone(root,skeleton,"Chest",Vector3.RIGHT,0.08*looking)
+			turn_bone(root,skeleton,"Head",Vector3.RIGHT,0.22*looking)
 		if crouch and not prone:
-			turn_bone(root,skeleton,"Spine",Vector3.RIGHT,-0.12*crouch_weight)
-			turn_bone(root,skeleton,"Chest",Vector3.RIGHT,-0.16*crouch_weight)
-			turn_bone(root,skeleton,"Head",Vector3.RIGHT,0.16*crouch_weight)
+			turn_bone(root,skeleton,"Spine",Vector3.RIGHT,-0.10*crouch_weight)
+			turn_bone(root,skeleton,"Chest",Vector3.RIGHT,-0.14*crouch_weight)
+			turn_bone(root,skeleton,"Head",Vector3.RIGHT,0.14*crouch_weight)
 		turn_bone(root,skeleton,"Spine",Vector3.UP,-0.65*pose_weight*(1-prone_weight))
 		turn_bone(root,skeleton,"Head",Vector3.UP,0.65*pose_weight*(1-prone_weight))
 		if root.get_meta("knife_mode",false):
@@ -566,7 +630,6 @@ func animate(root: Node3D, phase: float, movement: float, crouch: bool, aim: boo
 	# 0.99.30: pirkstu kauli, zobi, seja un sejas formu indeksi — kešoti tēla metadatos (agrāk katrā izsaukumā 30 find_bone ar
 	# teksta formatēšanu, divi find_child pa visu ķermeni un sejas formu nosaukumu salīdzināšana). Tālāk par DETAIL_FAR m no
 	# kameras pirkstus un sejas izteiksmi nerēķina (nav redzami) — paliek iepriekšējie.
-	var detail: bool = own or float(root.get_meta("pose_gap",0.0))<=DETAIL_FAR
 	if not root.has_meta("finger_bones"):
 		var found := []
 		for side in ["l","r"]:

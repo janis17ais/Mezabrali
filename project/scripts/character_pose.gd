@@ -78,8 +78,20 @@ func foot_target(root: Node3D, side: String, phase: float, pace: float, crouch: 
 		root.set_meta("ankle_rest",(root.global_transform.affine_inverse()*rig.global_transform*rig.get_bone_global_rest(rig.find_bone("LowerLeg.L_end")).origin).z)
 	var local := Vector3(sign_value*lerpf(0.17,0.12,speed_blend),0.105,float(root.get_meta("ankle_rest")))+direction*travel*speed_blend
 	local.y += stride.y*speed_blend
-	# Lēcienā kājas pievilktas.
-	if root.get_meta("airborne",false): local += Vector3(0,0.22,-0.10 if side=="L" else 0.12)
+	# 0.99.34: stāvot uz vietas un tēmējot vai pietupienā — nedaudz izvērsta kaujas stāja (Gait.stance_offset()).
+	var aiming := float(root.get_meta("aim_weight",0.0))>0.25
+	var stance := (1.0-speed_blend)*(1.0-float(root.get_meta("prone_weight",0.0)))
+	if stance>0.01 and (crouch or aiming): local += Gait.stance_offset(side,crouch,aiming)*stance
+	# 0.99.34: pagriežoties uz vietas (art.gd turn_vel) pēdas pārmaiņus paceļas un pārliek — tēls neslīd apkārt kā uz ripas.
+	var turning := absf(float(root.get_meta("turn_vel",0.0)))
+	if turning>0.35 and speed_blend<0.3:
+		var pivot := float(root.get_meta("pose_clock",0.0))*7.5+(0.0 if side=="L" else PI)
+		var share := minf(1.0,turning/3.0)*(1.0-speed_blend)
+		local.y += 0.055*maxf(0.0,sin(pivot))*share
+		local.z += 0.04*cos(pivot)*share
+	# Lēcienā kājas pievilktas; 0.99.34 — pakāpeniski (art.gd air_weight), nevis vienā kadrā.
+	var air := float(root.get_meta("air_weight",1.0 if root.get_meta("airborne",false) else 0.0))
+	if air>0.001: local += Vector3(0,0.22,-0.10 if side=="L" else 0.12)*air
 	return ground_origin(root)+Basis(Vector3.UP,root.rotation.y)*local
 
 # Par cik metriem jānolaiž iegurnis, lai abas kājas aizsniegtu savus mērķus neizstiepjoties (STRETCH no pilna garuma).
@@ -110,7 +122,8 @@ func legs(root: Node3D, rig: Skeleton3D, phase: float, movement: float, crouch: 
 		var stride: Vector3 = Gait.foot(pace,crouch,fposmod(phase/TAU+(0 if side=="L" else 0.5),1.0))
 		var target := foot_target(root,side,phase,pace,crouch)
 		var hip := rig.global_transform*rig.get_bone_global_pose(rig.find_bone("UpperLeg."+side)).origin
-		var pole := hip+root.global_basis*Vector3(sign_value*0.12,0,-0.8)
+		# 0.99.34: pietupienā ceļi nedaudz uz āru, lai dabīgi apietu rumpi.
+		var pole := hip+root.global_basis*Vector3(sign_value*lerpf(0.12,0.26,float(root.get_meta("crouch_weight",1.0 if crouch else 0.0))),0,-0.8)
 		var prone_blend: float = root.get_meta("prone_weight",1.0 if prone else 0.0)
 		if prone_blend>0.0:
 			var prone_target := base_origin+yaw_basis*Vector3(sign_value*(0.25+0.06*sin(phase)),0.12,0.65+sin(phase+(0 if side=="L" else PI))*0.18*speed_blend)

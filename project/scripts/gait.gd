@@ -82,6 +82,23 @@ static func foot(speed: float, crouch: bool, t: float) -> Vector3:
 static func lean(speed: float) -> float:
 	return lerpf(0.04,0.20,run_share(speed))+0.15*smoothstep(JOG,SPRINT,speed) # skrienot ap 11°, sprintā ap 20° (paraugā skrējējs gandrīz taisns)
 
+# 0.99.34 elpošana (art.gd animate()): x — krūšu noliekums (rad), y — plecu pacēlums (rad). Iegurni neaiztiek, lai stāvošam
+# tēlam balsts paliek stabils. Biežums un lielums — autora izvēle (lietotāja atsūtītie uzlabojumi).
+static func breath(clock: float, speed: float, aiming: bool) -> Vector2:
+	var effort := clampf(speed/SPRINT,0.0,1.0)
+	var rate := 2.4 if aiming else lerpf(1.55,3.2,effort)
+	var amp := 0.011 if aiming else lerpf(0.018,0.026,effort)
+	var wave := sin(clock*rate)
+	return Vector2(wave*amp,(0.5+0.5*wave)*amp*1.4)
+
+# 0.99.34 kaujas stāja (character_pose.gd foot_target()): stāvot uz vietas un tēmējot vai pietupienā pēdas nedaudz
+# izvērstas — labā atpakaļ un uz āru, kreisā uz priekšu. x — uz sāniem, z — pa tēla garenasi (+ atpakaļ), metros.
+static func stance_offset(side: String, crouch: bool, aiming: bool) -> Vector3:
+	if not crouch and not aiming: return Vector3.ZERO
+	var right := side=="R"
+	if crouch: return Vector3(0.05 if right else -0.03,0.0,0.14 if right else -0.10)
+	return Vector3(0.04 if right else -0.02,0.0,0.11 if right else -0.07)
+
 # Iegurņa nobīde tēla telpā (x — uz sāniem, y — uz augšu) cikla brīdī turn (0..1).
 static func pelvis_shift(speed: float, crouch: bool, turn: float) -> Vector3:
 	var run := 0.0 if crouch else run_share(speed)

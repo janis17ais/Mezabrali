@@ -360,6 +360,7 @@ func take_damage(amount: int, from: Vector3 = Vector3.INF) -> void:
 		collision_layer = 0
 		cone.hide()
 	else:
+		if model!=null: model.set_meta("hit_flinch",1.0) # 0.99.34: satrūkstas (art.gd animate())
 		suspicion = 100
 		state = "COVER"
 		last_seen = game.squad.last_known
@@ -672,9 +673,10 @@ func think(delta: float) -> void:
 	if colleague_look_left>0 and not visible and state in ["PATROL","SEARCH"]:
 		var look: Vector3=colleague_look-position;look.y=0
 		if look.length_squared()>0.01:facing=look.normalized()
-	model.rotation.y = atan2(-facing.x,-facing.z)
+	# 0.99.34: pagriežas plūstoši (kaujā ātrāk), nevis uzreiz; guļus slīpumu (art.gd PRONE_SKEW) neskaita līdzi.
+	model.rotation.y = lerp_angle(game.art.facing_yaw(model),atan2(-facing.x,-facing.z),minf(1.0,delta*(10.0 if state in ["CHALLENGE","COVER","FLANK","HOUSE"] else 6.5)))
 	update_view_cone()
-	phase += delta*Vector2(velocity.x,velocity.z).length()*TAU/game.art.Gait.cycle(Vector2(velocity.x,velocity.z).length())
+	phase +=delta*Vector2(velocity.x,velocity.z).length()*TAU/game.art.Gait.cycle(Vector2(velocity.x,velocity.z).length())
 	model.set_meta("gait_speed",Vector2(velocity.x,velocity.z).length())
 	model.set_meta("move_local",Vector3(velocity.x,0,velocity.z).rotated(Vector3.UP,-model.rotation.y))
 	var movement_speed := Vector2(velocity.x,velocity.z).length()
