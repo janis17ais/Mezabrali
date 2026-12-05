@@ -9,12 +9,14 @@ extends RefCounted
 #  - fasādē trīs jumta logi, uz kores divi skursteņi, dzeltens apmetums;
 #  - pirmajā stāvā durvis abos fasādes galos un pieci logi.
 # Avoti (LNPA, LSM) saka: 1. stāvā bija milicija, 2. stāvā (te — mansardā) iznīcinātāju vads, blakus dzīvoja rakstveža ģimene.
+# 0.99.35 (lietotājs: „dzīvoklis taču bija 2. stāvā”): rakstveža dzīvoklis pārcelts uz mansardu (labajā galā, blakus
+# iznīcinātāju guļamtelpai), bet izpildkomitejas kanceleja — uz 1. stāva labo pusi (durvis no milicijas kabineta un ārdurvis).
 # Telpu izkārtojums, aizmugures logi un jumta logi ir spēles iecere.
 #
 # Vietējās asis: x gar ēku (−10,6…10,6), z šķērsām (−6,15…6,15), +z — fasāde pret ceļu.
 #  1. stāvs: kreisajā galā gaitenis ar kāpnēm un ieejas durvīm, tad milicijas kabinets (priekšā) un arestantu telpa
-#            (aizmugurē), labajā pusē rakstveža dzīvoklis ar savām durvīm fasādes labajā galā.
-#  Mansards: gaitenis virs kāpnēm, iznīcinātāju guļamtelpa, kanceleja (dokumenti, rakstāmmašīnas).
+#            (aizmugurē), labajā pusē kanceleja (dokumenti, rakstāmmašīnas) ar ārdurvīm fasādes labajā galā.
+#  Mansards: gaitenis virs kāpnēm, iznīcinātāju guļamtelpa, rakstveža dzīvoklis.
 # Logi: katru var izgāzt ar visu rāmi. Pa izgāzto 1. stāva logu var iekāpt (window_action()).
 const LENGTH := 21.2
 const DEPTH := 12.3
@@ -28,8 +30,9 @@ const CEILING := 6.05             # mansarda plakanie griesti
 const WALL := 0.4
 const INNER := 0.15
 const HALL_END := -5.0            # gaiteņa labā siena
-const SPLIT := 1.0                # siena starp miliciju un rakstveža dzīvokli
-const LOFT_SPLIT := 3.0           # mansardā: guļamtelpa | kanceleja
+const SPLIT := 1.0                # siena starp miliciju un kanceleju
+const LOFT_SPLIT := 3.0           # mansardā: guļamtelpa | rakstveža dzīvoklis
+const OFFICE_DOOR := 3.4          # durvis no milicijas kabineta uz kanceleju (z)
 const STAIR := Vector2(-7.7,-6.5) # kāpņu josla pa x
 const STAIR_LOW := 2.8
 const STAIR_HIGH := -3.2
@@ -46,6 +49,7 @@ const PLASTER := Color("d9c58e")
 const TILES := Color("8e3b2c")
 const FRAME := Color("5d6b55")
 const WOOD := Color("6b573f")
+const BED_TOP := 0.58             # dzelzs gultas matrača virsa virs grīdas (assets/models/props/iron_bed.res)
 var game: Node3D
 var holder: Node3D
 var windows: Array = [] # {"glass", "frame": Array, "outside": Vector3, "inside": Vector3, "upper": bool, "room": String, "smashed": bool}
@@ -68,10 +72,10 @@ func build(owner_game: Node3D, at: Vector3, turn: float) -> Node3D:
 		"1. stāva gaitenis":{"floor":0,"rect":Rect2(-hl,-hd,hl+HALL_END,DEPTH)},
 		"milicijas kabinets":{"floor":0,"rect":Rect2(HALL_END,0,SPLIT-HALL_END,hd)},
 		"arestantu telpa":{"floor":0,"rect":Rect2(HALL_END,-hd,SPLIT-HALL_END,hd)},
-		"rakstveža dzīvoklis":{"floor":0,"rect":Rect2(SPLIT,-hd,hl-SPLIT,DEPTH)},
+		"kanceleja":{"floor":0,"rect":Rect2(SPLIT,-hd,hl-SPLIT,DEPTH)},
 		"2. stāva gaitenis":{"floor":1,"rect":Rect2(-loft,-hd,loft+HALL_END,DEPTH)},
 		"iznīcinātāju guļamtelpa":{"floor":1,"rect":Rect2(HALL_END,-hd,LOFT_SPLIT-HALL_END,DEPTH)},
-		"kanceleja":{"floor":1,"rect":Rect2(LOFT_SPLIT,-hd,loft-LOFT_SPLIT,DEPTH)}}
+		"rakstveža dzīvoklis":{"floor":1,"rect":Rect2(LOFT_SPLIT,-hd,loft-LOFT_SPLIT,DEPTH)}}
 	foundation()
 	outer_walls()
 	inner_walls()
@@ -145,7 +149,7 @@ func outer_walls() -> void:
 	for x in BACK_WINDOWS: add_window(Vector3(x,FLOOR0,-hd),Vector3(0,0,-1),false)
 	for bar in range(4): piece(Vector3(CELL_WINDOW-0.22+bar*0.15,FLOOR0+2.0,-hd+0.05),Vector3(0.025,0.5,0.025),Color("2a2a2a"),false)
 	add_door(Vector3(FRONT_DOOR-0.6,FLOOR0,hd-WALL*0.5),0.0,1.2,2.3,"Izpildkomitejas durvis")
-	add_door(Vector3(SCRIBE_DOOR-DOOR_W*0.5,FLOOR0,hd-WALL*0.5),0.0,DOOR_W,DOOR_H,"Rakstveža dzīvokļa durvis")
+	add_door(Vector3(SCRIBE_DOOR-DOOR_W*0.5,FLOOR0,hd-WALL*0.5),0.0,DOOR_W,DOOR_H,"Kancelejas ārdurvis")
 	for x in [FRONT_DOOR,SCRIBE_DOOR]: piece(Vector3(x,FLOOR0-0.1,hd+0.55),Vector3(1.8,0.12,0.9),Color("8f8a7c")) # akmens pakāpiens
 
 func room_of(local: Vector3, upper: bool) -> String:
@@ -189,15 +193,16 @@ func inner_walls() -> void:
 	var inner_z := hd-WALL
 	var top0 := FLOOR1-0.2
 	var paint := Color("c9bfa6")
-	# 1. stāvs: gaiteņa siena ar durvīm uz kabinetu un arestantu telpu; siena pret rakstveža dzīvokli bez durvīm.
+	# 1. stāvs: gaiteņa siena ar durvīm uz kabinetu un arestantu telpu; no kabineta durvis uz kanceleju.
 	wall(false,HALL_END,-inner_z,inner_z,FLOOR0,top0,INNER,[[3.0,DOOR_W,FLOOR0-0.05,FLOOR0+DOOR_H],[-3.0,DOOR_W,FLOOR0-0.05,FLOOR0+DOOR_H]],paint)
-	wall(false,SPLIT,-inner_z,inner_z,FLOOR0,top0,INNER,[],paint)
+	wall(false,SPLIT,-inner_z,inner_z,FLOOR0,top0,INNER,[[OFFICE_DOOR,DOOR_W,FLOOR0-0.05,FLOOR0+DOOR_H]],paint)
 	wall(true,0.0,HALL_END,SPLIT,FLOOR0,top0,INNER,[[-2.0,DOOR_W,FLOOR0-0.05,FLOOR0+DOOR_H]],paint)
 	wall(true,0.0,SPLIT,LENGTH*0.5-WALL,FLOOR0,top0,INNER,[[5.5,DOOR_W,FLOOR0-0.05,FLOOR0+DOOR_H]],paint)
 	add_door(Vector3(HALL_END,FLOOR0,3.0+DOOR_W*0.5),PI*0.5,DOOR_W,DOOR_H,"Milicijas kabineta durvis")
 	add_door(Vector3(HALL_END,FLOOR0,-3.0+DOOR_W*0.5),PI*0.5,DOOR_W,DOOR_H,"Arestantu telpas durvis")
 	add_door(Vector3(-2.0-DOOR_W*0.5,FLOOR0,0.0),0.0,DOOR_W,DOOR_H,"Iekšdurvis")
 	add_door(Vector3(5.5-DOOR_W*0.5,FLOOR0,0.0),0.0,DOOR_W,DOOR_H,"Iekšdurvis")
+	add_door(Vector3(SPLIT,FLOOR0,OFFICE_DOOR+DOOR_W*0.5),PI*0.5,DOOR_W,DOOR_H,"Kancelejas durvis")
 	# Mansards: zemās sienas pie jumta (aiz tām jumta stūris), starpsienas ar durvīm.
 	var knee_top := EAVE+KNEE*tan(PITCH)-0.2 # nedaudz zem jumta, lai siena neizlien cauri jumtam
 	var loft := LENGTH*0.5-KNEE
@@ -212,7 +217,7 @@ func inner_walls() -> void:
 		for side in [-1.0,1.0]: # zem slīpā jumta — zemāka
 			wall(false,x,minf(side*flat,side*(hd-KNEE)),maxf(side*flat,side*(hd-KNEE)),FLOOR1,knee_top,INNER,[],paint)
 	add_door(Vector3(HALL_END,FLOOR1,DOOR_W*0.5),PI*0.5,DOOR_W,DOOR_H,"Guļamtelpas durvis")
-	add_door(Vector3(LOFT_SPLIT,FLOOR1,DOOR_W*0.5),PI*0.5,DOOR_W,DOOR_H,"Kancelejas durvis")
+	add_door(Vector3(LOFT_SPLIT,FLOOR1,DOOR_W*0.5),PI*0.5,DOOR_W,DOOR_H,"Rakstveža dzīvokļa durvis")
 
 func floors_and_stairs() -> void:
 	var inner := Rect2(-LENGTH*0.5+WALL,-DEPTH*0.5+WALL,LENGTH-WALL*2,DEPTH-WALL*2)
@@ -319,20 +324,52 @@ func furnish() -> void:
 	piece(Vector3(0.3,FLOOR0+0.55,5.0),Vector3(0.9,1.1,0.6),Color("6c6c68"))        # seifs
 	# Arestantu telpa: soli.
 	for z in [-5.3,-1.0]: timber(piece(Vector3(-2.0,FLOOR0+0.25,z),Vector3(5.0,0.08,0.45),WOOD))
-	# Rakstveža dzīvoklis.
-	desk.call(Vector3(4.0,FLOOR0,3.4),0.0)
-	for z in [-4.9,-3.0]: timber(piece(Vector3(9.0,FLOOR0+0.25,z),Vector3(1.9,0.5,0.9),WOOD))
-	piece(Vector3(2.0,FLOOR0+0.8,-5.2),Vector3(1.2,1.6,0.9),Color("a69c8a"))        # plīts
-	# Mansards: lāviņas guļamtelpā, krāsns, kanceleja ar rakstāmmašīnām un plauktu.
+	# Kanceleja (1. stāvā): rakstāmgaldi ar rakstāmmašīnām, dokumentu plaukts pie gala sienas.
+	for x in [4.6,7.0]:
+		desk.call(Vector3(x,FLOOR0,2.4),0.0)
+		piece(Vector3(x,FLOOR0+0.85,2.3),Vector3(0.45,0.16,0.35),Color("202020"),false)
+	timber(piece(Vector3(9.75,FLOOR0+0.85,1.6),Vector3(0.45,1.7,2.4),WOOD))
+	for shelf in range(3): piece(Vector3(9.65,FLOOR0+0.35+shelf*0.45,1.6),Vector3(0.35,0.3,2.1),Color("c9bfa3"),false)
+	# 0.99.35 (lietotājs: „izpildkomitejā vajag Ļeņina bildi un Staļina bisti”; lietotāja atsūtītie modeļi): Ļeņina portrets
+	# rāmī milicijas kabinetā un kancelejā (pie starpsienas, virs galdu augstuma), Staļina krūšutēls uz postamenta kancelejā
+	# starp fasādes logiem, ar seju pret istabu.
+	var portrait: Mesh = load("res://assets/models/props/lenin_portrait.res")
+	for x in [-0.6,3.0]:
+		var picture := MeshInstance3D.new()
+		picture.name = "LeninaPortrets"
+		picture.mesh = portrait
+		picture.position = Vector3(x,FLOOR0+1.5,INNER*0.5+0.03)
+		picture.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		holder.add_child(picture)
+	coat(piece(Vector3(3.6,FLOOR0+0.5,5.5),Vector3(0.42,1.0,0.42),Color("5a4632")),Color("5a4632"),0.6) # postaments
+	var bust := MeshInstance3D.new()
+	bust.name = "StaļinaBiste"
+	bust.mesh = load("res://assets/models/props/stalin_bust.res")
+	bust.position = Vector3(3.6,FLOOR0+1.0,5.5)
+	bust.rotation.y = PI
+	bust.scale = Vector3.ONE*0.85
+	holder.add_child(bust)
+	# Rakstveža dzīvoklis (mansardā): galds, divas gultas, plīts.
+	desk.call(Vector3(5.2,FLOOR1,1.4),0.0)
+	for z in [-3.2,-2.1]: timber(piece(Vector3(7.6,FLOOR1+0.25,z),Vector3(1.9,0.5,0.9),WOOD))
+	piece(Vector3(4.3,FLOOR1+0.8,-3.3),Vector3(1.2,1.6,0.9),Color("a69c8a"))        # plīts
+	# Mansards: gultas guļamtelpā, krāsns.
+	# 0.99.35 (lietotāja atsūtītais modelis „hospital-bed”): dzelzs gultas ar matraci, palagu un spilvenu vecās lāviņu-kastes
+	# vietā. Zem gultas ir brīva vieta (matrača apakša 0,35 m) — tur palien paslēpušies (scenario_kabile.gd hide_all()).
+	# Spilvens pret istabas vidu: guļošais (prone) ir ar galvu pret istabas vidu (scenario_kabile.gd place_defenders()).
+	# Sadursmes kaste — tikai matrača līmenī, lai lodes trāpa gultai, bet apakšā var palīst.
+	var bed_mesh: Mesh = load("res://assets/models/props/iron_bed.res")
 	for row in [-1,1]:
 		for col in range(4):
-			timber(piece(Vector3(-4.2+col*1.75,FLOOR1+0.25,row*2.9),Vector3(0.9,0.45,1.9),WOOD))
+			var at := Vector3(-4.2+col*1.75,FLOOR1,row*2.9)
+			var bed := MeshInstance3D.new()
+			bed.name = "Gulta"
+			bed.mesh = bed_mesh
+			bed.position = at
+			bed.rotation.y = PI if row>0 else 0.0
+			holder.add_child(bed)
+			piece(at+Vector3(0,BED_TOP-0.11,0),Vector3(0.86,0.2,1.8),WOOD).visible = false
 	piece(Vector3(2.3,FLOOR1+0.9,-2.0),Vector3(0.9,1.8,0.9),Color("a69c8a"))
-	for x in [4.6,7.0]:
-		desk.call(Vector3(x,FLOOR1,2.4),0.0)
-		piece(Vector3(x,FLOOR1+0.85,2.3),Vector3(0.45,0.16,0.35),Color("202020"),false)
-	timber(piece(Vector3(8.4,FLOOR1+0.85,-1.5),Vector3(0.45,1.7,2.4),WOOD))
-	for shelf in range(3): piece(Vector3(8.3,FLOOR1+0.35+shelf*0.45,-1.5),Vector3(0.35,0.3,2.1),Color("c9bfa3"),false)
 
 func window_near(global: Vector3) -> Dictionary:
 	for window in windows:

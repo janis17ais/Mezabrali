@@ -78,7 +78,7 @@ func run(test: Node, game: Node3D) -> void:
 	var upper: Vector3 = hall.holder.to_global(Vector3(-1.6,hall.FLOOR1+1.0,0.0))
 	var upper_hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(upper,upper+Vector3.DOWN*2.0))
 	var upper_floor: bool = not upper_hit.is_empty() and absf(upper_hit.position.y-hall.holder.to_global(Vector3(0,hall.FLOOR1,0)).y)<0.15
-	test.check(floors[0]==4 and floors[1]==3 and hall.rooms.has("arestantu telpa") and hall.rooms.has("rakstveža dzīvoklis") and hall.rooms.has("iznīcinātāju guļamtelpa") and hall.doors.size()==8 and hall.windows.size()==13 and absf(stair_y-(hall.FLOOR0+hall.FLOOR1)*0.5)<0.5 and upper_floor,"the executive committee house (the one with the memorial plaque) has the militia and cells below, the scribe's flat beside them and the destroyers' room in the attic storey; stairs lead up (step at %.2f m; %d windows, %d doors, floor %s)" % [stair_y,hall.windows.size(),hall.doors.size(),upper_floor])
+	test.check(floors[0]==4 and floors[1]==3 and hall.rooms.has("arestantu telpa") and hall.rooms.has("rakstveža dzīvoklis") and hall.rooms.has("iznīcinātāju guļamtelpa") and hall.doors.size()==9 and hall.windows.size()==13 and absf(stair_y-(hall.FLOOR0+hall.FLOOR1)*0.5)<0.5 and upper_floor,"the executive committee house (the one with the memorial plaque) has the militia and cells below, the scribe's flat beside them and the destroyers' room in the attic storey; stairs lead up (step at %.2f m; %d windows, %d doors, floor %s)" % [stair_y,hall.windows.size(),hall.doors.size(),upper_floor])
 	# Pa kāpnēm var uziet: spēlētāju (fizikas ķermeni) stumj augšup pa kāpnēm 4,5 s.
 	var player = game.player
 	var walk_keep: Vector3 = player.global_position
@@ -142,14 +142,15 @@ func mission_checks(test: Node, game: Node3D) -> void:
 	test.check(game.scenario.prisoners.size()==2 and game.scenario.family.size()==2 and game.scenario.prisoners.all(func(person): return hall.room_of(hall.holder.to_local(person.position)*Vector3(1,0,1),false)=="arestantu telpa"),"two prisoners sit in the cell and the scribe's family is in the flat")
 	# Ceļš ēkā: no ārdurvīm uz kancelejas plauktu — pa kāpnēm; no aizmugures ap ēku, nevis cauri sienai.
 	var behind: Vector3 = scenario.posts.stage
-	var route: Array = scenario.indoor_route(behind,scenario.SHELF)
+	var flat: Vector3 = scenario.NODES.dz
+	var route: Array = scenario.indoor_route(behind,flat)
 	var crosses := false
 	for index in range(route.size()-1):
 		var a: Vector3 = hall.holder.to_local(route[index])
 		var b: Vector3 = hall.holder.to_local(route[index+1])
 		if absf(a.z)>hall.DEPTH*0.5 and absf(b.z)>hall.DEPTH*0.5 and signf(a.z)!=signf(b.z) and absf(a.x)<hall.LENGTH*0.5 and absf(b.x)<hall.LENGTH*0.5: crosses = true
 	var climbs: bool = route.any(func(point): return hall.holder.to_local(point).y>hall.FLOOR1-0.2)
-	test.check(route.size()>=8 and climbs and not crosses and hall.holder.to_local(route.back()).distance_to(Vector3(scenario.SHELF.x,hall.FLOOR1+0.05,scenario.SHELF.z))<0.1,"the indoor route goes round the house to the front door and up the stairs to the office shelf (%d points)" % route.size())
+	test.check(route.size()>=8 and climbs and not crosses and hall.holder.to_local(route.back()).distance_to(Vector3(flat.x,hall.FLOOR1+0.05,flat.z))<0.1,"the indoor route goes round the house to the front door and up the stairs to the scribe's flat in the attic (%d points)" % route.size())
 	# Svilpe: vispirms uguns atbalsts (ložmetējs ar pārinieku, snaiperis) — trauksme, pamodušies skrien pie logiem.
 	scenario.cut.kuldiga = true; scenario.cut.sabile = true
 	scenario.phase_clock = scenario.BLOCK_WAIT

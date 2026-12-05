@@ -1,5 +1,22 @@
 # Izmaiņu vēsture
 
+## 0.99.35 — telefona stabi, vadu griezēji, gultas, uzdevuma josla, pēdas, izpildkomitejas telpas
+
+Lietotāja desmit lūgumi (divās ziņās). Modeļi — lietotāja atsūtītie (Sketchfab; licences — ASSETU-LICENCES.md), ielādēti ar `tests/import_props.gd`.
+
+- **Telefona stabi un vadi** (`scripts/phone_lines.gd`, jauns; `scripts/scenario_kabile.gd` `build_phone_lines()`): no pagastmājas sienas uz Kuldīgu un Sabili iet stabu līnijas (stabs ik 45 m, 7 m augsts, ar šķērskoku un izolatoriem; modelis `assets/models/props/telephone_pole.res`). Četri vadi nokarājas starp stabiem un ir redzami arī no tāluma (tievas caurulītes + 1 pikseļa līnija). Vadu griezēji iet pie sava staba; vispirms vadus novelk līdz rokām, tad griež — vadi rokās, knaibles veras un veras ciet; pēc pārgriešanas gali nokarājas līdz zemei.
+- **Vadu griezēji ar knaiblēm** (`scripts/wire_cutter.gd`, jauns; modelis `assets/models/props/bolt_cutter.scn` ar kauliem un animāciju): griezējiem (spēlētājam un savējiem) knaibles pie kreisā sāna; griežot — abās rokās, šautene uz muguras. Knaibles ir arī ekipējumā: mugursomas sarakstā un svarā (`scripts/kit.gd` `extra_items`), misiju izvēlē pie lomas un instruktāžā (`assets/history/missions.json` „ekipejums”, `scripts/mission_browser.gd`).
+- **Gultas** (`scripts/pagastmaja.gd` `furnish()`): mansarda guļamtelpā vecās lāviņu-kastes nomainītas ar dzelzs gultām (matracis, palags, spilvens; `assets/models/props/iron_bed.res`). Zem gultas ir brīva vieta — paslēpušies tur palien.
+- **Zem gultām mazāk trīc** (`scripts/guard.gd` `cower_step()`): trīcēšana ~4 reizes mazāka, lēnāka un ar pauzēm; guļot zem gultas ķermenis vairs nešūpojas.
+- **Uzdevuma josla** (`scripts/game.gd` `show_objective()`, `update_objective()`): ekrāna augšā vidū liels uzraksts „UZDEVUMS: …”, zem tā bulta uz mērķi (pret skata virzienu) un attālums metros. Jauns uzdevums dažas sekundes mirdz zeltaini un parādās paziņojumā. Visās misijās.
+- **Ziemas krūmi** (`scripts/site_kabile.gd` `seasonal()`): krūmi, kas modelī ir tikai no lapu kartītēm (bush-01/03/04, mellenes, jāņogas), ziemā palika zaļi. Tagad tie ir pelēkbrūni — nokaltuši zari un vecas lapas.
+- **Pēdas atstāj visi** (`scripts/tracks.gd`): sargi, savējie un ciema ļaudis sniegā (un uz zemes) atstāj pēdas. Visas vienā zīmēšanas izsaukumā (MultiMesh, līdz 1600 pēdām, vecākās izzūd pēc ~3 min); tēlus pārbauda 10 reizes sekundē. Pēdu nav guļus, mašīnā, ēkas stāvā, paslēpušos.
+- **Rakstveža dzīvoklis 2. stāvā** (`scripts/pagastmaja.gd`, `scripts/scenario_kabile.gd`): lietotājs: „dzīvoklis taču bija 2. stāvā”. Dzīvoklis (ģimene, galds, gultas, plīts) pārcelts uz mansarda labo galu blakus iznīcinātāju guļamtelpai; izpildkomitejas kanceleja (rakstāmgaldi ar rakstāmmašīnām, dokumentu plaukts) — uz 1. stāva labo pusi, ar durvīm no milicijas kabineta. Uzdevumu „paņemt dokumentus” dara trieciengrupa, kad 1. stāvs tīrs. Divi iznīcinātāji, kas gulēja bijušajā kancelejā, tagad guļ guļamtelpā. No dzīvokļa logiem neviens nešauj.
+- **Ļeņina portrets un Staļina krūšutēls** (`scripts/pagastmaja.gd`; modeļi `assets/models/props/lenin_portrait.res`, `stalin_bust.res` no lietotāja atsūtītajiem): portrets rāmī milicijas kabinetā un kancelejā, krūšutēls uz postamenta kancelejā starp logiem.
+- **Taisnāki ceļi** (`scripts/landscape.gd` `straighten()`): kaujinieku ceļš pa 2 m režģi gāja tikai taisni vai pa 45°, garā ceļā ar „L” veida līkumu (līdz 30–40 m no taisnes). Tagad ceļu iztaisno, kur starp punktiem nav šķēršļu; Kabilē plānotie ceļi uz pozīcijām ir 1–5 % garāki par taisni (bija 6–9 %). Ap pagastmāju uguns atbalsts tik un tā iet apkārt, jo tā vieta ir fasādes priekšā.
+- **Ātrdarbība**: stabi vienā MultiMesh (zīmēšanas izsaukumi nav atkarīgi no stabu skaita); uzdevuma joslas teksts tiek pārrēķināts tikai, kad mainās.
+- `tests/capture35.gd`, `tests/capture35_office.gd` — pārbaudes kadri; `tests/route_probe.gd`, `tests/route_walk.gd` — ceļu garums pret taisni.
+
 ## 0.99.34 — dzīvīgāki tēli
 
 Iestrādāti lietotāja atsūtītie tēlu kustību uzlabojumi (woman.gd, guard.gd, gait.gd, character_pose.gd, art.gd), pielāgoti 0.99.33 kodam; 0.99.33 ātrdarbības LOD saglabāts.

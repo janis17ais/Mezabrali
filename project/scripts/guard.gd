@@ -86,7 +86,7 @@ var hide_at := Vector3.INF # slēptuve, uz kuru skrien
 var hide_kind := ""        # "bush", "ditch", "room"
 var cowering := false      # paslēpies: kaujā nepiedalās (skaitās izsists, dead), bet ir redzams — tup vai guļ slēptuvē
 var hide_roll := -1.0      # testiem
-const TREMBLE := 0.022     # rad: drebēšanas plašums (autora izvēle)
+const TREMBLE := 0.006     # rad: drebēšanas plašums (0.99.35, lietotājs: „lai tik ļoti netrīc” — bija 0,022 rad, ~6 reizes sekundē)
 var tremble := 0.0
 var hide_path: Array[Vector3] = []
 var hide_path_timer := 0.0
@@ -130,9 +130,13 @@ func settle() -> void:
 func cower_step(delta: float) -> void:
 	game.art.animate(model,phase,0,hide_kind!="ditch",false,0,0,false,delta)
 	tremble += delta
-	model.rotation.y = atan2(-facing.x,-facing.z)+sin(tremble*31.0)*TREMBLE*0.6
-	model.rotation.x = sin(tremble*43.0)*TREMBLE
-	model.rotation.z = sin(tremble*37.0+1.3)*TREMBLE
+	# 0.99.35: viegla drebuļu lēkme ik pa brīdim (ne nepārtraukta kratīšanās); guļus (zem gultas, grāvī) — tikai
+	# niecīga plecu kustība ap vertikāli, lai ķermenis nelec caur gultu un zemi.
+	var bout := smoothstep(0.35,1.0,sin(tremble*0.9)*0.5+0.5)
+	var shake := TREMBLE*bout
+	model.rotation.y = atan2(-facing.x,-facing.z)+sin(tremble*17.0)*shake*(0.4 if hide_kind=="ditch" else 0.8)
+	model.rotation.x = 0.0 if hide_kind=="ditch" else sin(tremble*21.0)*shake
+	model.rotation.z = 0.0 if hide_kind=="ditch" else sin(tremble*19.0+1.3)*shake*0.7
 
 func hide_step(delta: float) -> void:
 	flee_left -= delta

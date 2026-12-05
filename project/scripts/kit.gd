@@ -13,6 +13,7 @@ const PACK_START := {"kar98":15,"p38":16}
 const PACK_ITEMS := [["Sausā pārtikas deva",0.9],["Pārsienamās paketes × 2",0.1],["Blašķe",1.0],["Telts pārklājs",1.4],["Zeķes un sīkumi",0.5]]
 var game: Node3D
 var pack_rounds := PACK_START.duplicate()
+var extra_items: Array = [] # 0.99.35: misijas ekipējums [nosaukums, kg] (Kabilē vadu griezējiem — griezējs; scenario_kabile.gd)
 var opened := false
 var busy := 0.0
 var pending := ""
@@ -159,7 +160,7 @@ func leave(index: int, own: bool, kind: String, rounds: int) -> void:
 func pack_weight() -> float:
 	var total := 0.0
 	for kind in pack_rounds: total += float(pack_rounds[kind])*float(ROUND_KG[kind])
-	for item in PACK_ITEMS: total += float(item[1])
+	for item in PACK_ITEMS+extra_items: total += float(item[1])
 	return total
 
 # Pilna (20 kg) mugursoma palēnina par 15 % un padara soļus par 30 % tālāk dzirdamus.
@@ -243,7 +244,7 @@ func pack_text() -> String:
 		lines.append("[%d]  %s: %d patronas — pārlikt uzkabē %d" % [i+1,gun_title(kinds[i]),pack_has(kinds[i]),mini(int(BATCH[kinds[i]]),pack_has(kinds[i]))])
 	if kinds.is_empty(): lines.append("Patronu nav.")
 	lines.append("")
-	for item in PACK_ITEMS: lines.append("%s  ·  %.1f kg" % [item[0],item[1]])
+	for item in extra_items+PACK_ITEMS: lines.append("%s  ·  %.1f kg" % [item[0],item[1]])
 	lines.append("")
 	lines.append("Pārliek…" if busy>0.0 else "[%s] — uzlikt mugursomu" % game.get_node("/root/UserSettings").binding_text("backpack"))
 	return "\n".join(lines)

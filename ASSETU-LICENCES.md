@@ -243,3 +243,10 @@ project/assets/audio/grasshopper.wav, roesel.wav, bush_cricket.wav, field_cricke
 project/assets/models/trees/red-currant.res: „RibesRubrum - red currant”, autors Arkikon, https://sketchfab.com/3d-models/ribesrubrum-red-currant-457d9009836d4e1893f4d798506a6d6b , CC BY 4.0 — jānorāda autors: Arkikon. Tekstūra samazināta līdz 1024 px, caurspīdība no Rips_T (tests/import_tree.gd).
 project/assets/models/trees/blueberry.res: „Blueberry”, autors rufusrockwell, https://sketchfab.com/3d-models/blueberry-2d6ec794ac5c45939a7f23cb9d219e10 , CC BY 4.0 — jānorāda autors: rufusrockwell. Pārveidots no OBJ, caurspīdība no blueberryMask, spēlē samazināts.
 project/assets/models/trees/black-currant.res: no atsūtītā „Black_Currant_Bush.zip” (Currant_01, 2021) — avots un licence nav zināmi. Viens no četriem krūmiem, vienkāršots līdz ~35 tūkst. trijstūriem, tekstūras līdz 512 px.
+
+## 0.99.35
+project/assets/models/props/iron_bed.res: no lietotāja atsūtītā „hospital-bed.zip” (Sketchfab) — autors un licence nav zināmi, tikai savai lietošanai. Izmaiņas: mērogots, tekstūras samazinātas (tests/import_props.gd).
+project/assets/models/props/telephone_pole.res: no lietotāja atsūtītajiem „telephone-poles.zip” un „telephone-pole-scene.zip” (Sketchfab) — autors un licence nav zināmi, tikai savai lietošanai. Izmantots viens stabs, mērogots līdz 7 m.
+project/assets/models/props/bolt_cutter.scn: no lietotāja atsūtītā „bolt-cutter-rigged.zip” (Sketchfab, ar kauliem un animāciju) — autors un licence nav zināmi, tikai savai lietošanai. Izmaiņas: mērogots (~0,7 m), tekstūras samazinātas.
+project/assets/models/props/lenin_portrait.res: no lietotāja atsūtītā „vladimir-ilyich-lenin.zip” (Sketchfab, portrets rāmī) — autors un licence nav zināmi, tikai savai lietošanai. Izmaiņas: mērogots (~0,9 m), tekstūras samazinātas.
+project/assets/models/props/stalin_bust.res: no lietotāja atsūtītā „joseph-stalin.zip” (Sketchfab, krūšutēls) — autors un licence nav zināmi, tikai savai lietošanai. Izmaiņas: mērogots (0,5 m), tekstūra līdz 1024 px.

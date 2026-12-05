@@ -1974,6 +1974,7 @@ func _process(_delta: float) -> void:
 	var distance: float = game.player.position.distance_to(task.at)
 	var left: float = maxf(0.0,game.weather.deadline-game.weather.timestamp)
 	game.hud.text = "%s · „%s”, %s\n%s · %d m\nSavējie: %d no %d  ·  %s\nLaiks: %d min\n%s" % [TITLE,role,GROUP_TITLES.get(role_group,role_group),task.text,distance,alive_count(),TEAM,"TRAUKSME" if alarm else "klusums",int(left/60.0),game.combat.status()]
+	game.show_objective(task.text,task.at)
 	if is_instance_valid(guide):
 		guide.visible = game.playing()
 		guide.position = task.at+Vector3.UP*2.4

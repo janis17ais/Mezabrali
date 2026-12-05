@@ -486,6 +486,7 @@ func open_roles() -> void:
 		var task := text(str(unit.uzdevums).left(1).to_upper()+str(unit.uzdevums).substr(1)+".",12); task.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; task.custom_minimum_size = Vector2(wide,84 if groups.size()<=3 else 64); task.modulate = Color(1,1,1,0.75); column.add_child(task)
 		for member in unit.get("dalibnieki",[]):
 			var guns := " un ".join(member.ieroci.map(func(code): return str(gun_names.get(code,code))))
+			if not member.get("ekipejums",[]).is_empty(): guns += " + "+", ".join(member.ekipejums) # 0.99.35: piem., vadu griezējs
 			var rank := "vienības komandieris" if member.iesauka==roster.get("komandieris","") else "grupas vecākais" if member.iesauka==unit.vecakais else "kaujinieks"
 			var button := Button.new()
 			button.name = "Role_"+str(member.iesauka)
@@ -540,6 +541,7 @@ func brief_blocks(d: Dictionary, choice: Dictionary, moment_title: String) -> Ar
 				for member in unit.get("dalibnieki",[]):
 					if member.iesauka!=choice.iesauka: continue
 					var own := "TU — „%s”, %s; ierocis: %s." % [choice.iesauka,str(unit.nosaukums).to_lower()," un ".join(member.ieroci.map(func(code): return str(names.get(code,code))))]
+					if not member.get("ekipejums",[]).is_empty(): own += " Ekipējumā: %s." % ", ".join(member.ekipejums)
 					var note := str(member.get("piezime",""))
 					if not note.is_empty(): own += " "+note.left(1).to_upper()+note.substr(1)+"."
 					blocks.append({"t":"h2","text":own})

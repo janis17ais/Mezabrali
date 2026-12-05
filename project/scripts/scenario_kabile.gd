@@ -36,7 +36,7 @@ const POSTS := {
 	24:[-9.6,0,-1.5,false,"mosin"],
 	# Mansards — iznīcinātāju vads (15)
 	0:[-8.2,1,3.4,true,"mp40"],    # 2. stāva gaitenis pie kāpnēm
-	6:[-4.2,1,2.9,false,"mp40"],   # lāviņas guļamtelpā
+	6:[-4.2,1,2.9,false,"mp40"],   # gultas guļamtelpā
 	7:[-2.45,1,2.9,false,"mosin"],
 	8:[-0.7,1,2.9,false,"mp40"],
 	9:[1.05,1,2.9,false,"mosin"],
@@ -44,14 +44,14 @@ const POSTS := {
 	11:[-2.45,1,-2.9,false,"mosin"],
 	12:[-0.7,1,-2.9,false,"mosin"],
 	15:[1.05,1,-2.9,false,"mp40"],
-	16:[-3.33,1,2.9,false,"mosin"], # uz grīdas starp lāviņām
+	16:[-3.33,1,2.9,false,"mosin"], # uz grīdas starp gultām
 	17:[-1.58,1,-2.9,false,"mp40"],
 	18:[-8.2,1,-1.0,false,"mosin"], # gaitenī
 	13:[1.8,1,-0.6,true,"mp40"],   # pie krāsns
-	14:[6.0,1,0.6,false,"mp40"],   # kancelejā
-	19:[5.0,1,-2.5,false,"mosin"]}
-const BUNK_TOP := 0.48
-const BUNK_X := [-4.2,-2.45,-0.7,1.05] # lāviņu vietas (pagastmaja.gd furnish())
+	14:[-2.0,1,1.0,false,"mp40"],  # uz grīdas guļamtelpas ejā (0.99.35: mansarda labajā galā tagad rakstveža dzīvoklis)
+	19:[0.2,1,-1.0,false,"mosin"]}
+const BUNK_TOP := 0.56 # matrača virsa (pagastmaja.gd BED_TOP)
+const BUNK_X := [-4.2,-2.45,-0.7,1.05] # gultu vietas (pagastmaja.gd furnish())
 const START_KABILE := -758062800.0-1200.0 # 24.12.1945. 05.40 MSK (06.00 = -758062800, game.gd)
 const DUSK := -758062800.0+42300.0        # 17.45 MSK: tumsa 17.41 (missions.json, saule)
 const ASSAULT_LIMIT := 150.0*60.0         # līdz 08.10 pagastmājai jābūt ieņemtai (spēles iecere)
@@ -80,7 +80,7 @@ const GRENADE_PENALTY := 50
 const KAB_GROUPS := {"Vadu griezēji":"vadu griezēji","Bloķētāji — Kuldīgas ceļš":"bloķētāji, Kuldīgas ceļš","Bloķētāji — Sabiles ceļš":"bloķētāji, Sabiles ceļš","Bloķētāji — Rendas ceļš":"bloķētāji, Rendas ceļš","Trieciengrupa":"trieciengrupa","Otrā stāva grupa":"otrā stāva grupa","Uguns atbalsts":"uguns atbalsts"}
 # 0.99.25 (lietotāja iecere, pietuvinot VDTK izziņai — 4 krituši): pamodušies aizstāvji skrien pie ielas puses logiem un šauj;
 # uguns atbalsts (MG 34 un snaiperis) 50–60 m pretī fasādei viņus apklusina; kad krituši HIDE_AFTER, pārējie palien zem
-# lāviņām un galdiem, un tos saņem gūstā, kad partizāns pienāk klāt (CAPTURE_REACH). Skaitļi — spēles iecere.
+# gultām un galdiem, un tos saņem gūstā, kad partizāns pienāk klāt (CAPTURE_REACH). Skaitļi — spēles iecere.
 const HIDE_AFTER := 4
 const CAPTURE_REACH := 2.5
 const TO_WINDOW := 2.5      # m/s — cik ātri pamodies aizstāvis tiek pie loga
@@ -95,32 +95,38 @@ const DRAG_EVERY := 4.0     # ik pēc tik sekundēm iznes vienu kritušo
 const FEED_BELOW := 100     # kad ložmetējam paliek mazāk patronu, pārinieks padod lentu
 const FEED_BELT := 250      # vienā reizē (lentu kārbas pēc MG 34 apgādes — vienkāršots)
 # Paslēptuves (pagastmaja.gd furnish()): [x, stāvs, z, veids] — "galds" (tup zem galda), "skapis" (iekšā, neredzams).
-const HIDE_PLACES := [[-1.8,0,3.6,"galds"],[0.45,0,1.6,"skapis"],[4.6,1,2.4,"galds"],[7.0,1,2.4,"galds"]]
+const HIDE_PLACES := [[-1.8,0,3.6,"galds"],[0.45,0,1.6,"skapis"],[4.6,0,2.4,"galds"],[7.0,0,2.4,"galds"]]
 const TIMES := {"rits":{"title":"05.40 (agrs rīts, tumsa)","unix":START_KABILE}}
 # Logi, pa kuriem ielaužas trieciengrupa (pagastmaja.gd FRONT_WINDOWS/BACK_WINDOWS; pa diviem vīriem): [x, priekšā?, vietas iekšā].
 const ENTRY := [[-4.2,true,[Vector2(-3.5,3.0),Vector2(-3.0,5.0)]],[-0.4,true,[Vector2(-0.8,3.2),Vector2(-2.0,1.5)]],
 	[-9.7,true,[Vector2(-9.0,2.0),Vector2(-8.6,-1.5)]],[-9.0,false,[Vector2(-9.3,-4.5),Vector2(-5.8,-4.6)]]]
-const UPPER_SPOTS := [Vector3(-3.5,1,0.0),Vector3(-1.5,1,0.4),Vector3(0.5,1,-0.4),Vector3(5.5,1,-0.2)]
+const UPPER_SPOTS := [Vector3(-3.5,1,0.0),Vector3(-1.5,1,0.4),Vector3(0.5,1,-0.4),Vector3(2.0,1,0.8)]
 # Ceļu tīkls ēkā (vietējās koordinātēs, y — stāvs): pa šiem punktiem iet savējie un atbrīvotie (ally.gd direct).
 const NODES := {"out":Vector3(-6.8,0,7.7),"front_in":Vector3(-6.8,0,5.1),"hall_front":Vector3(-8.9,0,3.5),"hall_mid":Vector3(-9.3,0,0.0),
 	"hall_back":Vector3(-8.9,0,-3.6),"mil_out":Vector3(-5.8,0,3.0),"mil_in":Vector3(-4.2,0,3.0),"mil":Vector3(-2.0,0,2.4),
 	"ar_out":Vector3(-5.8,0,-3.0),"ar_in":Vector3(-4.2,0,-3.0),"ar":Vector3(-2.0,0,-2.4),"stair_low":Vector3(-7.1,0,3.4),
 	"stair_high":Vector3(-7.1,1,-3.9),"landing":Vector3(-5.8,1,-3.9),"bed_out":Vector3(-5.8,1,0.0),"bed_in":Vector3(-4.2,1,0.0),
-	"bed":Vector3(-1.0,1,0.0),"kanc_out":Vector3(2.2,1,0.0),"kanc_in":Vector3(3.8,1,0.0),"kanc":Vector3(5.8,1,0.0)}
+	"bed":Vector3(-1.0,1,0.0),"dz_out":Vector3(2.2,1,0.0),"dz_in":Vector3(3.8,1,0.0),"dz":Vector3(5.8,1,0.0),
+	"kanc_out":Vector3(0.2,0,OFFICE_Z),"kanc_in":Vector3(1.8,0,OFFICE_Z),"kanc_mid":Vector3(2.6,0,1.2),"kanc":Vector3(8.4,0,1.2)}
 const LINKS := [["out","front_in"],["front_in","hall_front"],["front_in","mil_out"],["front_in","stair_low"],["hall_front","hall_mid"],
 	["hall_mid","hall_back"],["hall_back","ar_out"],["hall_front","mil_out"],["mil_out","mil_in"],["mil_in","mil"],["ar_out","ar_in"],
 	["ar_in","ar"],["mil","ar"],["stair_low","stair_high"],["stair_high","landing"],["landing","bed_out"],["bed_out","bed_in"],
-	["bed_in","bed"],["bed","kanc_out"],["kanc_out","kanc_in"],["kanc_in","kanc"]]
+	["bed_in","bed"],["bed","dz_out"],["dz_out","dz_in"],["dz_in","dz"],["mil","kanc_out"],["kanc_out","kanc_in"],["kanc_in","kanc_mid"],["kanc_mid","kanc"]]
+const OFFICE_Z := 3.4 # pagastmaja.gd OFFICE_DOOR
 # Uzdevumu vietas (vietējās koordinātēs): ieroču statne, apcietināto telpas durvis, kancelejas plaukts, karogs virs ārdurvīm.
 const RACK := Vector3(-4.0,0,1.6)
 const CELL_DOOR := Vector3(-5.8,0,-3.0)
-const SHELF := Vector3(7.6,1,-1.0)
+const SHELF := Vector3(9.0,0,1.6) # 0.99.35: kanceleja 1. stāvā
 const FLAG_SPOT := Vector3(-6.8,0,7.7)
 const PRISONERS := [Vector3(-3.0,0,-3.2),Vector3(-0.6,0,-3.0)]
-const FAMILY := [Vector3(8.0,0,2.0),Vector3(4.2,0,-3.4)]
+const FAMILY := [Vector3(5.6,1,0.4),Vector3(6.6,1,-1.4)] # 0.99.35: dzīvoklis mansardā
 const TASK_TITLES := {"weapons":"paņemt ieročus no statnes","prisoners":"atbrīvot apcietinātos","documents":"paņemt dokumentus un rakstāmmašīnas","flag":"izkārt Latvijas karogu"}
 
 var hall: RefCounted # pagastmaja.gd
+const PhoneLines := preload("res://scripts/phone_lines.gd")
+const WireCutter := preload("res://scripts/wire_cutter.gd")
+var phones: Node3D      # telefona stabi un vadi (phone_lines.gd), uzbūvēti vienreiz
+var cut_by := {}        # līnija -> tēls, kas pašlaik griež (rīks rokās)
 var spots := {}         # sarga numurs -> globālā vieta (nomodā)
 var wake_at := {}       # sarga numurs -> pulkstenis, kad pieceļas
 var awake := {}
@@ -321,6 +327,11 @@ func start(chosen: String) -> bool:
 	gun_pile.clear()
 	hall.mend()
 	posts = {"start":free_spot(at_map(KAB_START_M)),"wire_kuldiga":free_spot(at_map(WIRE_KULDIGA_M)),"wire_sabile":free_spot(at_map(WIRE_SABILE_M)),"camp":free_spot(at_map(CAMP_M))}
+	build_phone_lines()
+	phones.reset()
+	cut_by.clear()
+	posts["wire_kuldiga"] = free_spot(phones.stand("kuldiga"))
+	posts["wire_sabile"] = free_spot(phones.stand("sabile"))
 	for group in BLOCK_M: posts[group] = free_spot(at_map(BLOCK_M[group]))
 	var front: Vector3 = hall.holder.global_basis*Vector3(0,0,1)
 	# Izejas vieta aiz ēkas: aiz pagastmājas ir grava (Graviņas), tāpēc ņem vietu ap 30–50 m, kas ir vienā līmenī ar ēku.
@@ -352,6 +363,10 @@ func start(chosen: String) -> bool:
 	spawn_people()
 	build_flag()
 	equip(chosen_member().ieroci[0],-1)
+	# Vadu griezējiem līdzi griezējs: pie sāna un mugursomas sarakstā (kit.gd extra_items).
+	WireCutter.detach(game.player.model)
+	game.kit.extra_items = [["Vadu griezējs (knaibles)",1.6]] if role_group=="Vadu griezēji" else []
+	if role_group=="Vadu griezēji": WireCutter.attach(game.player.model)
 	game.player.position = posts.start
 	game.player.yaw = atan2(-(hall.holder.global_position.x-posts.start.x),-(hall.holder.global_position.z-posts.start.z))
 	game.player.apply_camera()
@@ -368,7 +383,7 @@ func arm_guard(guard: Node, kind: String) -> void:
 	arm(guard,kind)
 	guard.refill_ammo()
 
-# Aizstāvji savās vietās: dežuranti stāv, pārējie guļ (lāviņās mansardā, 1. stāvā — uz grīdas); līdz trauksmei nekustas.
+# Aizstāvji savās vietās: dežuranti stāv, pārējie guļ (gultās mansardā, 1. stāvā — uz grīdas); līdz trauksmei nekustas.
 func place_defenders() -> void:
 	saved_routes.clear()
 	for guard in game.guards: saved_routes.append(guard.route.duplicate())
@@ -460,6 +475,7 @@ func spawn_team() -> void:
 				feeder = ally
 			game.add_child(ally)
 			ally.position = free_spot(posts.start+Vector3(-4.0+2.2*float(slot%5),0,3.0+2.2*float(slot/5)))
+			if ally.group=="Vadu griezēji": WireCutter.attach(ally.model)
 			ally.facing = (hall.holder.global_position-ally.position).normalized()
 			allies.append(ally)
 			slot += 1
@@ -696,11 +712,11 @@ func yield_guard(guard: Node, lying: bool = false) -> void:
 	guard.riding = false
 	guard.set_physics_process(true)
 	guard.flee(true)
-	guard.hide_kind = "ditch" if lying else "room" # guļus — zem lāviņas vai galda (guard.gd settle())
+	guard.hide_kind = "ditch" if lying else "room" # guļus — zem gultas vai galda (guard.gd settle())
 	guard.settle()
 	surrendered += 1
 
-# Krituši HIDE_AFTER: pārējie nomet ieročus un palien zem lāviņām un galdiem — savā guļvietā.
+# Krituši HIDE_AFTER: pārējie nomet ieročus un palien zem gultām un galdiem — savā guļvietā.
 func hide_all() -> void:
 	hidden_all = true
 	var count := 0
@@ -712,7 +728,7 @@ func hide_all() -> void:
 		var home: Vector3 = home_spots.get(index,spots[index])
 		var place := hiding_place(home,used)
 		if place.is_empty():
-			guard.position = home # zem savas lāviņas vai turpat uz grīdas
+			guard.position = home # zem savas gultas vai turpat uz grīdas
 			yield_guard(guard,true)
 		else:
 			used.append(place.key)
@@ -720,9 +736,9 @@ func hide_all() -> void:
 			yield_guard(guard,false) # tup zem galda vai skapī
 			if place.kind=="skapis": guard.hide()
 		count += 1
-	if count>0: game.message("Aizstāvji vairs nešauj — %d nomet ieročus un palien zem lāviņām, galdiem, skapī." % count)
+	if count>0: game.message("Aizstāvji vairs nešauj — %d nomet ieročus un palien zem gultām, galdiem, skapī." % count)
 
-# Galds vai skapis tajā pašā stāvā tuvāk par 6 m (katrā viens); lāviņā gulējušais paliek zem savas lāviņas.
+# Galds vai skapis tajā pašā stāvā tuvāk par 6 m (katrā viens); gultā gulējušais paliek zem savas gultas.
 func hiding_place(home: Vector3, used: Array) -> Dictionary:
 	var local: Vector3 = hall.holder.to_local(home)
 	var up: bool = upper(home)
@@ -955,7 +971,7 @@ func free_window(up: bool) -> Dictionary:
 	var taken_windows: Array = at_window.values()+window_job.values().map(func(job): return job.window)
 	for window in hall.windows:
 		if window.upper!=up or window.outside.z<0.0 or taken_windows.has(window): continue
-		if not up and window.room=="rakstveža dzīvoklis": continue
+		if window.room=="rakstveža dzīvoklis" or (not up and window.room=="kanceleja"): continue
 		return window
 	return {}
 
@@ -1002,7 +1018,7 @@ func task_open(task: String) -> bool:
 	if tasks[task]: return false
 	match task:
 		"weapons","prisoners": return defenders_on(false)==0
-		"documents": return defenders_on(true)==0
+		"documents": return defenders_on(false)==0
 	return defenders_left()==0
 
 func task_near(task: String, point: Vector3) -> bool:
@@ -1032,7 +1048,7 @@ func complete(task: String) -> void:
 func run_tasks(delta: float) -> void:
 	for task in tasks:
 		if not task_open(task): continue
-		var group := "Otrā stāva grupa" if task=="documents" else "Trieciengrupa"
+		var group := "Trieciengrupa" # 0.99.35: arī kanceleja ir 1. stāvā
 		var runner: Node = task_runner.get(task)
 		if runner==null or not is_instance_valid(runner) or runner.dead:
 			runner = null
@@ -1217,8 +1233,11 @@ func advance(delta: float) -> void:
 		var at: Vector3 = posts["wire_"+line]
 		var near := someone_at(at,CUT_REACH,"Vadu griezēji")
 		cut_clock[line] = cut_clock[line]+delta if near else 0.0
+		if not near and cut_by.has(line): stop_cutting(line)
 		if cut_clock[line]>=CUT_TIME:
 			cut[line] = true
+			phones.cut(line)
+			stop_cutting(line)
 			for ally in members("Vadu griezēji"):
 				if wire_of(ally.nickname)==line:
 					ally.go(posts["cutoff_"+line],2.8,true)
@@ -1367,7 +1386,7 @@ func own_post() -> Vector3:
 	return posts.get(role_group,posts.stage)
 
 func next_task() -> String:
-	var order := ["documents","weapons","prisoners","flag"] if role_group=="Otrā stāva grupa" else ["weapons","prisoners","flag","documents"]
+	var order := ["weapons","documents","prisoners","flag"]
 	for task in order:
 		if task_open(task): return task
 	return ""
@@ -1394,10 +1413,12 @@ func objective() -> Dictionary:
 
 func _process(_delta: float) -> void:
 	if not running() or not is_instance_valid(game.hud): return
+	pose_cutters()
 	var task := objective()
 	var distance: float = game.player.position.distance_to(task.at)
 	var left: float = maxf(0.0,game.weather.deadline-game.weather.timestamp)
 	var done: int = tasks.values().filter(func(value): return value).size()
+	game.show_objective(task.text,task.at)
 	game.hud.text = "%s · „%s”, %s\n%s · %d m\nSavējie: %d no %d  ·  %s  ·  uzdevumi %d/4\nLaiks: %d min\n%s" % [TITLE,role,role_place(),task.text,distance,alive_count(),TEAM,"TRAUKSME" if alarm else "klusums",done,int(left/60.0),game.combat.status()]
 	if is_instance_valid(guide):
 		guide.visible = game.playing()
@@ -1414,10 +1435,69 @@ func _process(_delta: float) -> void:
 	for name in tasks:
 		if task_open(name) and task_near(name,game.player.position): game.hint.text = "[%s]  %s" % [key("interact"),TASK_TITLES[name].left(1).to_upper()+TASK_TITLES[name].substr(1)]
 
+# --- Telefona līnijas (0.99.35) ---
+
+# Stabi gar ceļiem no pagastmājas: uz Kuldīgu (rietumi, tālāk gar mašīnas ceļu) un uz Sabili (dienvidi). Vienreiz uz apvidu.
+func build_phone_lines() -> void:
+	if is_instance_valid(phones): return
+	phones = PhoneLines.new()
+	phones.game = game
+	game.add_child(phones)
+	var kuldiga: Array = [hall.holder.global_position,at_map(WIRE_KULDIGA_M),at_map(BLOCK_M["Bloķētāji — Kuldīgas ceļš"])]
+	for point in CAR_LINE_M.slice(1): kuldiga.append(at_map(point)) # tālāk gar ceļu, pa kuru brauc mašīna
+	var sabile_end: Vector2 = BLOCK_M["Bloķētāji — Sabiles ceļš"]+(BLOCK_M["Bloķētāji — Sabiles ceļš"]-WIRE_SABILE_M).normalized()*150.0
+	var sabile: Array = [hall.holder.global_position,at_map(WIRE_SABILE_M),at_map(BLOCK_M["Bloķētāji — Sabiles ceļš"]),at_map(sabile_end)]
+	phones.build("kuldiga",kuldiga,wall_point(kuldiga[1]),at_map(WIRE_KULDIGA_M))
+	phones.build("sabile",sabile,wall_point(sabile[1]),at_map(WIRE_SABILE_M))
+
+# Vieta pagastmājas ārsienā (zem jumta) virzienā uz punktu — tur vadi ieiet ēkā.
+func wall_point(toward: Vector3) -> Vector3:
+	var local: Vector3 = hall.holder.to_local(toward)
+	var flat := Vector2(local.x,local.z)
+	var scale := minf(hall.LENGTH*0.5/maxf(absf(flat.x),0.01),hall.DEPTH*0.5/maxf(absf(flat.y),0.01))
+	return hall.holder.to_global(Vector3(flat.x*scale*1.02,PhoneLines.WALL_Y,flat.y*scale*1.02))
+
+# Kurš no grupas pašlaik stāv pie griešanas vietas (savējais vai spēlētājs).
+func cutter_at(line: String) -> Node3D:
+	var at: Vector3 = posts["wire_"+line]
+	if role_group=="Vadu griezēji" and game.combat.health>0 and flat_gap(game.player.position,at)<CUT_REACH: return game.player
+	for ally in members("Vadu griezēji"):
+		if flat_gap(ally.position,at)<CUT_REACH: return ally
+	return null
+
+func stop_cutting(line: String) -> void:
+	var who: Variant = cut_by.get(line)
+	cut_by.erase(line)
+	if who==null or not is_instance_valid(who): return
+	WireCutter.done(who.model)
+	if who==game.player: game.combat.update_model()
+
+# Griezējs: novelk vadus līdz rokām (pirmā daļa no CUT_TIME), tad griež — rīks veras un veras ciet; pēc CUT_TIME vadi pārgriezti.
+func pose_cutters() -> void:
+	if not is_instance_valid(phones): return
+	for line in cut:
+		if cut[line]: continue
+		var who: Node3D = cutter_at(line) if cut_clock[line]>0.0 else null
+		if who==null:
+			if cut_by.has(line): stop_cutting(line)
+			phones.set_progress(line,0.0,Vector3.ZERO)
+			continue
+		cut_by[line] = who
+		var toward: Vector3 = phones.cut_pole(line)-who.position; toward.y = 0
+		if who!=game.player and toward.length()>0.3:
+			who.facing = toward.normalized()
+			who.model.rotation.y = atan2(-who.facing.x,-who.facing.z)
+		var hand: Vector3 = who.model.to_global(WireCutter.FRONT+Vector3(0,0.15,-0.35))
+		phones.set_progress(line,cut_clock[line]/(CUT_TIME*0.45),hand)
+		WireCutter.cut_pose(game,who.model,maxf(0.0,cut_clock[line]-CUT_TIME*0.45),hand)
+
 # --- Beigas ---
 
 func clear() -> void:
 	if not running(): return
+	for line in cut_by.keys(): stop_cutting(line)
+	WireCutter.detach(game.player.model)
+	game.kit.extra_items = []
 	for person in prisoners+family:
 		if is_instance_valid(person): person.queue_free()
 	prisoners.clear(); family.clear()

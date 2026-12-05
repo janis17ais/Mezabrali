@@ -1843,6 +1843,9 @@
         "MP"
        ],
        "piezime": "",
+       "ekipejums": [
+        "vadu griezējs (knaibles)"
+       ],
        "izvelams": false
       },
       {
@@ -1851,6 +1854,9 @@
         "K98"
        ],
        "piezime": "",
+       "ekipejums": [
+        "vadu griezējs (knaibles)"
+       ],
        "izvelams": true
       }
      ]

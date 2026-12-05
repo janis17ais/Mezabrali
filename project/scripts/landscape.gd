@@ -713,8 +713,35 @@ func path(from: Vector3, to: Vector3) -> Array[Vector3]:
 	var a := nearest_open(cell(from))
 	var b := nearest_open(cell(to))
 	if not nav.is_in_boundsv(a) or not nav.is_in_boundsv(b): return output
-	for c in nav.get_id_path(a,b): output.append(world(c))
+	for c in straighten(nav.get_id_path(a,b)): output.append(world(c))
 	return output
+
+# 0.99.35 (lietotājs: „partizāni dodas uz pozīciju ar ļoti lielu loku”): režģa ceļš iet tikai taisni vai pa 45°, tāpēc
+# garā ceļā sanāk „L” — vispirms gar vienu asi, tad slīpi (novirze no taisnes līdz 30–40 m). Iztaisno: no katra punkta
+# lec uz tālāko punktu (līdz STRAIGHT_LOOK šūnām uz priekšu), uz kuru taisne nešķērso nevienu šķērsli (ēku, sētu u. c.).
+const STRAIGHT_LOOK := 48
+func straighten(cells: Array[Vector2i]) -> Array[Vector2i]:
+	if cells.size()<3: return cells
+	var kept: Array[Vector2i] = [cells[0]]
+	var at := 0
+	while at<cells.size()-1:
+		var next := at+1
+		var far := mini(at+STRAIGHT_LOOK,cells.size()-1)
+		while far>at+1:
+			if clear_line(cells[at],cells[far]): next = far; break
+			far -= maxi(1,(far-at)/4)
+		kept.append(cells[next])
+		at = next
+	return kept
+
+func clear_line(a: Vector2i, b: Vector2i) -> bool:
+	var steps := maxi(absi(b.x-a.x),absi(b.y-a.y))*2
+	for i in range(1,steps):
+		var t := float(i)/steps
+		var p := Vector2(a).lerp(Vector2(b),t)
+		for c in [Vector2i(floori(p.x),floori(p.y)),Vector2i(ceili(p.x),ceili(p.y)),Vector2i(floori(p.x),ceili(p.y)),Vector2i(ceili(p.x),floori(p.y))]:
+			if nav.is_in_boundsv(c) and nav.is_point_solid(c): return false
+	return true
 
 func car_path(from: Vector3, to: Vector3) -> Array[Vector3]:
 	return path(from,to)

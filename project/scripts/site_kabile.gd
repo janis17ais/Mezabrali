@@ -90,6 +90,9 @@ func ice_surface(x: float, z: float) -> float:
 
 # Koki un krūmi ziemā: no modeļa paliek tikai virsmas bez caurspīdīguma (stumbrs un zari); lapu virsmas
 # (alfa griezums — breakable lapu kartītes) izmestas.
+# 0.99.35 (lietotājs: „daži krūmi ziemai par zaļu”): krūmi bush-01/03/04, mellenes, jāņogas u. c. ir tikai no lapu
+# kartītēm — līdz šim tie palika zaļi. Tagad to kartītes ir nokaltušu zaru un vecu lapu krāsā (pelēkbrūnas), kā ziemā.
+const WINTER_TWIGS := Color(0.92,0.70,0.52)
 var bare := {}
 func seasonal(path: String) -> Mesh:
 	if bare.has(path): return bare[path]
@@ -100,7 +103,14 @@ func seasonal(path: String) -> Mesh:
 		if mat is BaseMaterial3D and (mat as BaseMaterial3D).transparency!=BaseMaterial3D.TRANSPARENCY_DISABLED: continue
 		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,source.surface_get_arrays(index))
 		out.surface_set_material(out.get_surface_count()-1,mat)
-	if out.get_surface_count()==0: out = source # modelis tikai no lapām — atstāj (nav sagaidāms)
+	if out.get_surface_count()==0: # modelis tikai no lapu kartītēm — tās pašas kartītes, bet ziemas krāsā
+		for index in range(source.get_surface_count()):
+			var mat: Material = source.surface_get_material(index)
+			if mat is BaseMaterial3D:
+				mat = mat.duplicate()
+				(mat as BaseMaterial3D).albedo_color = WINTER_TWIGS
+			out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,source.surface_get_arrays(index))
+			out.surface_set_material(out.get_surface_count()-1,mat)
 	bare[path] = out
 	return out
 

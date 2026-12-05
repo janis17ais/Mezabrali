@@ -53,6 +53,14 @@ var hud: Label
 var hint: Label
 var notice: Label
 var notice_time := 0.0
+# 0.99.35 (lietotājs: „nākamajam uzdevumam jābūt skaidri redzamam”): uzdevuma josla ekrāna augšā vidū — liels teksts,
+# attālums un bulta uz mērķi (pret skata virzienu); jauns uzdevums uz brīdi izceļas.
+var objective_panel: PanelContainer
+var objective_label: Label
+var objective_text := ""
+var objective_flash := 0.0
+const OBJECTIVE_FLASH := 4.0
+const ARROWS := ["↑","↗","→","↘","↓","↙","←","↖"]
 var suspicion_bar: ProgressBar
 var menu: PanelContainer
 var menu_title: Label
@@ -386,6 +394,24 @@ func build_ui() -> void:
 	notice = label("", 18)
 	notice.position = Vector2(24, 253)
 	root.add_child(notice)
+	objective_panel = PanelContainer.new()
+	objective_panel.name = "ObjectiveBar"
+	objective_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var bar_style := StyleBoxFlat.new()
+	bar_style.bg_color = Color(0.06,0.10,0.09,0.82)
+	bar_style.set_content_margin_all(10)
+	bar_style.content_margin_left = 18; bar_style.content_margin_right = 18
+	bar_style.border_width_bottom = 3
+	bar_style.border_color = Color("c6ae73")
+	bar_style.set_corner_radius_all(3)
+	objective_panel.add_theme_stylebox_override("panel",bar_style)
+	objective_label = label("",22)
+	objective_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	objective_label.add_theme_color_override("font_outline_color",Color(0,0,0,0.8))
+	objective_label.add_theme_constant_override("outline_size",4)
+	objective_panel.add_child(objective_label)
+	root.add_child(objective_panel)
+	objective_panel.hide()
 	map = Control.new()
 	map.set_script(preload("res://scripts/map.gd"))
 	map.game = self
@@ -488,6 +514,7 @@ func reset_mission() -> void:
 	player.set_prone(false)
 	squad.reset()
 	tracks.clear()
+	objective_text = ""
 	weather.restore({"timestamp":-667152000.0,"snow_cover":0.0,"wetness":0.6,"time_scale":1.0})
 	wildlife.reset()
 	dog.reset()
@@ -613,6 +640,31 @@ func fit_menu() -> void:
 		menu.reset_size()
 	menu.position = ((view-menu.size)*0.5).max(Vector2(8,8))
 
+# Uzdevuma josla: teksts, attālums un bulta (↑ — taisni uz priekšu). Jauns teksts — mirgo OBJECTIVE_FLASH s.
+func show_objective(text: String, at: Vector3) -> void:
+	if not is_instance_valid(objective_panel): return
+	if text!=objective_text:
+		objective_text = text
+		objective_flash = OBJECTIVE_FLASH
+	var gap := Vector3(at.x-player.position.x,0,at.z-player.position.z)
+	var arrow := ""
+	if gap.length()>3.0:
+		var relative := wrapf(atan2(-gap.x,-gap.z)-player.yaw,-PI,PI)
+		arrow = ARROWS[posmod(roundi(-relative/(PI/4.0)),8)]+"  "
+	var line := "UZDEVUMS:  %s\n%s%d m" % [text,arrow,roundi(player.position.distance_to(at))]
+	if objective_label.text!=line: objective_label.text = line # izkārtojums tikai, kad teksts mainās
+
+func update_objective(delta: float) -> void:
+	if not is_instance_valid(objective_panel): return
+	objective_panel.visible = playing() and not objective_text.is_empty()
+	if not objective_panel.visible: return
+	objective_flash = maxf(0.0,objective_flash-delta)
+	var glow := 0.5+0.5*sin(objective_flash*7.0) if objective_flash>0.0 else 0.0
+	objective_label.add_theme_color_override("font_color",Color("e9e8d7").lerp(Color("ffd27a"),glow))
+	if objective_panel.size!=objective_panel.get_combined_minimum_size(): objective_panel.reset_size()
+	var view: Vector2 = get_viewport().get_visible_rect().size
+	objective_panel.position = Vector2((view.x-objective_panel.size.x)*0.5,14.0)
+
 func message(value: String) -> void:
 	notice.text = value
 	notice_time = 5
@@ -639,6 +691,8 @@ func _process(delta: float) -> void:
 	if dog.latched(): alert_text = "SUŅA SATVĒRIENS"
 	hud.text = "%s · %d m\nInventārs: %s\n%s  /  %s" % [objective, player.position.distance_to(target), "Dokumenti × 1" if documents else "Tukšs", stance, alert_text]
 	hud.text += "\n" + combat.status()
+	if scenario==null or not scenario.running(): show_objective(objective,target)
+	update_objective(delta)
 	if replay!=null and replay.recording:hud.text+="\n● IERAKSTS  %02d:%02d"%[replay.frames.size()/600,(replay.frames.size()/10)%60]
 	suspicion_bar.value = peak
 	hint.text = ""
