@@ -1,11 +1,14 @@
 extends RefCounted
 # 0.99.35 (lietotājs: „vadu griezējiem ir griezēji, un tie ir arī ekipējumā”): vadu griezējs (lietotāja atsūtītais
-# „bolt-cutter-rigged”, Sketchfab; assets/models/props/bolt_cutter.scn, ~0,7 m, ar kauliem un atvēršanas animāciju).
+# „bolt-cutter-rigged”, Sketchfab; assets/models/props/bolt_cutter.scn, ar kauliem un atvēršanas animāciju).
 # Nesot — pie kreisā sāna; griežot — abās rokās krūšu priekšā, žokļi pret novilktajiem vadiem, kāti veras un veras ciet
 # (modeļa animācija „Take 001”, 0–3,1 s viens griezums). Ierocis griežot — uz muguras.
+# 0.99.37 (lietotājs: „šķēres ne tuvu nav tik milzīgas, max 1 m”): modelis bija 0,74 m un pie sāna kāti slējās virs pleca.
+# Tagad SIZE — ~0,55 m kopā (kā īstas 22 collu knaibles), un pie sāna tās karājas aiz jostas ar kātiem uz leju gar augšstilbu.
 const SCENE := "res://assets/models/props/bolt_cutter.scn"
 const CUT_CYCLE := 3.1
-const HIP := Vector3(-0.27,0.86,0.05)
+const HIP := Vector3(-0.25,0.98,0.06)
+const SIZE := 0.75
 const FRONT := Vector3(0.0,1.22,-0.40)
 
 static func attach(model: Node3D) -> Node3D:
@@ -15,6 +18,7 @@ static func attach(model: Node3D) -> Node3D:
 	model.add_child(holder)
 	var tool: Node3D = load(SCENE).instantiate()
 	tool.name = "Tool"
+	tool.scale *= SIZE
 	holder.add_child(tool)
 	var player: AnimationPlayer = tool.find_children("*","AnimationPlayer",true,false)[0]
 	player.play("Take 001")
@@ -27,12 +31,12 @@ static func detach(model: Node3D) -> void:
 	if model.has_node("WireCutter"): model.get_node("WireCutter").free()
 	if model.has_node("BackGun"): model.get_node("BackGun").free()
 
-# Pie sāna: žokļi uz leju, kāti uz augšu gar gurnu.
+# Pie sāna: žokļi aiz jostas uz augšu, kāti uz leju gar augšstilbu.
 static func carry(model: Node3D) -> void:
 	if not model.has_node("WireCutter"): return
 	var holder: Node3D = model.get_node("WireCutter")
 	holder.position = HIP
-	holder.basis = Basis(Vector3(0.05,1,0.12).normalized(),Vector3.BACK,Vector3.RIGHT).orthonormalized()
+	holder.basis = Basis(Vector3(0.05,-1,0.12).normalized(),Vector3.FORWARD,Vector3.RIGHT).orthonormalized()
 	holder.set_meta("cutting",false)
 	if model.has_node("BackGun"): model.get_node("BackGun").hide()
 
@@ -60,6 +64,9 @@ static func cut_pose(game: Node3D, model: Node3D, clock: float, aim: Vector3) ->
 	game.art.fit_arm(rig,"L",grip(tool,"left"))
 
 # Ierocis uz muguras griešanas laikā (tā paša ieroča kopija, ko tēls tur rokās).
+static func has(model: Node3D) -> bool:
+	return model!=null and is_instance_valid(model) and model.has_node("WireCutter")
+
 static func back_gun(model: Node3D) -> void:
 	if not model.has_node("BackGun"):
 		var held: Node3D = model.get_node_or_null("Torso/Weapon")

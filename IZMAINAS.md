@@ -1,5 +1,11 @@
 # Izmaiņu vēsture
 
+## 0.99.37 — vadu griešana no staba, mazākas knaibles
+
+- **Uzkāpšana stabā** (`scripts/scenario_kabile.gd` `pose_cutters()`, `place_climber()`, `climb_pose()`; `scripts/phone_lines.gd`): lietotājs: „lai pārgrieztu vadus partizānam ir jāuzkāpj stabā”. Vadu griezējs pieiet pie staba (0,9 m, nevis 3 m attālumā), ar kāpšļiem uzkāpj līdz traversei (~3,9 m, 0,6 m/s), rokas pārmaiņus tver stabu, kājas abās pusēs; augšā pārgriež vadus un nokāpj, tad iet uz norobežošanas vietu. Spēlētājam uzdevums tagad ir „Uzkāp stabā un pārgriez telefona vadus”; inventārā un misijas aprakstā ir kāpšļi.
+- **Mazākas knaibles** (`scripts/wire_cutter.gd`): lietotājs: „šķēres ne tuvu nav tik milzīgas, max 1 m”. Bija 0,74 m garas un karājās šķērsām; tagad ~0,55 m, pie jostas karājas ar rokturiem uz leju.
+- **Kritušā biedra knaibles** (`scripts/scenario_kabile.gd` `fetch_cutters()`, `take_cutter()`, `corpse_cutter_near()`): lietotājs: „ja biedrs kritis, tad šķēres var no viņa savākt”. Ja vadu griezēju nošauj, pirms vadi pārgriezti, viņa knaibles paņem: brīvs vadu griezējs, kura līnija jau pārgriezta, vai tuvākais cīnītājs (ne no uguns atbalsta un triecienu grupām), un pats pārgriež to līniju. Spēlētājs var paņemt pats — pie kritušā ar [E]; uzdevumā parādās „Paņem kritušā vadu griezēja knaibles”.
+
 ## 0.99.36 — zagšanās uz pozīcijām, ātrāka zīmēšana
 
 - **Zagšanās uz pozīcijām** (`scripts/landscape.gd` `build_sneak()`, `sneak_path()`; `scripts/ally.gd`; `scripts/scenario_kabile.gd`): lietotājs: „ejot uz pozīcijām visām grupām ir jāzogas aiz aizsegiem, lai no mājas neredz un nedzird vairāku simtu metru attālumā”. Misijas sākumā aprēķina, kuras vietas līdz 450 m redz no pagastmājas logiem (aizsedz reljefs, mežs, ēkas). Kad dota pavēle izolēt ciemu, visas grupas iet pa neredzamām vietām: pa mežu, aiz ēkām un pakalniem; klajumā tuvāk par 260 m — noliekušies. Plānotajos ceļos uz izejas pozīciju un vadu griezēju vietām no ēkas redzami 101 m (parastajā ceļā 315 m); ceļi kļūst par 2–28 % garāki. Karti rēķina atsevišķā pavedienā (~2,5 s), tāpēc misijas sākums neaizķeras. Spēlētājam, ja viņu var redzēt no pagastmājas, ekrānā rāda „Tevi var redzēt no pagastmājas — zogies aiz aizsega!”.

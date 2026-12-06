@@ -5,8 +5,8 @@ extends Node3D
 # līdz 7 m (assets/models/props/telephone_pole.res, tests/import_props.gd). Vadi tiek veidoti šeit: katrs vads ir tieva caurule
 # (tuvumā) un līnija, kas vienmēr ir vismaz pikseli plata (tālumā tieva caurule pazustu). Stabu atstarpe, attālums no ceļa un
 # vadu nokare — spēles iecere (lauku telefona līnijas ~40–50 m starp stabiem).
-# Griešana: griezējs stāv zem vadiem CUT_STAND m no staba, ar āķi novelk vadus līdz rokām (vads nolīkst līdz viņam) un
-# pārgriež; pārgrieztie vadi nokarājas no abiem stabiem līdz zemei.
+# Griešana: griezējs pie staba (CUT_STAND m no tā) uzkāpj stabā (scenario_kabile.gd pose_cutters()), augšā novelk vadus līdz
+# rokām (vads nolīkst līdz viņam) un pārgriež; pārgrieztie vadi nokarājas no abiem stabiem līdz zemei.
 const POLE_GAP := 45.0
 const SIDE := 7.0              # līnija tik metrus blakus ceļam
 const FIRST_POLE := 14.0       # pirmais stabs tik tālu no pagastmājas sienas
@@ -15,7 +15,7 @@ const INSULATORS := [-1.03,-0.51,0.48,0.91] # izolatori gar traversu (modelī)
 const SAG := 0.012             # nokare: daļa no laiduma garuma
 const SEGMENTS := 14
 const WIRE_R := 0.011
-const CUT_STAND := 3.0
+const CUT_STAND := 0.9          # 0.99.37: griezējs stāv pie paša staba (kāpj augšā), nevis 3 m nostāk
 const HAND := 1.45             # roku augstums, līdz kuram novelk vadus
 const WALL_Y := 3.25           # vadu ievads pagastmājas sienā
 var game: Node3D
@@ -176,6 +176,14 @@ func stand(key: String) -> Vector3:
 # Stabs, pie kura griež (griezējs stāv ar seju pret to).
 func cut_pole(key: String) -> Vector3:
 	return lines[key].poles[int(lines[key].cut_at)-1] if lines.has(key) else Vector3.INF
+
+# Virziens no griežamā staba uz nākamo (pa līniju prom no ciema): tajā pusē griezējs kāpj.
+func cut_side(key: String) -> Vector3:
+	if not lines.has(key): return Vector3.BACK
+	var poles: Array = lines[key].poles
+	var at := int(lines[key].cut_at)
+	var d: Vector3 = (poles[mini(at,poles.size()-1)]-poles[at-1])*Vector3(1,0,1)
+	return d.normalized() if d.length()>0.1 else Vector3.BACK
 
 func pole_positions(key: String) -> Array:
 	return lines[key].poles if lines.has(key) else []

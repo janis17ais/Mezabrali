@@ -1844,7 +1844,8 @@
        ],
        "piezime": "",
        "ekipejums": [
-        "vadu griezējs (knaibles)"
+        "vadu griezējs (knaibles)",
+        "kāpšļi (stabā kāpšanai)"
        ],
        "izvelams": false
       },
@@ -1855,7 +1856,8 @@
        ],
        "piezime": "",
        "ekipejums": [
-        "vadu griezējs (knaibles)"
+        "vadu griezējs (knaibles)",
+        "kāpšļi (stabā kāpšanai)"
        ],
        "izvelams": true
       }

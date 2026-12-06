@@ -1,2 +1,2 @@
 extends RefCounted
-const NUMBER := "0.99.36"
+const NUMBER := "0.99.37"

@@ -132,6 +132,8 @@ var wake_at := {}       # sarga numurs -> pulkstenis, kad pieceļas
 var awake := {}
 var cut := {"kuldiga":false,"sabile":false}
 var cut_clock := {"kuldiga":0.0,"sabile":0.0}
+var climbs := {}       # 0.99.37: kāpējs stabā — instance_id -> {"who","line","h","then"} (pose_cutters())
+var fetch := {}        # 0.99.37: līnija -> {"who","corpse"} — savējais iet pēc kritušā griezēja knaiblēm (fetch_cutters())
 var entry := {}         # kaujinieka instance_id -> {"window","step","clock","spot"}
 var upper_sent := false
 var tasks := {"weapons":false,"prisoners":false,"documents":false,"flag":false}
@@ -314,6 +316,7 @@ func start(chosen: String) -> bool:
 	for key in losses: losses[key] = 0
 	sight.game = game
 	cut = {"kuldiga":false,"sabile":false}; cut_clock = {"kuldiga":0.0,"sabile":0.0}
+	climbs.clear(); fetch.clear()
 	entry.clear(); upper_sent = false; pending.clear(); taken = false; surrendered = 0; day_passed = false
 	for key in tasks: tasks[key] = false; task_clock[key] = 0.0
 	task_runner.clear()
@@ -368,7 +371,7 @@ func start(chosen: String) -> bool:
 	equip(chosen_member().ieroci[0],-1)
 	# Vadu griezējiem līdzi griezējs: pie sāna un mugursomas sarakstā (kit.gd extra_items).
 	WireCutter.detach(game.player.model)
-	game.kit.extra_items = [["Vadu griezējs (knaibles)",1.6]] if role_group=="Vadu griezēji" else []
+	game.kit.extra_items = [["Vadu griezējs (knaibles)",1.6],["Kāpšļi (stabā kāpšanai)",1.8]] if role_group=="Vadu griezēji" else []
 	if role_group=="Vadu griezēji": WireCutter.attach(game.player.model)
 	game.player.position = posts.start
 	game.player.yaw = atan2(-(hall.holder.global_position.x-posts.start.x),-(hall.holder.global_position.z-posts.start.z))
@@ -1233,21 +1236,22 @@ func advance(delta: float) -> void:
 	if not alarm:
 		for window in hall.windows:
 			if window.smashed: raise_alarm(null,hall.holder.to_global(window.outside))
-	# Vadi: griezējs (vai spēlētājs, ja viņš ir šajā grupā) CUT_TIME sekundes pie līnijas.
+	# Vadi: griezējs (savējais vai spēlētājs ar knaiblēm) uzkāpj stabā; augšā CUT_TIME sekundes griež.
+	fetch_cutters()
 	for line in cut:
 		if cut[line]: continue
-		var at: Vector3 = posts["wire_"+line]
-		var near := someone_at(at,CUT_REACH,"Vadu griezēji")
+		var near := on_top(line)
 		cut_clock[line] = cut_clock[line]+delta if near else 0.0
 		if not near and cut_by.has(line): stop_cutting(line)
 		if cut_clock[line]>=CUT_TIME:
 			cut[line] = true
 			phones.cut(line)
 			stop_cutting(line)
-			for ally in members("Vadu griezēji"):
-				if wire_of(ally.nickname)==line:
-					ally.go(posts["cutoff_"+line],2.8,true)
-					ally.watch = hall.holder.global_position
+			for ally in living():
+				if ally==game.player or not WireCutter.has(ally.model) or line_of(ally)!=line: continue
+				if climbs.has(ally.get_instance_id()): climbs[ally.get_instance_id()].then = posts["cutoff_"+line] # vispirms nokāpj
+				else: ally.go(posts["cutoff_"+line],2.8,true)
+				ally.watch = hall.holder.global_position
 			game.message("Telefona vadi uz %s pārgriezti — griezējs iet nogriezt atkāpšanos aiz pagastmājas." % ("Kuldīgu" if line=="kuldiga" else "Sabili"))
 	match phase:
 		0:
@@ -1339,6 +1343,10 @@ func penalty_points() -> int:
 # --- Spēlētājs ---
 
 func interact() -> bool:
+	var corpse: Node3D = corpse_cutter_near()
+	if corpse!=null:
+		take_cutter(corpse,game.player)
+		return true
 	for task in tasks:
 		if task_open(task) and task_near(task,game.player.position):
 			task_clock[task] = TAKE_TIME
@@ -1407,7 +1415,8 @@ func objective() -> Dictionary:
 	if role_group=="Uguns atbalsts":
 		if phase==0: return {"text":"Ieņem vietu pretī fasādei ielas pusē un gaidi","at":posts.support}
 		if alarm and not hidden_all and defenders_left()>0: return {"text":"Apklusini logus, no kuriem šauj aizstāvji (pie logiem %d)" % at_window.keys().filter(func(index): return not game.guards[index].dead).size(),"at":posts.support}
-	if role_group=="Vadu griezēji" and not cut[wire_of(role)]: return {"text":"Pārgriez telefona vadus uz %s" % ("Kuldīgu" if wire_of(role)=="kuldiga" else "Sabili"),"at":own_post()}
+	if phase<=1 and not player_wire().is_empty(): return {"text":"Uzkāp stabā un pārgriez telefona vadus uz %s" % ("Kuldīgu" if player_wire()=="kuldiga" else "Sabili"),"at":posts["wire_"+player_wire()]}
+	if phase<=1 and not alarm and role_group!="Vadu griezēji" and not WireCutter.has(game.player.model) and orphan_cutter()!=null and flat_gap(orphan_cutter().position,game.player.position)<60.0: return {"text":"Paņem kritušā vadu griezēja knaibles","at":orphan_cutter().position}
 	if role_group=="Vadu griezēji" and phase<=1: return {"text":"Nogriez atkāpšanos aiz pagastmājas — apšaudi bēgošos","at":own_post()}
 	if not assault: return {"text":"Slēdz ceļu — nevienu nelaid ne iekšā, ne ārā","at":own_post()}
 	if phase==0: return {"text":"Pievirzies pagastmājai no aizmugures un gaidi svilpi","at":posts.stage}
@@ -1441,6 +1450,7 @@ func _process(_delta: float) -> void:
 	if game.combat.grappling(): game.hint.text = "SUNS IEĶĒRIES!  Spied peles kreiso pogu atkārtoti — nazis"
 	for name in tasks:
 		if task_open(name) and task_near(name,game.player.position): game.hint.text = "[%s]  %s" % [key("interact"),TASK_TITLES[name].left(1).to_upper()+TASK_TITLES[name].substr(1)]
+	if corpse_cutter_near()!=null: game.hint.text = "[%s]  Paņemt kritušā biedra vadu griezēju (knaibles)" % key("interact")
 
 # --- Telefona līnijas (0.99.35) ---
 
@@ -1464,13 +1474,104 @@ func wall_point(toward: Vector3) -> Vector3:
 	var scale := minf(hall.LENGTH*0.5/maxf(absf(flat.x),0.01),hall.DEPTH*0.5/maxf(absf(flat.y),0.01))
 	return hall.holder.to_global(Vector3(flat.x*scale*1.02,PhoneLines.WALL_Y,flat.y*scale*1.02))
 
-# Kurš no grupas pašlaik stāv pie griešanas vietas (savējais vai spēlētājs).
+# Kurš ar knaiblēm pašlaik stāv pie griešanas vietas (savējais vai spēlētājs). 0.99.37: ne tikai vadu griezēju grupa —
+# knaibles var būt paņemtas no kritušā biedra.
 func cutter_at(line: String) -> Node3D:
 	var at: Vector3 = posts["wire_"+line]
-	if role_group=="Vadu griezēji" and game.combat.health>0 and flat_gap(game.player.position,at)<CUT_REACH: return game.player
-	for ally in members("Vadu griezēji"):
-		if flat_gap(ally.position,at)<CUT_REACH: return ally
+	if game.combat.health>0 and WireCutter.has(game.player.model) and flat_gap(game.player.position,at)<CUT_REACH and (player_wire()==line or role_group=="Vadu griezēji"): return game.player
+	for ally in living():
+		if ally!=game.player and WireCutter.has(ally.model) and line_of(ally)==line and flat_gap(ally.position,at)<CUT_REACH: return ally
 	return null
+
+# Kuru līniju griež šis savējais: vadu griezēju vecākais — Kuldīgas, otrs — Sabiles; kas knaibles paņēmis — to, uz kuru gāja.
+func line_of(ally: Node) -> String:
+	return str(ally.get_meta("wire_line")) if ally.has_meta("wire_line") else wire_of(ally.nickname)
+
+# Līnija, kuru jāgriež spēlētājam: savējā (vadu griezējam) vai tā, kurai griezēja vairs nav (ja spēlētājam ir knaibles).
+func player_wire() -> String:
+	if not WireCutter.has(game.player.model) or game.combat.health<=0: return ""
+	if role_group=="Vadu griezēji" and not cut[wire_of(role)]: return wire_of(role)
+	for line in cut:
+		if not cut[line] and not line_manned(line): return line
+	return ""
+
+# Vai līnijai ir dzīvs savējais (ne spēlētājs) ar knaiblēm, vai kāds jau iet pēc kritušā knaiblēm.
+func line_manned(line: String) -> bool:
+	if fetch.has(line): return true
+	if role_group=="Vadu griezēji" and wire_of(role)==line and WireCutter.has(game.player.model) and game.combat.health>0: return true
+	for ally in living():
+		if ally!=game.player and WireCutter.has(ally.model) and line_of(ally)==line: return true
+	return false
+
+# Kritušais savējais, kuram vēl ir knaibles (tuvākais spēlētājam).
+func orphan_cutter() -> Node3D:
+	var best: Node3D = null
+	for ally in allies:
+		if not is_instance_valid(ally) or not ally.dead or not WireCutter.has(ally.model): continue
+		if best==null or flat_gap(ally.position,game.player.position)<flat_gap(best.position,game.player.position): best = ally
+	return best
+
+const TAKE_REACH := 1.8
+func corpse_cutter_near() -> Node3D:
+	if not running() or game.combat.health<=0 or WireCutter.has(game.player.model): return null
+	var corpse := orphan_cutter()
+	return corpse if corpse!=null and flat_gap(corpse.position,game.player.position)<TAKE_REACH else null
+
+# Knaibles no kritušā pāriet pie taker (spēlētāja vai savējā).
+func take_cutter(corpse: Node3D, taker: Node3D) -> void:
+	WireCutter.detach(corpse.model)
+	WireCutter.attach(taker.model)
+	if taker==game.player:
+		if not game.kit.extra_items.any(func(item): return str(item[0]).begins_with("Vadu griezējs")): game.kit.extra_items.append(["Vadu griezējs (knaibles)",1.6])
+		var line := player_wire()
+		game.message("Tu paņem kritušā „%s” knaibles.%s" % [corpse.nickname," Telefona vadi uz %s vēl nav pārgriezti." % ("Kuldīgu" if line=="kuldiga" else "Sabili") if not line.is_empty() else ""])
+		game.combat.update_model()
+
+# 0.99.37 (lietotājs: „ja biedrs kritis, tad šķēres var no viņa savākt”): ja līnijai vairs nav griezēja, savējais iet pēc
+# kritušā knaiblēm un tad griež. Vispirms — dzīvs griezējs, kura līnija jau pārgriezta; citādi tuvākais savējais (ne uguns
+# atbalsts, ne trieciengrupa — tie vajadzīgi uzbrukumam). Ja spēlētājam ir knaibles un viņš var griezt — to atstāj viņam.
+func fetch_cutters() -> void:
+	if phase>1: return
+	for line in cut:
+		if cut[line]:
+			fetch.erase(line)
+			continue
+		if fetch.has(line):
+			var job: Dictionary = fetch[line]
+			if not is_instance_valid(job.who) or job.who.dead or not is_instance_valid(job.corpse) or not WireCutter.has(job.corpse.model):
+				fetch.erase(line)
+				continue
+			if flat_gap(job.who.position,job.corpse.position)<1.6:
+				take_cutter(job.corpse,job.who)
+				send_cutter(job.who,line)
+				fetch.erase(line)
+				game.message("„%s” paņem kritušā griezēja knaibles un iet griezt vadus uz %s." % [job.who.nickname,"Kuldīgu" if line=="kuldiga" else "Sabili"])
+			continue
+		if line_manned(line) or player_wire()==line: continue
+		var spare: Node3D = null # dzīvs griezējs ar knaiblēm, kura līnija jau pārgriezta
+		for ally in living():
+			if ally!=game.player and WireCutter.has(ally.model) and cut.get(line_of(ally),false): spare = ally
+		if spare!=null:
+			send_cutter(spare,line)
+			game.message("„%s” iet griezt arī vadus uz %s." % [spare.nickname,"Kuldīgu" if line=="kuldiga" else "Sabili"])
+			continue
+		var corpse := orphan_cutter()
+		if corpse==null: continue
+		var runner: Node3D = null
+		var runner_score := INF
+		for ally in living():
+			if ally==game.player or ally.group in ["Uguns atbalsts","Trieciengrupa","Otrā stāva grupa"] or climbs.has(ally.get_instance_id()): continue
+			var score: float = flat_gap(ally.position,corpse.position)+(0.0 if ally.group=="Vadu griezēji" else 1000.0)
+			if score<runner_score: runner = ally; runner_score = score
+		if runner==null: continue
+		fetch[line] = {"who":runner,"corpse":corpse}
+		runner.go(free_spot(corpse.position),2.8)
+		if "sneak" in runner: runner.sneak = not alarm
+
+func send_cutter(ally: Node3D, line: String) -> void:
+	ally.set_meta("wire_line",line)
+	ally.go(posts["wire_"+line],2.8)
+	if "sneak" in ally: ally.sneak = not alarm
 
 func stop_cutting(line: String) -> void:
 	var who: Variant = cut_by.get(line)
@@ -1479,24 +1580,103 @@ func stop_cutting(line: String) -> void:
 	WireCutter.done(who.model)
 	if who==game.player: game.combat.update_model()
 
-# Griezējs: novelk vadus līdz rokām (pirmā daļa no CUT_TIME), tad griež — rīks veras un veras ciet; pēc CUT_TIME vadi pārgriezti.
+# 0.99.37 (lietotājs: „lai pārgrieztu vadus, partizānam ir jāuzkāpj stabā”): griezējs pie staba uzkāpj ar kāpšļiem
+# (CLIMB_SPEED m/s; rokas apskauj stabu, kājas pārmaiņus balstās pret to ar kāpšļiem), augšā — galva zem traversas —
+# novelk vadus līdz rokām (pirmā daļa no CUT_TIME), tad griež; pēc pārgriešanas nokāpj un tikai tad iet uz nākamo vietu.
+# Ja aiziet vai krīt — kāpšana beidzas (kritušais nokrīt zemē). Kāpšanas ātrums un augstums — spēles iecere.
+const CLIMB_SPEED := 0.6
+const CLIMB_GAP := 0.40      # gurni tik tālu no staba ass
+const CLIMB_HEAD := 0.45     # galva tik zem traversas
+const CROSSARM := 6.2        # traversa virs staba pamata (telephone_pole.res; stabs ierakts 0,25 m)
+func climb_top(line: String, who: Node3D) -> float:
+	return phones.cut_pole(line).y+CROSSARM-CLIMB_HEAD-1.75-who.global_position.y
+
+func on_top(line: String) -> bool:
+	var who := cutter_at(line)
+	if who==null or not climbs.has(who.get_instance_id()): return false
+	var entry: Dictionary = climbs[who.get_instance_id()]
+	return entry.line==line and float(entry.h)>=climb_top(line,who)-0.03
+
 func pose_cutters() -> void:
 	if not is_instance_valid(phones): return
+	var delta := get_process_delta_time()
+	var busy := {}
 	for line in cut:
 		if cut[line]: continue
-		var who: Node3D = cutter_at(line) if cut_clock[line]>0.0 else null
+		var who: Node3D = cutter_at(line)
 		if who==null:
 			if cut_by.has(line): stop_cutting(line)
 			phones.set_progress(line,0.0,Vector3.ZERO)
 			continue
+		var id := who.get_instance_id()
+		busy[id] = true
+		if not climbs.has(id) or climbs[id].line!=line: climbs[id] = {"who":who,"line":line,"h":0.0,"then":Vector3.INF}
+		var entry: Dictionary = climbs[id]
+		var top := climb_top(line,who)
+		entry.h = move_toward(float(entry.h),top,CLIMB_SPEED*delta)
+		place_climber(entry)
+		if float(entry.h)<top-0.03:
+			if cut_by.has(line): stop_cutting(line)
+			phones.set_progress(line,0.0,Vector3.ZERO)
+			climb_pose(entry,false)
+			continue
 		cut_by[line] = who
-		var toward: Vector3 = phones.cut_pole(line)-who.position; toward.y = 0
-		if who!=game.player and toward.length()>0.3:
-			who.facing = toward.normalized()
-			who.model.rotation.y = atan2(-who.facing.x,-who.facing.z)
 		var hand: Vector3 = who.model.to_global(WireCutter.FRONT+Vector3(0,0.15,-0.35))
 		phones.set_progress(line,cut_clock[line]/(CUT_TIME*0.45),hand)
 		WireCutter.cut_pose(game,who.model,maxf(0.0,cut_clock[line]-CUT_TIME*0.45),hand)
+		climb_pose(entry,true)
+	for id in climbs.keys(): # nokāpj (vadi pārgriezti vai aizgāja), kritušais nokrīt
+		if busy.has(id): continue
+		var entry: Dictionary = climbs[id]
+		var who: Node3D = entry.who
+		if not is_instance_valid(who) or who.dead or (who==game.player and game.combat.health<=0):
+			if is_instance_valid(who): who.model.position = Vector3.ZERO
+			climbs.erase(id)
+			continue
+		entry.h = move_toward(float(entry.h),0.0,CLIMB_SPEED*1.4*delta)
+		if who==game.player and flat_gap(who.position,posts["wire_"+str(entry.line)])>CUT_REACH: entry.h = 0.0 # aizgāja — nolec
+		if float(entry.h)>0.0:
+			place_climber(entry)
+			climb_pose(entry,false)
+			continue
+		who.model.position = Vector3.ZERO
+		climbs.erase(id)
+		if entry.then!=Vector3.INF and who!=game.player: who.go(entry.then,2.8,true)
+
+# Modelis pie staba augstumā h (fiziskais ķermenis paliek zemē pie staba; CUT_STAND ir tikai 0,9 m).
+func place_climber(entry: Dictionary) -> void:
+	var who: Node3D = entry.who
+	var pole: Vector3 = phones.cut_pole(entry.line)
+	var side: Vector3 = phones.cut_side(entry.line)
+	var h: float = entry.h
+	var hug := Vector3(pole.x+side.x*CLIMB_GAP,0,pole.z+side.z*CLIMB_GAP)
+	var spot: Vector3 = Vector3(who.global_position.x,0,who.global_position.z).lerp(hug,clampf(h/0.5,0.0,1.0))
+	who.model.global_position = Vector3(spot.x,who.global_position.y+h,spot.z)
+	if who!=game.player:
+		who.facing = -side
+		who.model.rotation.y = atan2(side.x,side.z)
+
+# Kāpšanas poza: rokas apskauj stabu (kāpjot pārmaiņus pārtver), kājas ar kāpšļiem pret stabu (pārmaiņus soli augstāk).
+# Griežot rokas tur knaibles (WireCutter.cut_pose()), kājas stāv.
+func climb_pose(entry: Dictionary, cutting: bool) -> void:
+	var who: Node3D = entry.who
+	var rig: Skeleton3D = who.model.get_meta("skeleton") if who.model.has_meta("skeleton") else null
+	if rig==null: return
+	var pole: Vector3 = phones.cut_pole(entry.line)
+	var side: Vector3 = phones.cut_side(entry.line)
+	var across := side.cross(Vector3.UP).normalized()
+	var base: float = who.model.global_position.y
+	var step: float = 0.0 if cutting else float(entry.h)*TAU/0.8 # viens kāpiens ~0,4 m
+	for index in range(2):
+		var part: String = ["L","R"][index]
+		var sign_value: float = 1.0 if part=="L" else -1.0
+		var lift: float = 0.18*sin(step+PI*index)
+		var foot: Vector3 = Vector3(pole.x,base+0.42+lift,pole.z)+side*0.16+across*sign_value*0.10
+		var knee: Vector3 = foot+across*sign_value*0.6+side*0.35+Vector3.UP*0.4
+		game.art.poses.limb(rig,rig.find_bone("UpperLeg."+part),rig.find_bone("LowerLeg."+part),rig.find_bone("LowerLeg."+part+"_end"),foot,knee)
+		if cutting: continue
+		var grip: Vector3 = Vector3(pole.x,base+1.45+0.22*sin(step+PI*index+PI*0.5),pole.z)+side*0.13+across*sign_value*0.09
+		game.art.fit_arm(rig,part,grip)
 
 # --- Beigas ---
 
